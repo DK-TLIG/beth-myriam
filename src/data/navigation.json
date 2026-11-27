@@ -1,0 +1,12 @@
+{
+  "items": [
+    { "label": "Home", "href": "/" },
+    { "label": "Mission", "href": "/mission/" },
+    { "label": "Locations", "href": "/locations/" },
+    { "label": "Volunteer", "href": "/become-a-volunteer/" },
+    { "label": "About", "href": "/about-us/" },
+    { "label": "Contact", "href": "/contact/" },
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "DONATE", "href": "/donate-now/", "highlight": true }
+  ]
+}

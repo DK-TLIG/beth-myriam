@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import StatsBand from "../components/StatsBand.astro";
+import { mainPage } from "../lib/main";
+import { dims } from "../lib/images";
+
+const { data: d, Content } = await mainPage("about-us");
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay>
+  <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
+
+  <div class="container intro">
+    <p class="headline">{d.headline}</p>
+    <div class="cols">{d.introColumns?.map((t: string) => <p>{t}</p>)}</div>
+  </div>
+
+  <ul class="container children">
+    {d.children?.map((c: any) => (
+      <li><img src={c.image} alt="" {...dims(c.image)} loading="lazy" /><span>{c.name}</span></li>
+    ))}
+  </ul>
+
+  <StatsBand image={d.bannerImage} icon={d.bannerIcon} title={d.bannerTitle} items={d.bannerStats ?? []} />
+
+  <div class="container body">
+    <div class="prose"><Content /></div>
+    <p class="buttons">{d.buttons?.map((b: any) => <a class="btn" href={b.url}>{b.label}</a>)}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-top: 70px; padding-bottom: 40px; }
+  .headline { font-size: 35px; line-height: 1.4; font-weight: 600; color: var(--heading); text-align: right; margin: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; font-size: 13px; }
+  .children { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; padding-bottom: 70px; }
+  .children li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .children img { width: 100%; height: 100%; object-fit: cover; }
+  .children span { position: absolute; inset: auto 0 22px; text-align: center; color: #fff; font-size: 17px; font-weight: 500; padding: 0 12px; text-shadow: 0 0 8px rgba(0,0,0,.6); }
+  .body { padding-top: 60px; padding-bottom: 60px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 40px; }
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; }
+    .headline { text-align: left; font-size: 26px; }
+  }
+  @media (max-width: 480px) { .cols { grid-template-columns: 1fr; } }
+</style>

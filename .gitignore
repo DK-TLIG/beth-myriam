@@ -1,0 +1,32 @@
+# --- WordPress source material: secrets and donor PII. Never commit. ---
+# export.xml holds donor records and Stripe keys. The full backup was removed
+# from the project; these patterns stop it from being committed if it comes back.
+/source/export.xml
+/source/archive/
+site-archive-*.zip
+*.sql
+*.sql.gz
+*.csv
+wp-config*.php
+
+# --- Large or regenerable source material (kept locally only) ---
+/source/mirror/
+/source/uploads/
+# source/README.md and source/checklist.md are committed.
+
+# --- Secrets (.dev.vars.example is committed) ---
+.dev.vars
+.env
+.env.*
+
+# --- Build and tooling ---
+node_modules/
+dist/
+.astro/
+.wrangler/
+npm-debug.log*
+
+# --- Editors and OS ---
+.idea/
+.vscode/
+.DS_Store

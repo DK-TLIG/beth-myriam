@@ -1,0 +1,12 @@
+{
+  "heading": "Support our work",
+  "intro": "Your donation goes directly to feeding the poor. Choose a one-off gift or become a monthly supporter.",
+  "currency": "EUR",
+  "defaultFrequency": "monthly",
+  "oneOffAmounts": [18, 54, 100, 250],
+  "monthlyAmounts": [18, 54, 100],
+  "minAmount": 5,
+  "maxAmount": 100000,
+  "buttonLabel": "Donate",
+  "manageUrl": ""
+}

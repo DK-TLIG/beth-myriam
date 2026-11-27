@@ -1,0 +1,458 @@
+# Sveltia CMS configuration — https://github.com/sveltia/sveltia-cms
+# Editors open https://www.bethmyriam.org/admin/ and sign in with GitHub.
+# Every save is a commit; Cloudflare Pages rebuilds the site automatically.
+
+backend:
+  name: github
+  repo: OWNER/REPO # TODO: the GitHub repository, e.g. bethmyriam/website
+  branch: main
+  # OAuth helper (deploy https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers):
+  base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev # TODO
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}”"
+    update: "Update {{collection}} “{{slug}}”"
+    delete: "Delete {{collection}} “{{slug}}”"
+    uploadMedia: "Upload “{{path}}”"
+    deleteMedia: "Delete “{{path}}”"
+
+site_url: https://www.bethmyriam.org
+display_url: https://www.bethmyriam.org
+logo:
+  src: /uploads/2019/06/cropped-favicon-32x32-180x180.png
+
+# Media uploads: all images live in public/uploads (the old WordPress library
+# is there too, in YEAR/MONTH folders). New uploads are resized and converted
+# to WebP in the browser before they are committed.
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Fields shared by posts, pages and locations (YAML anchors only; Sveltia
+# logs that it ignores the `_shared` key, which is expected)
+_shared:
+  title: &title { name: title, label: Title, widget: string }
+  slug: &slug
+    name: slug
+    label: URL slug
+    widget: string
+    pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Lowercase letters, numbers and dashes only"]
+    hint: The page address, e.g. "tokyo-in-japan" → /tokyo-in-japan/. Changing it breaks old links.
+  date: &date { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, date_format: DD.MM.YYYY }
+  excerpt: &excerpt { name: excerpt, label: Excerpt, widget: text, required: false, hint: Short summary shown in lists. }
+  description: &description { name: description, label: Meta description (search engines), widget: text, required: false, hint: About 150 characters. Falls back to the excerpt. }
+  featuredImage: &featuredImage { name: featuredImage, label: Featured image, widget: image, required: false }
+  headerImage: &headerImage { name: headerImage, label: Header image (photo behind the title), widget: image, required: false }
+  draft: &draft { name: draft, label: Draft (hidden from the site), widget: boolean, default: false, required: false }
+  wpId: &wpId { name: wpId, label: WordPress ID, widget: hidden }
+  body: &body { name: body, label: Text, widget: markdown }
+
+collections:
+  # ---------------------------------------------------------------- content
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{title}} – {{date}}"
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    fields: [*title, *slug, *date, *excerpt, *featuredImage, *headerImage, *description, *draft, *wpId, *body]
+
+  - name: locations
+    label: Locations (Beth Myriams)
+    label_singular: Location
+    folder: src/content/locations
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{cardTitle}} ({{continent}})"
+    sortable_fields: { fields: [continent, order, title], default: { field: order } }
+    view_groups: [{ label: Continent, field: continent }]
+    fields:
+      - *title
+      - *slug
+      - { name: cardTitle, label: Title on the Locations page, widget: string, hint: 'e.g. "Tokyo, Japan"' }
+      - name: continent
+        label: Continent
+        widget: select
+        options:
+          - { label: Asia, value: Asia }
+          - { label: South America, value: SouthAmerica }
+          - { label: Africa, value: Africa }
+          - { label: North America, value: NorthAmerica }
+          - { label: Europe, value: Europe }
+      - { name: order, label: Order on the Locations page, widget: number, value_type: int, default: 999, hint: Lower numbers come first. }
+      - { name: excerpt, label: Text on the Locations page, widget: text }
+      - { name: cardImage, label: Image on the Locations page, widget: image, required: false }
+      - { name: featuredImage, label: Main image, widget: image, required: false }
+      - *headerImage
+      - *date
+      - *description
+      - *draft
+      - *wpId
+      - *body
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    fields: [*title, *slug, *headerImage, *excerpt, *description, *date, *draft, *wpId, *body]
+
+  # ------------------------------------------------------------ main pages
+  - name: main
+    label: Main pages
+    files:
+      - name: mission
+        label: Mission
+        file: src/content/main/mission.md
+        fields:
+          - *title
+          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *headerImage
+          - *description
+          - { name: body, label: Introduction, widget: markdown }
+          - name: features
+            label: Yellow box
+            widget: list
+            fields:
+              - { name: icon, label: Icon, widget: image }
+              - { name: label, label: Label, widget: string }
+              - { name: text, label: Text, widget: string }
+          - name: tiles
+            label: Photo tiles
+            widget: list
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: title, label: Title, widget: string }
+          - { name: contactKicker, label: Contact form – small title, widget: string }
+          - { name: contactTitle, label: Contact form – title, widget: string }
+          - &values
+            name: values
+            label: Icon row
+            widget: list
+            fields:
+              - { name: icon, label: Icon, widget: image }
+              - { name: label, label: Label, widget: string }
+          - { name: centersKicker, label: Centers – small title, widget: string }
+          - { name: centersTitle, label: Centers – title, widget: string }
+          - { name: centersImage, label: Centers – background, widget: image }
+          - name: centers
+            label: Centers by continent
+            widget: list
+            fields:
+              - { name: name, label: Continent, widget: string }
+              - { name: count, label: Count, widget: string }
+              - { name: countries, label: Countries, widget: string }
+              - { name: button, label: Button text, widget: string }
+              - { name: link, label: Button link, widget: string }
+
+      - name: about
+        label: About Us
+        file: src/content/main/about-us.md
+        fields:
+          - *title
+          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *headerImage
+          - *description
+          - { name: headline, label: Big headline, widget: text }
+          - { name: introColumns, label: Short texts next to the headline, widget: list, field: { name: text, label: Text, widget: text } }
+          - name: children
+            label: Children photos
+            widget: list
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: name, label: Name, widget: string }
+          - { name: bannerImage, label: Banner – background, widget: image }
+          - { name: bannerIcon, label: Banner – icon, widget: image }
+          - { name: bannerTitle, label: Banner – title, widget: string }
+          - &stats
+            name: bannerStats
+            label: Banner – numbers
+            widget: list
+            fields:
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: label, label: Label, widget: string }
+          - { name: body, label: Text, widget: markdown }
+          - name: buttons
+            label: Buttons
+            widget: list
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Link, widget: string }
+
+      - name: volunteer
+        label: Become a Volunteer
+        file: src/content/main/become-a-volunteer.md
+        fields:
+          - *title
+          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *headerImage
+          - *description
+          - name: steps
+            label: Steps
+            widget: list
+            fields:
+              - { name: kicker, label: Small title, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: image, label: Background, widget: image, required: false }
+          - { name: formKicker, label: Form – small title, widget: string }
+          - { name: formTitle, label: Form – title, widget: string }
+          - { name: locationPlaceholder, label: Form – location placeholder, widget: string }
+          - { name: locationOptions, label: Form – locations to choose from, widget: list, field: { name: option, label: Location, widget: string } }
+          - { name: reasons, label: Reasons to volunteer (side column), widget: list, field: { name: reason, label: Reason, widget: string } }
+          - { name: bannerImage, label: Banner – background, widget: image }
+          - { name: bannerTitle, label: Banner – title, widget: string }
+          - { name: bannerText, label: Banner – text, widget: text }
+          - { name: bannerButton, label: Banner – button text, widget: string }
+          - { name: statsImage, label: Numbers – background, widget: image }
+          - { <<: *stats, name: stats, label: Numbers }
+
+      - name: contact
+        label: Contact
+        file: src/content/main/contact.md
+        fields:
+          - *title
+          - *description
+          - { name: image, label: Image, widget: image, required: false }
+          - { name: body, label: Text above the form, widget: markdown }
+
+      - name: donate
+        label: Donate Now
+        file: src/content/main/donate-now.md
+        fields:
+          - *title
+          - { name: heroTitle, label: Title in the box, widget: string }
+          - *description
+          - { name: boxImage, label: Background photo, widget: image }
+          - { name: kicker, label: Small title, widget: string }
+          - { name: subtitle, label: Subtitle, widget: string }
+          - name: links
+            label: Links under the form
+            widget: list
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: Link, widget: string }
+          - { name: bankHeading, label: Bank transfer – heading, widget: string }
+          - { name: body, label: Bank transfer – details, widget: markdown }
+          - { name: quote, label: Big quote, widget: string }
+          - { name: quotes, label: Quotes, widget: list, field: { name: quote, label: Quote, widget: text } }
+          - { name: orphansKicker, label: Orphans – small title, widget: string }
+          - { name: orphansTitle, label: Orphans – title, widget: string }
+          - name: orphans
+            label: Orphans
+            widget: list
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: name, label: Name and age, widget: string }
+              - { name: from, label: From, widget: string }
+              - { name: text, label: Text, widget: text }
+          - *values
+
+      - name: locations
+        label: Locations page
+        file: src/content/main/locations.md
+        fields:
+          - *title
+          - *description
+          - name: continents
+            label: Continents (order of sections)
+            widget: list
+            fields:
+              - { name: id, label: ID (used in links like /locations/#Asia), widget: select, options: [Asia, SouthAmerica, Africa, NorthAmerica, Europe] }
+              - { name: name, label: Heading, widget: string }
+          - { name: readMore, label: Button text, widget: string }
+          - { name: body, label: Text above the locations (optional), widget: markdown, required: false }
+
+      - name: blog
+        label: Blog page
+        file: src/content/main/blog.md
+        fields:
+          - *title
+          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *headerImage
+          - *description
+          - { name: readMore, label: Read more text, widget: string }
+
+  # --------------------------------------------------------------- settings
+  - name: settings
+    label: Settings
+    files:
+      - name: home
+        label: Home page
+        file: src/data/home.json
+        fields:
+          - { name: title, label: Page title, widget: string }
+          - { name: description, label: Meta description, widget: text }
+          - name: slides
+            label: Hero slides
+            widget: list
+            fields:
+              - { name: image, label: Image, widget: image }
+              - { name: text, label: Text (new line = line break), widget: text }
+              - { name: textColor, label: Text colour, widget: select, options: [{ label: White, value: light }, { label: Dark grey, value: dark }] }
+          - { name: slideSeconds, label: Seconds per slide, widget: number, value_type: int }
+          - name: helpUs
+            label: “Help Us” box
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: backgroundImage, label: Background, widget: image }
+              - name: cards
+                label: Donation cards
+                widget: list
+                hint: Each card links to the donation form with its amount pre-selected.
+                fields:
+                  - { name: label, label: Label, widget: string }
+                  - { name: amount, label: Amount (€), widget: number, value_type: int }
+                  - { name: frequency, label: Frequency, widget: select, options: [{ label: Monthly, value: monthly }, { label: One-off, value: once }] }
+                  - { name: perks, label: Ticks, widget: list, field: { name: perk, label: Text, widget: string } }
+                  - { name: color, label: Colour, widget: color }
+              - { name: buttonLabel, label: Button text, widget: string }
+          - { name: quote, label: Quote next to the video, widget: text }
+          - { name: vimeoUrl, label: Vimeo video URL, widget: string, pattern: ['^https://(www\.)?vimeo\.com/', "Must be a vimeo.com link"] }
+          - name: stats
+            label: Impact numbers
+            widget: object
+            fields:
+              - { name: backgroundImage, label: Background, widget: image }
+              - name: items
+                label: Numbers
+                widget: list
+                fields:
+                  - { name: value, label: Number, widget: number, value_type: int }
+                  - { name: label, label: Label, widget: string }
+          - name: volunteersBanner
+            label: Volunteers banner
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: buttonLabel, label: Button text, widget: string }
+              - { name: buttonUrl, label: Button link, widget: string }
+              - { name: backgroundImage, label: Background, widget: image }
+          - name: volunteers
+            label: Volunteer profiles (also on Become a Volunteer)
+            widget: list
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: place, label: Place, widget: string }
+              - { name: image, label: Photo, widget: image }
+              - { name: text, label: Text, widget: text }
+          - name: scripture
+            label: Scripture banner
+            widget: object
+            fields:
+              - { name: reference, label: Reference, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: backgroundImage, label: Background, widget: image }
+          - { name: newsletterTitle, label: Newsletter heading, widget: string }
+
+      - name: navigation
+        label: Navigation
+        file: src/data/navigation.json
+        fields:
+          - name: items
+            label: Menu
+            widget: list
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: href, label: Link, widget: string }
+              - { name: highlight, label: Highlight (yellow), widget: boolean, required: false }
+
+      - name: footer
+        label: Footer & social links
+        file: src/data/footer.json
+        fields:
+          - { name: copyright, label: Copyright, widget: string }
+          - { name: backgroundImage, label: Background band, widget: image, required: false }
+          - name: social
+            label: Social links
+            widget: list
+            fields:
+              - { name: label, label: Text, widget: string }
+              - { name: icon, label: Icon, widget: select, options: [facebook, instagram, twitter] }
+              - { name: url, label: Link, widget: string }
+
+      - name: donate
+        label: Donation form
+        file: src/data/donate.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro text, widget: text, required: false }
+          - { name: currency, label: Currency, widget: hidden, default: EUR }
+          - name: defaultFrequency
+            label: Selected by default
+            widget: select
+            options:
+              - { label: Monthly, value: monthly }
+              - { label: One-off, value: once }
+          - name: oneOffAmounts
+            label: One-off amounts (€)
+            widget: list
+            field: { name: amount, label: Amount, widget: number, value_type: int, min: 1 }
+          - name: monthlyAmounts
+            label: Monthly amounts (€)
+            widget: list
+            field: { name: amount, label: Amount, widget: number, value_type: int, min: 1 }
+          - { name: minAmount, label: Smallest allowed amount (€), widget: number, value_type: int, min: 1 }
+          - { name: maxAmount, label: Largest allowed amount (€), widget: number, value_type: int }
+          - { name: buttonLabel, label: Button text, widget: string }
+          - name: manageUrl
+            label: Stripe customer portal link
+            hint: Stripe → Settings → Billing → Customer portal → login link. Lets monthly donors change or cancel.
+            widget: string
+            required: false
+
+      - name: newsletter
+        label: Newsletter form
+        file: src/data/newsletter.json
+        fields:
+          - { name: emailLabel, label: Email label, widget: string }
+          - { name: firstNameLabel, label: First name label, widget: string }
+          - { name: lastNameLabel, label: Last name label, widget: string }
+          - { name: consentLabel, label: Consent checkbox text, widget: text }
+          - { name: unsubscribeNote, label: Unsubscribe note, widget: string }
+          - { name: buttonLabel, label: Button text, widget: string }
+          - { name: successMessage, label: Success message, widget: string }
+          - { name: confirmMessage, label: Message when double opt-in is on, widget: string }
+          - { name: errorMessage, label: Error message, widget: string }
+
+      - name: site
+        label: Site
+        file: src/data/site.json
+        fields:
+          - { name: name, label: Site name, widget: string }
+          - { name: titleSuffix, label: Text after page titles, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: url, label: Site address, widget: string }
+          - { name: description, label: Default meta description, widget: text }
+          - { name: logo, label: Logo (white), widget: image }
+          - { name: favicon, label: Favicon, widget: image }
+          - { name: appleTouchIcon, label: Phone home-screen icon, widget: image }
+          - { name: defaultHeaderImage, label: Default header photo, widget: image }
+          - { name: defaultShareImage, label: Default social-share image, widget: image }
+          - { name: turnstileSiteKey, label: Cloudflare Turnstile site key, widget: string }

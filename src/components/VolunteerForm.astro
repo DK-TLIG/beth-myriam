@@ -1,0 +1,30 @@
+---
+// Volunteer form -> /api/volunteer. Location list is edited in Sveltia
+// (Main pages → Become a Volunteer).
+import Turnstile from "./Turnstile.astro";
+import FormStatus from "./FormStatus.astro";
+
+interface Props { placeholder: string; options: string[] }
+const { placeholder, options } = Astro.props;
+const id = "volunteer-form";
+---
+
+<form class="form" id={id} method="POST" action="/api/volunteer">
+  <input type="hidden" name="form" value={id} />
+  <input type="hidden" name="return" value={`/become-a-volunteer/#${id}`} />
+  <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  <FormStatus form={id} messages={{ sent: "Thank you for offering to help! We will get back to you soon." }} />
+  <label>
+    <span class="visually-hidden">Location</span>
+    <select name="location">
+      <option value="">{placeholder}</option>
+      {options.map((o) => <option>{o}</option>)}
+    </select>
+  </label>
+  <label><span class="visually-hidden">Name</span><input type="text" name="name" required maxlength="200" autocomplete="name" placeholder="Name" /></label>
+  <label><span class="visually-hidden">Email</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Email" /></label>
+  <label><span class="visually-hidden">Subject</span><input type="text" name="subject" required maxlength="200" placeholder="Subject" /></label>
+  <label><span class="visually-hidden">Message</span><textarea name="message" required maxlength="10000" rows="5" placeholder="Message"></textarea></label>
+  <Turnstile />
+  <div><button class="btn" type="submit">SEND NOW</button></div>
+</form>

@@ -1,0 +1,16 @@
+---
+// Stripe sends donors here after a successful payment.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Thank you" description="Thank you for your donation to Beth Myriam." noindex>
+  <div class="container wrap">
+    <h1>Thank you for your donation!</h1>
+    <p>You'll receive a receipt by email from Stripe shortly.</p>
+    <p><a class="btn" href="/">Back to the front page</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { padding: 90px var(--gutter) 110px; text-align: center; }
+</style>

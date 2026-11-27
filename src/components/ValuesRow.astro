@@ -1,0 +1,18 @@
+---
+// Row of line icons with labels (LOVE / MEALS / PRAYERS / HEALTH CARE).
+interface Props { items: { icon: string; label: string }[] }
+const { items } = Astro.props;
+---
+
+<ul class="values">
+  {items.map((v) => (
+    <li><img src={v.icon} alt="" width="70" height="70" loading="lazy" /><span>{v.label}</span></li>
+  ))}
+</ul>
+
+<style>
+  .values { list-style: none; margin: 0; padding: 40px 0; display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  li { display: grid; justify-items: center; gap: 12px; }
+  img { width: 70px; height: auto; }
+  span { font-size: 11px; letter-spacing: 3px; color: var(--text); }
+</style>

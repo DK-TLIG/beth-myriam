@@ -1,0 +1,32 @@
+# Add this under `collections:` in your existing public/admin/config.yml
+# (merge into an existing "settings" files-collection if you have one).
+
+  - name: settings
+    label: Settings
+    files:
+      - name: donate
+        label: Donation form
+        file: src/data/donate.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro text, widget: text, required: false }
+          - name: defaultFrequency
+            label: Selected by default
+            widget: select
+            options:
+              - { label: Monthly, value: monthly }
+              - { label: One-off, value: once }
+          - name: oneOffAmounts
+            label: One-off amounts (kr)
+            widget: list
+            field: { name: amount, label: Amount, widget: number, value_type: int, min: 20 }
+          - name: monthlyAmounts
+            label: Monthly amounts (kr)
+            widget: list
+            field: { name: amount, label: Amount, widget: number, value_type: int, min: 20 }
+          - { name: buttonLabel, label: Button text, widget: string }
+          - name: manageUrl
+            label: Stripe customer portal link
+            hint: Stripe → Settings → Billing → Customer portal → login link. Lets monthly donors change or cancel.
+            widget: string
+            required: false

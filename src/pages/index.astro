@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroSlider from "../components/HeroSlider.astro";
+import VolunteerCards from "../components/VolunteerCards.astro";
+import StatsBand from "../components/StatsBand.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+import home from "../data/home.json";
+import donate from "../data/donate.json";
+import site from "../data/site.json";
+
+const money = (n: number) =>
+  new Intl.NumberFormat("en-IE", { style: "currency", currency: donate.currency, minimumFractionDigits: 2 }).format(n);
+const vimeoId = home.vimeoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+const lines = (s: string) => s.split("\n");
+---
+
+<BaseLayout title={home.title} fullTitle={`${site.name} – ${site.tagline}`} description={home.description} image={home.slides[0]?.image} overlay>
+  <HeroSlider slides={home.slides as any} seconds={home.slideSeconds} />
+
+  <section class="help bg-photo light" style={`background-image:url('${home.helpUs.backgroundImage}')`}>
+    <div class="box">
+      <h2>{home.helpUs.title}</h2>
+      {home.helpUs.cards.map((c) => (
+        <a class="plan" href={`/donate-now/?amount=${c.amount}&frequency=${c.frequency}#donate`} style={`--plan:${c.color}`}>
+          <span class="plan-label">{c.label}</span>
+          <span class="plan-amount">{money(c.amount)}</span>
+          <span class="plan-per">{c.frequency === "monthly" ? "PER MONTH" : "ONE-OFF"}</span>
+          <ul>{c.perks.map((p) => <li>{p}</li>)}</ul>
+        </a>
+      ))}
+      <a class="btn btn-blue" href="/donate-now/#donate">{home.helpUs.buttonLabel}</a>
+    </div>
+  </section>
+
+  <section class="quote-video">
+    <div class="container two">
+      <blockquote>
+        {home.quote.split(/\n\s*\n/).map((para) => (
+          <p>{lines(para).map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>
+        ))}
+      </blockquote>
+      {vimeoId && (
+        <div class="video">
+          <iframe
+            src={`https://player.vimeo.com/video/${vimeoId}?dnt=1`}
+            title="Beth Myriam video"
+            loading="lazy"
+            allow="fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <StatsBand image={home.stats.backgroundImage} items={home.stats.items} />
+
+  <section class="vol-banner bg-photo" style={`background-image:url('${home.volunteersBanner.backgroundImage}')`}>
+    <div class="container">
+      <div class="vol-text">
+        <h2>{home.volunteersBanner.title}</h2>
+        <p>{lines(home.volunteersBanner.text).map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>
+        <a class="btn" href={home.volunteersBanner.buttonUrl}>{home.volunteersBanner.buttonLabel}</a>
+      </div>
+    </div>
+  </section>
+  <div class="container vol-cards">
+    <VolunteerCards items={home.volunteers} />
+  </div>
+
+  <section class="scripture bg-photo" style={`background-image:url('${home.scripture.backgroundImage}')`}>
+    <div class="container">
+      <p class="ref">{home.scripture.reference}</p>
+      <p class="verse">{lines(home.scripture.text).map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>
+    </div>
+  </section>
+
+  <div class="container"><NewsletterForm title={home.newsletterTitle} /></div>
+</BaseLayout>
+
+<style>
+  .help { padding: 60px 16px; display: flex; justify-content: center; }
+  .box { background: rgba(230, 230, 230, 0.95); width: 100%; max-width: 600px; padding: 20px 30px 36px; text-align: center; display: grid; gap: 20px; justify-items: center; }
+  .box h2 { color: var(--violet); font-size: 30px; margin: 10px 0 0; }
+  .plan {
+    display: grid; width: 100%; text-align: left; background: var(--plan); color: #fff; padding: 14px 20px 16px;
+    border: 4px solid #1d1d1b; transition: transform 0.15s;
+  }
+  .plan:hover { transform: translateY(-2px); }
+  .plan:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .plan-label { font-weight: 600; letter-spacing: 2px; font-size: 13px; }
+  .plan-amount { font-size: 28px; line-height: 1.3; }
+  .plan-per { font-size: 10px; letter-spacing: 2px; }
+  .plan ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .plan li { font-size: 13px; color: #1d1d1b; font-weight: 500; line-height: 1.8; }
+  .plan li::before { content: "✓"; color: #11a83f; font-weight: 700; margin-right: 6px; text-shadow: 0 0 1px #fff; }
+
+  .quote-video { background: #f5f5f5; padding: 40px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  blockquote { margin: 0; text-align: center; color: #727475; font-size: 15px; line-height: 1.75; }
+  .video { position: relative; aspect-ratio: 16 / 9; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .vol-banner { padding: 100px 0 150px; color: #fff; }
+  .vol-text { margin-left: auto; width: 50%; text-align: center; }
+  .vol-text h2 { color: #fff; font-size: 50px; font-weight: 400; }
+  .vol-text p { color: #fff; font-size: 13px; letter-spacing: 1.5px; line-height: 25px; }
+  .vol-cards { margin-top: -120px; position: relative; padding-bottom: 60px; }
+  .vol-cards :global(li) { background: #fff; }
+
+  .scripture { padding: 110px 0; text-align: center; color: #fff; }
+  .scripture::before { background: rgba(0, 0, 0, 0.3); }
+  .ref { color: #fff; font-size: 16px; letter-spacing: 3px; margin: 0 0 12px; }
+  .verse { color: #fff; font-size: clamp(20px, 3vw, 34px); font-weight: 600; line-height: 1.35; margin: 0; }
+
+  @media (max-width: 800px) {
+    .two { grid-template-columns: 1fr; }
+    .vol-text { width: 100%; }
+    .vol-text h2 { font-size: 36px; }
+  }
+  @media (max-width: 480px) {
+    .box { padding: 16px; }
+    .plan ul { grid-template-columns: 1fr; }
+  }
+</style>

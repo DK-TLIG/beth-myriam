@@ -1,0 +1,112 @@
+/* Beth Myriam — matches the old "Charity Foundation" theme: Poppins, light
+   grey body text, white header over photo heroes, teal accent. */
+
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/poppins-400.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/poppins-500.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/poppins-600.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/poppins-700.woff2") format("woff2"); }
+
+:root {
+  --font: "Poppins", system-ui, sans-serif;
+  --text: #a3a3a3;        /* body copy */
+  --heading: #727475;     /* headings */
+  --dark: #444444;
+  --header-bg: #3f3f3f;
+  --line: #f1f1f1;
+  --soft: #f9f9f9;
+  --teal: #00baa3;
+  --blue: #0088cc;
+  --violet: #7177d8;
+  --yellow: #f0b73a;
+  --orange: #ff9900;
+  --green: #75d69c;
+  --white: #ffffff;
+  --container: 1170px;
+  --gutter: 15px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 2em;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--white);
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  color: var(--heading);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: 35px; }
+h2 { font-size: 25px; }
+h3 { font-size: 20px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+h6 { font-size: 12px; }
+strong, b { font-weight: 600; color: var(--heading); }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: 70px 0; }
+.center { text-align: center; }
+.kicker {
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text);
+  font-weight: 400; margin: 0 0 6px;
+}
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Photo background with the theme's dark filter */
+.bg-photo { position: relative; background-size: cover; background-position: center; isolation: isolate; }
+.bg-photo::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: -1; }
+.bg-photo.light::before { background: rgba(0, 0, 0, 0.15); }
+
+/* Buttons */
+.btn {
+  display: inline-block; font: 500 14px/1 var(--font); color: #fff; background: var(--teal);
+  padding: 14px 26px; border-radius: 30px; border: 0; cursor: pointer; letter-spacing: 0.5px;
+  text-align: center; transition: filter 0.15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn-blue { background: var(--blue); border-radius: 5px; font-weight: 700; font-size: 18px; padding: 16px 22px; }
+.btn-orange { background: var(--orange); border-radius: 3px; font-size: 11px; padding: 8px 12px; font-weight: 400; }
+.btn-grey { background: #ebebeb; color: #666; border-radius: 3px; font-size: 13px; padding: 12px 20px; font-weight: 400; }
+.btn-green { background: var(--green); border-radius: 5px; font-size: 13px; padding: 14px 20px; }
+.btn-dark { background: #000; border-radius: 30px; font-size: 13px; text-transform: uppercase; }
+
+/* Long-form content (Markdown) */
+.prose { color: var(--text); font-size: 14px; line-height: 2em; }
+.prose h2, .prose h3, .prose h4 { margin-top: 1.6em; }
+.prose a { color: var(--heading); text-decoration: underline; text-underline-offset: 2px; }
+.prose img { margin: 1em 0; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose blockquote { margin: 1.5em 0; padding-left: 1em; border-left: 3px solid var(--line); }
+.prose > :first-child { margin-top: 0; }
+
+/* Forms (shared by contact, volunteer, newsletter) */
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--text); }
+.form input[type="text"], .form input[type="email"], .form select, .form textarea {
+  width: 100%; font: 300 14px/1.5 var(--font); color: var(--dark);
+  background: var(--soft); border: 1px solid var(--line); border-radius: 0; padding: 12px 16px;
+}
+.form textarea { min-height: 140px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--teal); outline-offset: 0; }
+.form .check { display: flex; gap: 10px; align-items: flex-start; }
+.form .check input { margin-top: 0.5em; }
+.form .hp { position: absolute; left: -9999px; }
+.form-status { margin: 0; padding: 12px 16px; border-radius: 3px; font-size: 14px; }
+.form-status[data-kind="ok"] { background: #e7f6ec; color: #085229; }
+.form-status[data-kind="error"] { background: #ffeded; color: #661d1d; }

@@ -1,0 +1,21 @@
+# Copy to .dev.vars for `npm run preview` (wrangler pages dev). Never commit .dev.vars.
+# In Cloudflare: Pages project → Settings → Variables and Secrets (encrypt the secrets).
+
+# Stripe (same account as GiveWP). Use sk_test_... locally and for Preview.
+STRIPE_SECRET_KEY=sk_test_xxx
+
+# Brevo (same account as the newsletter): Settings → SMTP & API → API keys
+BREVO_API_KEY=xkeysib-xxx
+BREVO_LIST_ID=2
+# Optional: double opt-in template ID (Brevo → Templates). Leave empty to add contacts directly.
+BREVO_DOI_TEMPLATE_ID=
+# Sender must be a verified sender/domain in Brevo
+MAIL_FROM=website@bethmyriam.org
+MAIL_FROM_NAME=Beth Myriam website
+# Where form submissions go (comma-separated for several)
+CONTACT_TO=contact@bethmyriam.org
+VOLUNTEER_TO=contact@bethmyriam.org
+
+# Cloudflare Turnstile. These are Cloudflare's official test keys (always pass);
+# put the real secret in Cloudflare and the real site key in Sveltia → Settings → Site.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

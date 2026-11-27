@@ -1,0 +1,11 @@
+{
+  "emailLabel": "Enter your email address to subscribe",
+  "firstNameLabel": "Enter your FIRSTNAME",
+  "lastNameLabel": "Enter your LASTNAME",
+  "consentLabel": "I agree to receive your newsletters and accept the data privacy statement.",
+  "unsubscribeNote": "You may unsubscribe at any time using the link in our newsletter.",
+  "buttonLabel": "SUBSCRIBE",
+  "successMessage": "Your subscription has been successful.",
+  "confirmMessage": "Thank you! Please check your inbox and click the link to confirm your subscription.",
+  "errorMessage": "Your subscription could not be saved. Please try again."
+}

@@ -1,0 +1,34 @@
+---
+// Shows the result after a form function redirects back with
+// ?form=<name>&status=<code>. Messages are props so pages/data can edit them.
+interface Props {
+  form: string;
+  messages?: Record<string, string>;
+}
+const defaults: Record<string, string> = {
+  sent: "Thank you! Your message has been sent.",
+  invalid: "Please fill in all required fields with a valid email address.",
+  captcha: "Please confirm you are not a robot and try again.",
+  error: "Sorry, something went wrong. Please try again later.",
+};
+const { form, messages = {} } = Astro.props;
+const all = { ...defaults, ...messages };
+---
+
+<p class="form-status" role="status" hidden data-form-status={form} data-messages={JSON.stringify(all)}></p>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const name = q.get("form");
+  const status = q.get("status");
+  if (name && status) {
+    const box = document.querySelector<HTMLElement>(`[data-form-status="${CSS.escape(name)}"]`);
+    if (box) {
+      const msgs = JSON.parse(box.dataset.messages || "{}");
+      box.textContent = msgs[status] ?? msgs.error;
+      box.dataset.kind = status === "sent" || status === "confirm" ? "ok" : "error";
+      box.hidden = false;
+      box.scrollIntoView({ block: "center" });
+    }
+  }
+</script>

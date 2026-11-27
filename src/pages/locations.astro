@@ -1,0 +1,53 @@
+---
+// Locations index, generated from the Locations collection, grouped by
+// continent (anchors #Asia, #SouthAmerica, ... match the old page).
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { mainPage } from "../lib/main";
+import { dims } from "../lib/images";
+
+const { data: d, Content, hasBody } = await mainPage("locations");
+const all = (await getCollection("locations", ({ data }: any) => !data.draft)).sort(
+  (a: any, b: any) => a.data.order - b.data.order || a.data.cardTitle.localeCompare(b.data.cardTitle)
+);
+const groups = (d.continents ?? []).map((c: any) => ({ ...c, items: all.filter((l: any) => l.data.continent === c.id) }));
+---
+
+<BaseLayout title={d.title} description={d.description}>
+  <div class="container wrap">
+    <h1 class="visually-hidden">{d.heroTitle ?? d.title}</h1>
+    {hasBody && <div class="prose"><Content /></div>}
+    {groups.filter((g: any) => g.items.length).map((g: any) => (
+      <section id={g.id} aria-labelledby={`h-${g.id}`}>
+        <h2 id={`h-${g.id}`} class="continent">{g.name}</h2>
+        <ul class="cards">
+          {g.items.map((l: any) => {
+            const img = l.data.cardImage || l.data.featuredImage;
+            return (
+              <li>
+                {img && <img src={img} alt="" {...dims(img)} loading="lazy" decoding="async" />}
+                <h3><a href={`/${l.data.slug}/`}>{l.data.cardTitle}</a></h3>
+                <p>{l.data.excerpt}</p>
+                <a class="btn btn-grey" href={`/${l.data.slug}/`} aria-label={`${d.readMore}: ${l.data.cardTitle}`}>{d.readMore}</a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { padding-top: 30px; padding-bottom: 60px; }
+  section { scroll-margin-top: 20px; }
+  .continent { font-size: 30px; font-weight: 700; margin: 30px 0 20px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 30px; }
+  .cards li { display: flex; flex-direction: column; }
+  .cards img { width: 100%; aspect-ratio: 270 / 202; object-fit: cover; margin-bottom: 14px; }
+  .cards h3 { font-size: 20px; font-weight: 500; margin: 0 0 6px; }
+  .cards p { font-size: 13px; line-height: 1.75; flex: 1; }
+  .cards .btn { align-self: flex-start; margin-top: 10px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+</style>

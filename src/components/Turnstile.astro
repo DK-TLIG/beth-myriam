@@ -1,0 +1,28 @@
+---
+// Cloudflare Turnstile widget. Adds the hidden "cf-turnstile-response" field
+// to the surrounding form; the Pages Function verifies it.
+// The Turnstile script is loaded once per page, and only when a visitor
+// starts using a form, so plain page views load no third-party JavaScript.
+import site from "../data/site.json";
+---
+
+<div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>
+
+<script>
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    s.async = true;
+    document.head.append(s);
+  };
+  document.querySelectorAll(".cf-turnstile").forEach((el) => {
+    const form = el.closest("form");
+    form?.addEventListener("focusin", load, { once: true });
+    form?.addEventListener("pointerdown", load, { once: true });
+  });
+  // Came back from a failed submit: show the widget straight away.
+  if (new URLSearchParams(location.search).has("status")) load();
+</script>

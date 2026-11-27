@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+import { mainPage } from "../lib/main";
+import { dims } from "../lib/images";
+import home from "../data/home.json";
+
+const { data: d, Content } = await mainPage("contact");
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.image}>
+  <div class="container grid">
+    <div>
+      <h1 class="h">{d.title}</h1>
+      <div class="prose"><Content /></div>
+      <ContactForm id="contact-form" />
+    </div>
+    {d.image && <img src={d.image} alt="" {...dims(d.image)} />}
+  </div>
+  <div class="container"><NewsletterForm title={home.newsletterTitle} /></div>
+</BaseLayout>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-top: 40px; align-items: start; }
+  .h { font-size: 28px; font-weight: 700; }
+  .grid :global(.prose h3) { font-size: 18px; font-weight: 400; margin-top: 1em; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,31 @@
+---
+// Volunteer profile cards (home page and Become a Volunteer page).
+import { dims } from "../lib/images";
+
+interface Volunteer { name: string; place: string; image: string; text: string }
+interface Props { items: Volunteer[] }
+const { items } = Astro.props;
+---
+
+<ul class="cards">
+  {items.map((v) => (
+    <li>
+      <img src={v.image} alt={v.name} {...dims(v.image)} loading="lazy" decoding="async" />
+      <div class="body">
+        <h3>{v.name}</h3>
+        <p class="place">{v.place}</p>
+        <p>{v.text}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  li { text-align: center; }
+  img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .body { padding: 20px; }
+  h3 { font-weight: 400; font-size: 20px; margin: 0 0 4px; }
+  .place { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 14px; }
+  p { font-size: 13px; line-height: 1.85; }
+</style>

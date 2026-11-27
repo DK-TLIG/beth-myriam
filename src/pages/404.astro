@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="container wrap">
+    <h1>Page not found</h1>
+    <p>Sorry, that page doesn't exist (any more).</p>
+    <p><a class="btn" href="/">Go to the front page</a> <a class="btn btn-grey" href="/locations/">See our locations</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { padding: 90px var(--gutter) 110px; text-align: center; }
+  .btn + .btn { margin-left: 10px; }
+</style>

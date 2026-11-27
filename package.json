@@ -1,0 +1,24 @@
+{
+  "name": "bethmyriam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/import-wp.mjs --images",
+    "build": "astro build",
+    "preview": "npm run build && wrangler pages dev dist",
+    "import:wp": "node scripts/import-wp.mjs",
+    "check:urls": "node scripts/check-urls.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.4",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.1"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.7",
+    "sharp": "^0.35.5",
+    "turndown": "^7.2.5",
+    "wrangler": "^4.169.0"
+  }
+}

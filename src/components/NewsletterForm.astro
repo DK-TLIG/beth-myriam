@@ -1,0 +1,54 @@
+---
+// Newsletter signup -> /api/newsletter -> Brevo contact list (same Brevo
+// account as before; replaces the embedded sibforms.com form + reCAPTCHA).
+import Turnstile from "./Turnstile.astro";
+import FormStatus from "./FormStatus.astro";
+import t from "../data/newsletter.json";
+
+interface Props { title?: string }
+const { title } = Astro.props;
+const id = "newsletter";
+const here = Astro.url.pathname;
+---
+
+<section class="newsletter" id={id}>
+  {title && <h2>{title}</h2>}
+  <div class="panel">
+    <form class="form card" method="POST" action="/api/newsletter">
+      <input type="hidden" name="form" value={id} />
+      <input type="hidden" name="return" value={`${here}#${id}`} />
+      <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      <FormStatus form={id} messages={{ sent: t.successMessage, confirm: t.confirmMessage, error: t.errorMessage }} />
+      <label><b>{t.emailLabel} <span class="req">*</span></b>
+        <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="EMAIL" /></label>
+      <label><b>{t.firstNameLabel} <span class="req">*</span></b>
+        <input type="text" name="firstName" required maxlength="100" autocomplete="given-name" placeholder="FIRSTNAME" /></label>
+      <label><b>{t.lastNameLabel} <span class="req">*</span></b>
+        <input type="text" name="lastName" required maxlength="100" autocomplete="family-name" placeholder="LASTNAME" /></label>
+      <label class="check">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span>{t.consentLabel}<span class="req">*</span></span>
+      </label>
+      <small>{t.unsubscribeNote}</small>
+      <Turnstile />
+      <div><button type="submit" class="sub">{t.buttonLabel}</button></div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .newsletter { padding: 30px 0 40px; }
+  h2 { color: var(--violet); text-align: center; font-size: 40px; font-weight: 600; padding: 30px 15px 10px; margin: 0; }
+  .panel { background: #eff2f7; padding: 32px 16px; max-width: var(--container); margin: 0 auto; }
+  .card {
+    max-width: 540px; margin: 0 auto; background: #fff; border: 1px solid #c0ccd9; border-radius: 3px;
+    padding: 24px 16px; text-align: left; font-family: Helvetica, Arial, sans-serif;
+  }
+  .card b { color: #3c4858; font-size: 15px; font-weight: 700; }
+  .card input[type="email"], .card input[type="text"] { border: 1px solid #c0ccd9; border-radius: 3px; background: #fafbfc; margin-top: 6px; }
+  .req { color: #ff4949; }
+  small { color: #8390a4; font-size: 11px; line-height: 1.4; }
+  .sub { font: 700 15px Helvetica, Arial, sans-serif; color: #fff; background: #3e4857; border: 0; border-radius: 3px; padding: 10px 16px; cursor: pointer; }
+  .sub:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 600px) { h2 { font-size: 28px; } }
+</style>

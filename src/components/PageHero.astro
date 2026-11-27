@@ -1,0 +1,37 @@
+---
+// Photo header with title and breadcrumb (theme "page header image layout 3").
+import site from "../data/site.json";
+
+interface Props { title: string; image?: string; crumb?: string; crumbs?: { label: string; href: string }[] }
+const { title, image, crumb, crumbs = [] } = Astro.props;
+const bg = image || site.defaultHeaderImage;
+---
+
+<section class="hero bg-photo" style={`background-image:url('${bg}')`}>
+  <div class="container">
+    <h1>{title}</h1>
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href="/">Home</a>
+      {crumbs.map((c) => (
+        <><span aria-hidden="true">›</span><a href={c.href}>{c.label}</a></>
+      ))}
+      <span aria-hidden="true">›</span>
+      <span aria-current="page">{crumb ?? title}</span>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { text-align: center; color: #fff; padding: 110px 0 0; }
+  h1 { color: #fff; font-size: 50px; font-weight: 700; margin: 0; padding: 15px; line-height: 1.1; }
+  .crumbs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; padding: 75px 0 18px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 400;
+  }
+  .crumbs a:hover { opacity: 0.8; }
+  @media (max-width: 600px) {
+    .hero { padding-top: 90px; }
+    h1 { font-size: 34px; }
+    .crumbs { padding-top: 40px; }
+  }
+</style>

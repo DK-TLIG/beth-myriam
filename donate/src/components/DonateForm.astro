@@ -1,0 +1,118 @@
+---
+// Donation form. Works without JavaScript (plain form POST); the small
+// script only switches which preset amounts are visible and shows errors.
+import settings from "../data/donate.json";
+
+const {
+  heading,
+  intro,
+  defaultFrequency = "monthly",
+  oneOffAmounts = [],
+  monthlyAmounts = [],
+  buttonLabel = "Donate",
+  manageUrl,
+} = settings;
+
+const fmt = (n: number) => n.toLocaleString("da-DK");
+---
+
+<form class="donate" method="POST" action="/api/donate">
+  {heading && <h2>{heading}</h2>}
+  {intro && <p class="intro">{intro}</p>}
+
+  <fieldset class="freq">
+    <legend>How often?</legend>
+    <label>
+      <input type="radio" name="frequency" value="once" checked={defaultFrequency === "once"} />
+      <span>One-off</span>
+    </label>
+    <label>
+      <input type="radio" name="frequency" value="monthly" checked={defaultFrequency !== "once"} />
+      <span>Monthly</span>
+    </label>
+  </fieldset>
+
+  <fieldset class="amounts" data-for="once">
+    <legend>Amount</legend>
+    {oneOffAmounts.map((a: number, i: number) => (
+      <label>
+        <input type="radio" name="amount_once" value={a} checked={i === 0} />
+        <span>{fmt(a)} kr</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <fieldset class="amounts" data-for="monthly">
+    <legend>Amount per month</legend>
+    {monthlyAmounts.map((a: number, i: number) => (
+      <label>
+        <input type="radio" name="amount_monthly" value={a} checked={i === 0} />
+        <span>{fmt(a)} kr</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <label class="custom">
+    Other amount (kr)
+    <input type="number" name="custom_amount" min="20" max="100000" step="1" inputmode="numeric" />
+  </label>
+
+  <p class="error" role="alert" hidden></p>
+
+  <button type="submit">{buttonLabel}</button>
+
+  {manageUrl && (
+    <p class="manage">
+      Already a monthly donor? <a href={manageUrl}>Change or cancel your donation</a>
+    </p>
+  )}
+</form>
+
+<script>
+  const form = document.querySelector("form.donate");
+  if (form) {
+    const sync = () => {
+      const freq = form.querySelector('input[name="frequency"]:checked')?.value ?? "monthly";
+      form.querySelectorAll("[data-for]").forEach((fs) => {
+        fs.hidden = fs.dataset.for !== freq;
+      });
+    };
+    form.addEventListener("change", (e) => {
+      if (e.target?.name === "frequency") sync();
+    });
+    sync();
+
+    const messages = {
+      amount: "Please choose an amount between 20 and 100,000 kr.",
+      stripe: "Something went wrong with the payment service. Please try again.",
+      config: "Donations are not set up yet. Please contact us.",
+    };
+    const code = new URLSearchParams(location.search).get("error");
+    const box = form.querySelector(".error");
+    if (code && box) {
+      box.textContent = messages[code] ?? messages.stripe;
+      box.hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .donate { max-width: 32rem; display: grid; gap: 1rem; }
+  .donate [hidden] { display: none !important; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  legend { font-weight: 600; margin-bottom: 0.5rem; width: 100%; }
+  fieldset label { position: relative; }
+  fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  fieldset span {
+    display: inline-block; padding: 0.6rem 1.1rem; border: 2px solid currentColor;
+    border-radius: 999px; cursor: pointer; opacity: 0.7;
+  }
+  .donate { --accent: #1a5d3a; }
+  fieldset input:checked + span { opacity: 1; background: var(--accent); border-color: var(--accent); color: #fff; }
+  fieldset input:focus-visible + span { outline: 3px solid; outline-offset: 2px; }
+  .custom { display: grid; gap: 0.3rem; }
+  .custom input { padding: 0.6rem; font: inherit; max-width: 12rem; }
+  button { padding: 0.8rem 1.6rem; font: inherit; font-weight: 600; cursor: pointer; justify-self: start; }
+  .error { color: #b00020; margin: 0; }
+  .manage { font-size: 0.9em; margin: 0; }
+</style>
