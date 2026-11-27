@@ -64,10 +64,24 @@ const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" 
       </>
     )}
 
-    {kind === "location" && <p class="back"><a class="btn btn-green" href="/locations/">Back to Locations</a></p>}
-    {kind === "post" && <p class="back"><a class="btn btn-dark" href="/blog/">Back to Blog</a></p>}
+    {kind === "location" && <p class="back"><a class="btn btn-green" href="/locations/" data-back>Back to Locations</a></p>}
+    {kind === "post" && <p class="back"><a class="btn btn-dark" href="/blog/" data-back>Back to Blog</a></p>}
   </div>
 </BaseLayout>
+
+<script>
+  // If we came from the list page, go back in history so the browser restores its scroll position.
+  const back = document.querySelector<HTMLAnchorElement>("a[data-back]");
+  back?.addEventListener("click", (e) => {
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin && ref.pathname === new URL(back.href).pathname && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch {}
+  });
+</script>
 
 <style>
   .wrap { padding-top: 50px; padding-bottom: 60px; }
