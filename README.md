@@ -39,10 +39,28 @@ scripts/
 source/           export, backup, mirror — NOT committed (secrets + donor data)
 ```
 
+## Setup after cloning
+
+Needs Node.js 22 or newer, which includes npm (version in `.nvmrc`).
+
+```sh
+# Fedora
+sudo dnf install nodejs22-bin nodejs22-npm-bin     # gives plain `node` and `npm` commands
+# Debian/Ubuntu: see https://nodejs.org/en/download (the distro package is often too old)
+# macOS:        brew install node@22
+node -v                              # should print v22 or newer
+
+git clone <repo-url> bethmyriam && cd bethmyriam
+npm ci                               # installs exactly what package-lock.json lists
+cp .dev.vars.example .dev.vars       # only needed for `npm run preview`
+```
+
+`source/` (export, mirror) is not in the repo; it is only needed to re-run the
+WordPress importer, never for building or editing the site.
+
 ## Develop
 
 ```sh
-npm install
 npm run dev                         # http://localhost:4321 (no Functions)
 
 cp .dev.vars.example .dev.vars      # fill in test keys; never commit .dev.vars
@@ -53,7 +71,7 @@ node scripts/check-urls.mjs         # with preview running: every old URL resolv
 ## Cloudflare Pages
 
 - Framework preset: Astro. Build command `npm run build`, output directory `dist`.
-- Environment variable `NODE_VERSION=22`.
+- Node version: Cloudflare reads `.nvmrc` (22). Setting `NODE_VERSION=22` also works.
 - Variables and Secrets (encrypt the secret ones; use test keys for Preview):
 
 | Name | What |
