@@ -7,9 +7,8 @@ kicker: "HELP US"
 subtitle: "By Credit Card or Bank transfer"
 links:
   - { label: "To ask for more information click here", url: "/contact/" }
-  - { label: "Bank transfer details", url: "#bank-transfer" }
 bankHeading: "by BANK TRANSFER"
-quote: "``Above all, love each other deeply`` ― I Peter 4:8"
+quote: "“Above all, love each other deeply” ― 1 Peter 4:8"
 quotes:
   - "“It is not how much you give, but how much love you put into giving.” ― Mother Teresa"
   - "“Now, you are the body of Christ and each one of you is a part of it” – 1 Corinthians 12:27"

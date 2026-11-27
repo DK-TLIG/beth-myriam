@@ -12,6 +12,8 @@ const money = (n: number) =>
   new Intl.NumberFormat("en-IE", { style: "currency", currency: donate.currency, minimumFractionDigits: 2 }).format(n);
 const vimeoId = home.vimeoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
 const lines = (s: string) => s.split("\n");
+// "Help Us" cards = monthly donation options marked "show on home page"
+const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOnHome);
 ---
 
 <BaseLayout title={home.title} fullTitle={`${site.name} – ${site.tagline}`} description={home.description} image={home.slides[0]?.image} overlay>
@@ -20,12 +22,12 @@ const lines = (s: string) => s.split("\n");
   <section class="help bg-photo light" style={`background-image:url('${home.helpUs.backgroundImage}')`}>
     <div class="box">
       <h2>{home.helpUs.title}</h2>
-      {home.helpUs.cards.map((c) => (
-        <a class="plan" href={`/donate-now/?amount=${c.amount}&frequency=${c.frequency}#donate`} style={`--plan:${c.color}`}>
+      {cards.map((c: any) => (
+        <a class="plan" href={`/donate-now/?amount=${c.amount}&frequency=monthly#donate`} style={`--plan:${c.color}`}>
           <span class="plan-label">{c.label}</span>
           <span class="plan-amount">{money(c.amount)}</span>
-          <span class="plan-per">{c.frequency === "monthly" ? "PER MONTH" : "ONE-OFF"}</span>
-          <ul>{c.perks.map((p) => <li>{p}</li>)}</ul>
+          <span class="plan-per">PER MONTH</span>
+          {c.perks?.length > 0 && <ul>{c.perks.map((p: string) => <li>{p}</li>)}</ul>}
         </a>
       ))}
       <a class="btn btn-blue" href="/donate-now/#donate">{home.helpUs.buttonLabel}</a>
@@ -88,7 +90,7 @@ const lines = (s: string) => s.split("\n");
   }
   .plan:hover { transform: translateY(-2px); }
   .plan:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-  .plan-label { font-weight: 600; letter-spacing: 2px; font-size: 13px; }
+  .plan-label { font-weight: 600; letter-spacing: 2px; font-size: 13px; text-transform: uppercase; }
   .plan-amount { font-size: 28px; line-height: 1.3; }
   .plan-per { font-size: 10px; letter-spacing: 2px; }
   .plan ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }

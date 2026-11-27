@@ -9,8 +9,12 @@
 
 :root {
   --font: "Poppins", system-ui, sans-serif;
-  --text: #a3a3a3;        /* body copy */
-  --heading: #727475;     /* headings */
+  /* The old theme used #a3a3a3 body text (2.5:1 on white, hard to read).
+     These keep the same grey look but pass WCAG AA contrast. */
+  --text: #616161;        /* body copy, 6.2:1 */
+  --heading: #5f6163;     /* headings, 6.3:1 */
+  --muted: #767676;       /* small labels/kickers, 4.5:1 */
+  --field-border: #c4c4c4;
   --dark: #444444;
   --header-bg: #3f3f3f;
   --line: #f1f1f1;
@@ -32,8 +36,8 @@ body {
   margin: 0;
   font-family: var(--font);
   font-size: 14px;
-  line-height: 2em;
-  font-weight: 300;
+  line-height: 1.9em;
+  font-weight: 400;
   color: var(--text);
   background: var(--white);
 }
@@ -59,7 +63,7 @@ strong, b { font-weight: 600; color: var(--heading); }
 .section { padding: 70px 0; }
 .center { text-align: center; }
 .kicker {
-  font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--text);
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted);
   font-weight: 400; margin: 0 0 6px;
 }
 .visually-hidden {
@@ -97,11 +101,12 @@ strong, b { font-weight: 600; color: var(--heading); }
 
 /* Forms (shared by contact, volunteer, newsletter) */
 .form { display: grid; gap: 14px; }
-.form label { display: grid; gap: 4px; font-size: 13px; color: var(--text); }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--heading); }
 .form input[type="text"], .form input[type="email"], .form select, .form textarea {
-  width: 100%; font: 300 14px/1.5 var(--font); color: var(--dark);
-  background: var(--soft); border: 1px solid var(--line); border-radius: 0; padding: 12px 16px;
+  width: 100%; font: 400 15px/1.5 var(--font); color: #222;
+  background: #fff; border: 1px solid var(--field-border); border-radius: 3px; padding: 12px 14px;
 }
+.form ::placeholder { color: #8a8a8a; opacity: 1; }
 .form textarea { min-height: 140px; resize: vertical; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--teal); outline-offset: 0; }
 .form .check { display: flex; gap: 10px; align-items: flex-start; }

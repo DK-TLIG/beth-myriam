@@ -1,112 +1,121 @@
 ---
-// Donation form. Works without JavaScript (plain form POST); the small
-// script only switches which preset amounts are visible, applies
-// ?amount=…&frequency=… from links (e.g. "Feed one child") and shows errors.
+// Donation form: impact cards ("Feed one child – €18 / month") instead of
+// bare amounts, so donors see what their gift does. Mobile first: one card
+// per row, big tap targets, nothing changes off-screen.
+//
+// Works without JavaScript (plain form POST to /api/donate). The script only
+// switches monthly/one-off cards, applies ?amount=…&frequency=… links, keeps
+// the button text in sync ("Donate €18 every month") and shows errors.
 import settings from "../data/donate.json";
 
-const {
-  heading,
-  intro,
-  currency = "EUR",
-  defaultFrequency = "monthly",
-  oneOffAmounts = [],
-  monthlyAmounts = [],
-  minAmount = 5,
-  maxAmount = 100000,
-  buttonLabel = "Donate",
-  manageUrl,
-} = settings;
+const s = settings as any;
+const currency: string = s.currency || "EUR";
+const freqDefault: "monthly" | "once" = s.defaultFrequency === "once" ? "once" : "monthly";
+const groups = [
+  { freq: "monthly", name: "amount_monthly", options: s.monthlyOptions ?? [], per: " / month" },
+  { freq: "once", name: "amount_once", options: s.oneOffOptions ?? [], per: "" },
+] as const;
 
 const money = (n: number) =>
   new Intl.NumberFormat("en-IE", { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const symbol = money(0).replace(/[\d.,\s]/g, "");
 ---
 
-<form class="donate" id="donate" method="POST" action="/api/donate" data-min={minAmount} data-max={maxAmount}>
-  {heading && <h2>{heading}</h2>}
-  {intro && <p class="intro">{intro}</p>}
+<form class="donate" id="donate" method="POST" action="/api/donate" data-symbol={symbol}>
+  {s.heading && <h2>{s.heading}</h2>}
+  {s.intro && <p class="intro">{s.intro}</p>}
 
   <fieldset class="freq">
-    <legend>How often?</legend>
-    <label>
-      <input type="radio" name="frequency" value="once" checked={defaultFrequency === "once"} />
-      <span>One-off</span>
-    </label>
-    <label>
-      <input type="radio" name="frequency" value="monthly" checked={defaultFrequency !== "once"} />
-      <span>Monthly</span>
-    </label>
+    <legend class="visually-hidden">How often?</legend>
+    <label><input type="radio" name="frequency" value="monthly" checked={freqDefault === "monthly"} /><span>Monthly</span></label>
+    <label><input type="radio" name="frequency" value="once" checked={freqDefault === "once"} /><span>One-off</span></label>
   </fieldset>
 
-  <fieldset class="amounts" data-for="once">
-    <legend>Amount</legend>
-    {oneOffAmounts.map((a: number, i: number) => (
-      <label>
-        <input type="radio" name="amount_once" value={a} checked={i === 0} />
-        <span>{money(a)}</span>
+  {groups.map((g) => (
+    <fieldset class="options" data-for={g.freq} hidden={g.freq !== freqDefault}>
+      <legend class="visually-hidden">{g.freq === "monthly" ? "Monthly gift" : "One-off gift"}</legend>
+      {g.options.map((o: any, i: number) => (
+        <label class="card" style={`--c:${o.color || "#00baa3"}`}>
+          <input type="radio" name={g.name} value={o.amount} checked={i === 0} data-label={o.label} />
+          <span class="body">
+            <span class="top">
+              <span class="label">{o.label}</span>
+              <span class="amount">{money(o.amount)}<small>{g.per}</small></span>
+            </span>
+            {o.text && <span class="text">{o.text}</span>}
+            {o.perks?.length > 0 && <span class="perks">{o.perks.map((p: string) => <span>{p}</span>)}</span>}
+          </span>
+        </label>
+      ))}
+      <label class="card other" style="--c:#5f6163">
+        <input type="radio" name={g.name} value="custom" checked={g.options.length === 0} data-label={s.otherLabel} />
+        <span class="body">
+          <span class="top"><span class="label">{s.otherLabel}</span></span>
+          <span class="text">{s.otherText}</span>
+        </span>
       </label>
-    ))}
-  </fieldset>
-
-  <fieldset class="amounts" data-for="monthly">
-    <legend>Amount per month</legend>
-    {monthlyAmounts.map((a: number, i: number) => (
-      <label>
-        <input type="radio" name="amount_monthly" value={a} checked={i === 0} />
-        <span>{money(a)}</span>
-      </label>
-    ))}
-  </fieldset>
+    </fieldset>
+  ))}
 
   <label class="custom">
-    Other amount ({symbol})
-    <input type="number" name="custom_amount" min={minAmount} max={maxAmount} step="1" inputmode="numeric" />
+    <span>Your amount ({symbol}) <small class="per-hint"></small></span>
+    <input type="number" name="custom_amount" min={s.minAmount} max={s.maxAmount} step="1" inputmode="numeric" />
   </label>
 
-  <p class="error" role="alert" hidden data-min-text={money(minAmount)} data-max-text={money(maxAmount)}></p>
+  <p class="error" role="alert" hidden data-min-text={money(s.minAmount)} data-max-text={money(s.maxAmount)}></p>
 
-  <button type="submit">{buttonLabel}</button>
-
-  {manageUrl && (
-    <p class="manage">
-      Already a monthly donor? <a href={manageUrl}>Change or cancel your donation</a>
-    </p>
+  <button type="submit">Donate</button>
+  {s.secureNote && <p class="note">{s.secureNote}</p>}
+  {s.bankLinkLabel && <p class="note"><a href="/donate-now/#bank-transfer">{s.bankLinkLabel}</a></p>}
+  {s.manageUrl && (
+    <p class="note">Already a monthly donor? <a href={s.manageUrl}>Change or cancel your donation</a></p>
   )}
 </form>
 
 <script>
   const form = document.querySelector<HTMLFormElement>("form.donate");
   if (form) {
-    const sync = () => {
-      const freq = form.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? "monthly";
-      form.querySelectorAll<HTMLElement>("[data-for]").forEach((fs) => {
-        fs.hidden = fs.dataset.for !== freq;
-      });
-    };
-    form.addEventListener("change", (e) => {
-      const t = e.target as HTMLInputElement | null;
-      if (t?.name === "frequency") sync();
-      // Picking a preset clears a typed amount, so the preset is what gets charged.
-      if (t?.name?.startsWith("amount_")) (form.elements.namedItem("custom_amount") as HTMLInputElement).value = "";
-    });
+    const symbol = form.dataset.symbol ?? "€";
+    const custom = form.querySelector<HTMLLabelElement>(".custom")!;
+    const customInput = form.elements.namedItem("custom_amount") as HTMLInputElement;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const freq = () => form.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? "monthly";
+    const chosen = () => form.querySelector<HTMLInputElement>(`input[name="amount_${freq()}"]:checked`);
+    const fmt = (n: number) => `${symbol}${n.toLocaleString("en-IE", { maximumFractionDigits: 2 })}`;
 
-    // Links like /donate-now/?amount=18&frequency=monthly
+    const sync = () => {
+      const f = freq();
+      form.querySelectorAll<HTMLElement>("[data-for]").forEach((fs) => (fs.hidden = fs.dataset.for !== f));
+      const pick = chosen();
+      const isCustom = pick?.value === "custom";
+      custom.hidden = !isCustom;
+      customInput.required = isCustom;
+      if (!isCustom) customInput.value = ""; // a preset is what gets charged
+      const amount = isCustom ? Number(customInput.value.replace(",", ".")) : Number(pick?.value);
+      const when = f === "monthly" ? " every month" : " now";
+      button.textContent = amount > 0 ? `Donate ${fmt(amount)}${when}` : "Donate";
+    };
+    form.addEventListener("change", sync);
+    customInput.addEventListener("input", sync);
+
+    // Links like /donate-now/?amount=18&frequency=monthly (home page cards)
     const q = new URLSearchParams(location.search);
-    const freq = q.get("frequency");
-    if (freq === "once" || freq === "monthly") {
-      const r = form.querySelector<HTMLInputElement>(`input[name="frequency"][value="${freq}"]`);
+    const f = q.get("frequency");
+    if (f === "once" || f === "monthly") {
+      const r = form.querySelector<HTMLInputElement>(`input[name="frequency"][value="${f}"]`);
       if (r) r.checked = true;
     }
-    sync();
     const amount = Number(q.get("amount"));
     if (amount > 0) {
-      const current = form.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? "monthly";
-      const preset = form.querySelector<HTMLInputElement>(
-        `input[name="amount_${current}"][value="${amount}"]`
-      );
+      const preset = form.querySelector<HTMLInputElement>(`input[name="amount_${freq()}"][value="${amount}"]`);
       if (preset) preset.checked = true;
-      else (form.elements.namedItem("custom_amount") as HTMLInputElement).value = String(amount);
+      else {
+        const other = form.querySelector<HTMLInputElement>(`input[name="amount_${freq()}"][value="custom"]`);
+        if (other) other.checked = true;
+        customInput.value = String(amount);
+      }
     }
+    sync();
 
     const box = form.querySelector<HTMLElement>(".error");
     const messages: Record<string, string> = {
@@ -123,29 +132,56 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
 </script>
 
 <style>
-  .donate { max-width: 32rem; display: grid; gap: 1rem; text-align: left; color: var(--heading); }
-  .donate h2 { margin: 0; }
-  .intro { margin: 0; color: var(--text); }
+  .donate { width: 100%; max-width: 34rem; display: grid; gap: 14px; text-align: left; color: var(--heading); }
   .donate [hidden] { display: none !important; }
-  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  legend { font-weight: 600; margin-bottom: 0.5rem; width: 100%; padding: 0; }
-  fieldset label { position: relative; }
-  fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  fieldset span {
-    display: inline-block; padding: 0.45rem 1.1rem; border: 2px solid currentColor;
-    border-radius: 999px; cursor: pointer; opacity: 0.75; font-weight: 500;
+  h2 { margin: 0; font-size: 22px; }
+  .intro { margin: 0; color: var(--text); }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+  /* Monthly / One-off segmented toggle */
+  .freq { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 2px solid var(--teal); border-radius: 999px; padding: 3px; }
+  .freq label { position: relative; }
+  .freq input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .freq span { display: block; text-align: center; padding: 10px; border-radius: 999px; font-weight: 600; color: var(--heading); cursor: pointer; }
+  .freq input:checked + span { background: var(--teal); color: #fff; }
+  .freq input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* Impact cards */
+  .options { display: grid; gap: 10px; }
+  .card { position: relative; display: block; cursor: pointer; }
+  .card input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .card .body {
+    display: grid; gap: 4px; background: #fff; border: 2px solid #d6d6d6; border-left: 8px solid var(--c);
+    border-radius: 6px; padding: 12px 14px 12px 44px; transition: border-color 0.15s, box-shadow 0.15s;
   }
-  .donate { --accent: var(--teal); }
-  fieldset input:checked + span { opacity: 1; background: var(--accent); border-color: var(--accent); color: #fff; }
-  fieldset input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .custom { display: grid; gap: 0.3rem; font-weight: 600; }
-  .custom input { padding: 0.6rem; font: inherit; font-weight: 300; max-width: 12rem; border: 1px solid #ccc; }
+  /* radio dot */
+  .card .body::before {
+    content: ""; position: absolute; left: 20px; top: 16px; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid #9a9a9a; background: #fff;
+  }
+  .card input:checked + .body { border-color: var(--c); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+  .card input:checked + .body::before { border-color: var(--c); background: radial-gradient(var(--c) 0 5px, #fff 6px); }
+  .card input:focus-visible + .body { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+  .label { font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: #333; }
+  .amount { font-size: 22px; font-weight: 600; color: #222; white-space: nowrap; }
+  .amount small { font-size: 13px; font-weight: 400; color: var(--text); }
+  .text { font-size: 14px; line-height: 1.5; color: var(--text); }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; font-size: 13px; line-height: 1.8; color: #333; }
+  .perks span::before { content: "✓"; color: #11a83f; font-weight: 700; margin-right: 6px; }
+
+  .custom { display: grid; gap: 6px; font-weight: 600; }
+  .custom small { font-weight: 400; color: var(--text); }
+  .custom input { padding: 12px; font: 400 18px var(--font); max-width: 12rem; border: 1px solid var(--field-border); border-radius: 3px; }
+
   button {
-    padding: 0.9rem 1.8rem; font: 700 18px var(--font); cursor: pointer; justify-self: start;
-    background: var(--blue); color: #fff; border: 0; border-radius: 5px;
+    width: 100%; padding: 16px 20px; font: 700 18px var(--font); cursor: pointer;
+    background: var(--blue); color: #fff; border: 0; border-radius: 6px;
   }
+  button:hover { filter: brightness(1.08); }
   button:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
-  .error { color: #b00020; margin: 0; }
-  .manage { font-size: 0.9em; margin: 0; color: var(--text); }
-  .manage a { text-decoration: underline; }
+  .error { color: #b00020; margin: 0; font-weight: 500; }
+  .note { font-size: 13px; line-height: 1.5; margin: 0; color: var(--text); text-align: center; }
+  .note a { text-decoration: underline; color: var(--heading); }
+  @media (max-width: 420px) { .perks { grid-template-columns: 1fr; } .card .body { padding-left: 40px; } }
 </style>

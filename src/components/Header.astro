@@ -46,7 +46,12 @@ const isCurrent = (href: string) => (href === "/" ? here === "/" : here.startsWi
 
 <style>
   .site-header { background: var(--header-bg); border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
-  .site-header.overlay { position: absolute; inset: 0 0 auto 0; background: transparent; border-bottom: 0; }
+  /* Over photos: a dark-to-clear gradient keeps the white menu readable on
+     bright slides while the photo still shows through. */
+  .site-header.overlay {
+    position: absolute; inset: 0 0 auto 0; border-bottom: 0; padding-bottom: 40px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0) 100%);
+  }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
   .logo img { width: 213px; height: auto; max-height: 36px; object-fit: contain; object-position: left; }
   .menu ul { display: flex; list-style: none; margin: 0; padding: 0; }

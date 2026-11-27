@@ -47,7 +47,7 @@ const SPECIAL = {
   12: "/blog/",
   9163: "/donate-now/",
 };
-const PAGES = [1928 /* bank-transfer */, 1894 /* newsletter-welcome */];
+const PAGES = [1894 /* newsletter-welcome */];
 const LOCATIONS = [
   1651, 1767, 1770, 1774, 1778, 1784, 1792, 1793, 1794, 1795, 1796, 1798, 1799,
   1805, 1806, 1813, 1816, 1822, 1823, 1827, 8121, 9340, 10559, 10571, 10587,
@@ -68,15 +68,15 @@ const REDIRECT = {
   32: "/donate-now/", 34: THANKS, 6968: THANKS, 6969: "/donate-now/",
   6970: "/donate-now/", 39291: "/donate-now/", 7040: "/donate-now/",
   7619: "/donate-now/", 9193: "/donate-now/",
+  // bank details live on the donate page only (one place to maintain)
+  1928: "/donate-now/#bank-transfer",
   // newsletter plugin pages -> signup form on the home page
   2467: "/#newsletter", 2752: "/#newsletter",
 };
 
 // Theme sections at the end of a page that no longer make sense on their own
 // (decorative icon rows, a "Drop us a line" heading whose form was a widget).
-const TRIM = {
-  1928: /\n!\[\]\(\/uploads\/2017\/04\/icon-charity-white-1\.png\)[\s\S]*$/,
-};
+const TRIM = {};
 
 // ---------------------------------------------------------------------------
 // Export parsing (regex based: the file contains serialized PHP with NUL

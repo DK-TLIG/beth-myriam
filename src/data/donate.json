@@ -1,12 +1,54 @@
 {
-  "heading": "Support our work",
-  "intro": "Your donation goes directly to feeding the poor. Choose a one-off gift or become a monthly supporter.",
+  "heading": "Choose your gift",
+  "intro": "Your donation goes directly to feeding the poor.",
   "currency": "EUR",
   "defaultFrequency": "monthly",
-  "oneOffAmounts": [18, 54, 100, 250],
-  "monthlyAmounts": [18, 54, 100],
+  "monthlyOptions": [
+    {
+      "amount": 18,
+      "label": "Feed one child",
+      "text": "Gives one child daily meals for a month.",
+      "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
+      "color": "#e89b0c",
+      "showOnHome": true
+    },
+    {
+      "amount": 54,
+      "label": "Feed three children",
+      "text": "Gives three children daily meals for a month.",
+      "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
+      "color": "#0fa89a",
+      "showOnHome": true
+    }
+  ],
+  "oneOffOptions": [
+    {
+      "amount": 18,
+      "label": "One child, one month",
+      "text": "Gives one child daily meals for a month.",
+      "perks": [],
+      "color": "#e89b0c"
+    },
+    {
+      "amount": 54,
+      "label": "Three children, one month",
+      "text": "Gives three children daily meals for a month.",
+      "perks": [],
+      "color": "#0fa89a"
+    },
+    {
+      "amount": 216,
+      "label": "One child, one year",
+      "text": "Gives one child daily meals for a whole year (12 × €18).",
+      "perks": [],
+      "color": "#7177d8"
+    }
+  ],
+  "otherLabel": "Other amount",
+  "otherText": "Choose your own amount. Every gift helps.",
   "minAmount": 5,
   "maxAmount": 100000,
-  "buttonLabel": "Donate",
+  "secureNote": "You continue to Stripe's secure payment page: card, Apple Pay, Google Pay and more.",
+  "bankLinkLabel": "Prefer a bank transfer? See the account details",
   "manageUrl": ""
 }

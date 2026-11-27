@@ -36,7 +36,7 @@ export async function onRequestPost({ request, env }) {
 
   // A typed "other amount" wins over the preset buttons.
   const custom = String(form.get("custom_amount") ?? "").trim().replace(",", ".");
-  const preset = form.get(monthly ? "amount_monthly" : "amount_once");
+  const preset = form.get(monthly ? "amount_monthly" : "amount_once"); // a number or "custom"
   const euros = Number(custom || preset);
 
   if (!Number.isFinite(euros) || euros < MIN_AMOUNT || euros > MAX_AMOUNT) {
@@ -50,9 +50,14 @@ export async function onRequestPost({ request, env }) {
   p.set("line_items[0][quantity]", "1");
   p.set("line_items[0][price_data][currency]", CURRENCY);
   p.set("line_items[0][price_data][unit_amount]", String(cents));
+  // Name the line item after the chosen card ("Feed one child") so it shows
+  // on Stripe's checkout page and receipt.
+  const options = (monthly ? settings.monthlyOptions : settings.oneOffOptions) ?? [];
+  const option = custom ? null : options.find((o) => Number(o.amount) === euros);
+  const what = option?.label ? `${option.label} – ` : "";
   p.set(
     "line_items[0][price_data][product_data][name]",
-    monthly ? "Monthly donation – Beth Myriam" : "Donation – Beth Myriam"
+    `${what}${monthly ? "Monthly donation" : "Donation"} – Beth Myriam`
   );
   if (monthly) {
     p.set("line_items[0][price_data][recurring][interval]", "month");

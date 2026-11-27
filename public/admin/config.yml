@@ -318,19 +318,10 @@ collections:
           - name: helpUs
             label: “Help Us” box
             widget: object
+            hint: The cards come from Settings → Donation form (monthly options with “Show on home page”).
             fields:
               - { name: title, label: Title, widget: string }
               - { name: backgroundImage, label: Background, widget: image }
-              - name: cards
-                label: Donation cards
-                widget: list
-                hint: Each card links to the donation form with its amount pre-selected.
-                fields:
-                  - { name: label, label: Label, widget: string }
-                  - { name: amount, label: Amount (€), widget: number, value_type: int }
-                  - { name: frequency, label: Frequency, widget: select, options: [{ label: Monthly, value: monthly }, { label: One-off, value: once }] }
-                  - { name: perks, label: Ticks, widget: list, field: { name: perk, label: Text, widget: string } }
-                  - { name: color, label: Colour, widget: color }
               - { name: buttonLabel, label: Button text, widget: string }
           - { name: quote, label: Quote next to the video, widget: text }
           - { name: vimeoUrl, label: Vimeo video URL, widget: string, pattern: ['^https://(www\.)?vimeo\.com/', "Must be a vimeo.com link"] }
@@ -410,17 +401,25 @@ collections:
             options:
               - { label: Monthly, value: monthly }
               - { label: One-off, value: once }
-          - name: oneOffAmounts
-            label: One-off amounts (€)
+          - &donationOptions
+            name: monthlyOptions
+            label: Monthly gifts
             widget: list
-            field: { name: amount, label: Amount, widget: number, value_type: int, min: 1 }
-          - name: monthlyAmounts
-            label: Monthly amounts (€)
-            widget: list
-            field: { name: amount, label: Amount, widget: number, value_type: int, min: 1 }
+            summary: "{{label}} – €{{amount}}"
+            fields:
+              - { name: amount, label: Amount (€), widget: number, value_type: int, min: 1 }
+              - { name: label, label: Title, widget: string, hint: 'e.g. "Feed one child"' }
+              - { name: text, label: What the gift does, widget: string, required: false }
+              - { name: perks, label: Ticks, widget: list, required: false, field: { name: perk, label: Text, widget: string } }
+              - { name: color, label: Colour, widget: color }
+              - { name: showOnHome, label: Show on home page, widget: boolean, required: false }
+          - { <<: *donationOptions, name: oneOffOptions, label: One-off gifts }
+          - { name: otherLabel, label: “Other amount” title, widget: string }
+          - { name: otherText, label: “Other amount” text, widget: string }
           - { name: minAmount, label: Smallest allowed amount (€), widget: number, value_type: int, min: 1 }
           - { name: maxAmount, label: Largest allowed amount (€), widget: number, value_type: int }
-          - { name: buttonLabel, label: Button text, widget: string }
+          - { name: secureNote, label: Note under the button, widget: string, required: false }
+          - { name: bankLinkLabel, label: Bank transfer link text, widget: string, required: false }
           - name: manageUrl
             label: Stripe customer portal link
             hint: Stripe → Settings → Billing → Customer portal → login link. Lets monthly donors change or cancel.

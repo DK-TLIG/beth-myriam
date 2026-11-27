@@ -2,31 +2,31 @@
   "title": "Beth Myriam",
   "description": "Beth Myriam (Mary's House) feeds the poor: 33 volunteer-run centres in 20 countries serving 1,500,000 meals a year.",
   "slides": [
-    { "image": "/uploads/2019/04/gutter2.jpg", "text": "Rescue Me\nfrom the gutter", "textColor": "light" },
-    { "image": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg", "text": "Shelter Me\nand feed Me", "textColor": "dark" },
-    { "image": "/uploads/2019/02/unload-My-burden-and-fatigue.jpg", "text": "Unload My\nburden\nand fatigue", "textColor": "light" },
-    { "image": "/uploads/2019/02/support-Me-and-encourage-Me.jpg", "text": "Support Me and\nencourage Me", "textColor": "light" }
+    {
+      "image": "/uploads/2019/04/gutter2.jpg",
+      "text": "Rescue Me\nfrom the gutter",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg",
+      "text": "Shelter Me\nand feed Me",
+      "textColor": "dark"
+    },
+    {
+      "image": "/uploads/2019/02/unload-My-burden-and-fatigue.jpg",
+      "text": "Unload My\nburden\nand fatigue",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/support-Me-and-encourage-Me.jpg",
+      "text": "Support Me and\nencourage Me",
+      "textColor": "light"
+    }
   ],
   "slideSeconds": 6,
   "helpUs": {
     "title": "Help Us",
     "backgroundImage": "/uploads/2019/03/focus-15a.jpg",
-    "cards": [
-      {
-        "label": "FEED ONE CHILD",
-        "amount": 18,
-        "frequency": "monthly",
-        "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
-        "color": "#e89b0c"
-      },
-      {
-        "label": "FEED THREE CHILDREN",
-        "amount": 54,
-        "frequency": "monthly",
-        "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
-        "color": "#0fa89a"
-      }
-    ],
     "buttonLabel": "Donate Now"
   },
   "quote": "“Lift the oppressed and help the orphan;\nprotect Me, rescue Me from the gutter,\nshelter Me and feed Me,\nunload my burden and fatigue,\nsupport Me and encourage Me.\n\nAll that you do to the least of My brethren\nyou do it for Me;\nIC”\n\n(27/03/2002)",
@@ -34,10 +34,22 @@
   "stats": {
     "backgroundImage": "/uploads/2019/03/parallax-8-1-country.jpg",
     "items": [
-      { "value": 5, "label": "Continents" },
-      { "value": 20, "label": "Countries" },
-      { "value": 33, "label": "Beth Myriams" },
-      { "value": 1500000, "label": "Meals Yearly" }
+      {
+        "value": 5,
+        "label": "Continents"
+      },
+      {
+        "value": 20,
+        "label": "Countries"
+      },
+      {
+        "value": 33,
+        "label": "Beth Myriams"
+      },
+      {
+        "value": 1500000,
+        "label": "Meals Yearly"
+      }
     ]
   },
   "volunteersBanner": {
