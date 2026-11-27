@@ -7,13 +7,13 @@ continent: "Asia"
 order: 1
 excerpt: "the Beth Myriam feed 60-100 people every Tuesday for lunch in a community hall in Shibuya, where they are served a healthy meal of Hayashi rice (hashed pork with rice)"
 featuredImage: "/uploads/2025/09/505396474192855185-1536x864-1.jpeg"
+gallery:
+  - "/uploads/2025/09/IMG_1958.jpeg"
 cardImage: "/uploads/2019/03/BM-Tokyo-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "the Beth Myriam feed 60-100 people every Tuesday for lunch in a community hall in Shibuya, where they are served a healthy meal of Hayashi rice (hashed…"
 wpId: 1792
 ---
-![](/uploads/2025/09/IMG_1958.jpeg "IMG_1958")
-
 Beth Myriam Food Delivery Service for children, Tokyo Japan
 
 Beth Myriam in Tokyo was established in 2005 and ran a soup kitchen for the homeless in Shibuya Ward, Tokyo until March 2020, fully backed by Fr. Heinrich Jokiel S.J., who passed in 2023. The soup kitchen had to be stopped due to the 2020 Corona disaster. Since then, we have been looking for a way to restart, but since April 2024 we have resumed our services in a different, more modern way.
