@@ -263,7 +263,7 @@ function describe(text, max = 155) {
 function frontmatter(obj) {
   const lines = ["---"];
   for (const [k, v] of Object.entries(obj)) {
-    if (v === undefined || v === null || v === "") continue;
+    if (v === undefined || v === null || v === "" || (Array.isArray(v) && !v.length)) continue;
     if (Array.isArray(v)) {
       lines.push(`${k}:`);
       for (const x of v) lines.push(`  - ${JSON.stringify(x)}`);
@@ -428,7 +428,14 @@ async function main() {
       }) + md + "\n");
       checklist.push([it, np, "post"]);
     } else if (LOCATIONS.includes(it.id)) {
-      const { md, firstImage } = extractBody(it, { dropFirstImage: true });
+      const { md: rawMd, firstImage } = extractBody(it, { dropFirstImage: true });
+      // Images at the top of a location were WordPress's left image column:
+      // keep them as a `gallery` list (shown under the main photo), not in the text.
+      const gallery = [];
+      const md = rawMd.replace(/^(?:\s*!\[[^\]]*\]\(([^ )]+)[^)]*\)\s*)+/, (block) => {
+        for (const m of block.matchAll(/!\[[^\]]*\]\(([^ )]+)/g)) gallery.push(m[1]);
+        return "";
+      });
       const c = cards[it.id] || {};
       const text = plainText(md);
       write(path.join(CONTENT, "locations", slug + ".md"), frontmatter({
@@ -438,6 +445,7 @@ async function main() {
         order: c.order ?? 999,
         excerpt: c.excerpt || describe(text, 220),
         featuredImage: firstImage || c.cardImage,
+        gallery,
         cardImage: c.cardImage || firstImage,
         headerImage: headerImage(it),
         description: describe(c.excerpt || text),

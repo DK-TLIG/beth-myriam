@@ -50,7 +50,11 @@ const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" 
 
     {kind === "location" ? (
       <div class="location">
-        {d.featuredImage && <img class="lead" src={d.featuredImage} alt={d.cardTitle} {...dims(d.featuredImage)} />}
+        <div class="photos">
+          {[d.featuredImage, ...(d.gallery ?? [])].filter(Boolean).map((src: string, i: number) => (
+            <img src={src} alt={i === 0 ? d.cardTitle : ""} {...dims(src)} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+          ))}
+        </div>
         <div class="prose"><Content /></div>
       </div>
     ) : (
@@ -69,7 +73,10 @@ const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" 
   .wrap { padding-top: 50px; padding-bottom: 60px; }
   .title { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
   .meta { margin-top: -12px; font-size: 12px; letter-spacing: 1px; }
-  .location { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 60px; align-items: start; }
+  /* Photos left, text right (stacked on phones: photos first), like the old site. */
+  .location { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 50px; align-items: start; }
+  .photos { display: grid; gap: 24px; }
+  .photos img { width: 100%; height: auto; }
   .lead { width: 100%; max-width: 560px; height: auto; }
   .post-img { margin-bottom: 30px; }
   .back { text-align: right; margin-top: 30px; }

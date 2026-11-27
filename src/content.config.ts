@@ -36,6 +36,7 @@ const locations = defineCollection({
     continent: z.enum(CONTINENTS),
     order: z.number().default(999),
     cardImage: z.string().optional(),
+    gallery: z.array(z.string()).default([]), // more photos, under the main one
   }),
 });
 

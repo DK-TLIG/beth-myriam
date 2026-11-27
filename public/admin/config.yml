@@ -104,6 +104,11 @@ collections:
       - { name: excerpt, label: Text on the Locations page, widget: text }
       - { name: cardImage, label: Image on the Locations page, widget: image, required: false }
       - { name: featuredImage, label: Main image, widget: image, required: false }
+      - name: gallery
+        label: More photos (shown under the main image)
+        widget: list
+        required: false
+        field: { name: image, label: Photo, widget: image }
       - *headerImage
       - *date
       - *description
