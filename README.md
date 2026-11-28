@@ -142,11 +142,22 @@ once as monthly; check both in the Stripe dashboard (test mode).
 
 ## Editors (Sveltia CMS)
 
-1. Push this repo to GitHub.
-2. Deploy [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth) as a
-   Cloudflare Worker and create a GitHub OAuth app for it.
-3. In `public/admin/config.yml` set `backend.repo` and `backend.base_url`.
-4. Give editors write access to the repo. They sign in at `/admin/`.
+Editors sign in at `/admin/` with a username and password. They don't need a
+GitHub account. Sign-in, users and roles come from
+[Sveltia CMS Additions](https://sveltiacms.app/docs/additions), a Cloudflare
+Worker at `sveltia-cms-additions.webteam-70e.workers.dev`
+(`auth_type: additions` in `public/admin/config.yml`). It needs Sveltia CMS
+0.271.0 or later, pinned in `public/admin/index.html`.
+
+- First run: `/admin/` → "Use Admin Secret" (`ADMIN_SECRET` is in the Worker's
+  settings; keep it in a password manager). The wizard creates the first admin
+  and a GitHub App. Install the app on this repository only.
+- Add people under `/admin/` → Administration. Give editors the *editor* role.
+  Allowed domains: `www.bethmyriam.org`, the `*.pages.dev` host, and
+  `localhost` for local testing.
+- Keep two-factor login on for the Cloudflare and GitHub accounts. Protect
+  `main` with a ruleset that blocks force pushes and deletion, and don't put
+  the app on the bypass list.
 
 Every save is a commit; Pages rebuilds in about a minute. Uploaded images are
 resized to max 2000 px and converted to WebP in the browser before upload.

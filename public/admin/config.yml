@@ -1,13 +1,16 @@
 # Sveltia CMS configuration — https://github.com/sveltia/sveltia-cms
-# Editors open https://www.bethmyriam.org/admin/ and sign in with GitHub.
-# Every save is a commit; Cloudflare Pages rebuilds the site automatically.
+# Editors open https://www.bethmyriam.org/admin/ and sign in with the username
+# and password an admin gave them (Sveltia CMS Additions, no GitHub account
+# needed). Every save is a commit; Cloudflare Pages rebuilds the site.
 
 backend:
   name: github
-  repo: OWNER/REPO # TODO: the GitHub repository, e.g. bethmyriam/website
+  repo: DK-TLIG/beth-myriam
   branch: main
-  # OAuth helper (deploy https://github.com/sveltia/sveltia-cms-auth to Cloudflare Workers):
-  base_url: https://sveltia-cms-auth.EXAMPLE.workers.dev # TODO
+  # Sign-in, users and roles: Sveltia CMS Additions on Cloudflare Workers
+  # (https://sveltiacms.app/docs/additions). Users are managed in /admin/ → Administration.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.webteam-70e.workers.dev
   commit_messages:
     create: "Create {{collection}} “{{slug}}”"
     update: "Update {{collection}} “{{slug}}”"
