@@ -92,11 +92,34 @@ host and `www.bethmyriam.org` to the widget's hostnames.
 
 ## Donations (Stripe)
 
-`functions/api/donate.js` creates a Checkout session in EUR. Amounts, min/max
+`functions/api/donate.js` creates a Checkout session (EUR, or the donor's currency: see below). Amounts, min/max
 and texts come from `src/data/donate.json` (Sveltia → Settings → Donation form),
 so the form and the server check always agree. Links such as
 `/donate-now/?amount=18&frequency=monthly` pre-select an amount (used by the
 “Feed one child / three children” cards on the home page).
+
+### Currencies
+
+Editors enter all amounts in euros. Donors can give in 27 currencies (the
+old GiveWP list minus Croatian kuna and Russian ruble). The list is under
+Sveltia → Settings → Donation form → "Currencies donors can choose".
+
+- The form picks a currency from the browser language (da-DK → DKK, en-GB →
+  GBP, eurozone or unknown → EUR). Donors can change it, and the choice is
+  remembered in the browser.
+- Amounts are converted at the day's rate and rounded to nice numbers
+  (`src/lib/currency.js`: €18 → 135 kr, £15). Stripe charges exactly that
+  amount in that currency, and Stripe converts the payout to EUR, with a fee.
+  Each Stripe payment has `metadata.approx_eur`.
+- Rates come from open.er-api.com via `functions/api/rates.js`
+  (`functions/_lib/rates.js`), cached for 12 hours.
+- If the rate site doesn't respond, the form shows EUR only and the server
+  accepts EUR only.
+- A live rate more than 25% away from `src/data/fx-reference.json` is ignored,
+  and that currency isn't offered. The band is wider for ARS, LBP and TRY.
+  Refresh the reference about once a year:
+  `curl -s https://open.er-api.com/v6/latest/EUR`, then copy the 27 rates in.
+  Live rates are never replaced by the reference.
 
 One-time Stripe setup: see `donate/README.md` (payment methods, receipts,
 customer portal, branding). Put the customer-portal login link in Sveltia →

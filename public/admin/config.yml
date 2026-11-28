@@ -400,6 +400,10 @@ collections:
           - { name: heading, label: Heading, widget: string }
           - { name: intro, label: Intro text, widget: text, required: false }
           - { name: currency, label: Currency, widget: hidden, default: EUR }
+          - name: currencies
+            label: Currencies donors can choose
+            hint: "ISO codes, e.g. DKK. All amounts below are in euros; other currencies are converted at the day's rate and rounded. The form picks one from the visitor's browser language."
+            widget: list
           - name: defaultFrequency
             label: Selected by default
             widget: select
@@ -421,8 +425,8 @@ collections:
           - { <<: *donationOptions, name: oneOffOptions, label: One-off gifts }
           - { name: otherLabel, label: “Other amount” title, widget: string }
           - { name: otherText, label: “Other amount” text, widget: string }
-          - { name: minAmount, label: Smallest allowed amount (€), widget: number, value_type: int, min: 1 }
-          - { name: maxAmount, label: Largest allowed amount (€), widget: number, value_type: int }
+          - { name: minAmount, label: Smallest allowed amount (in €), widget: number, value_type: int, min: 1 }
+          - { name: maxAmount, label: Largest allowed amount (in €), widget: number, value_type: int }
           - { name: secureNote, label: Note under the button, widget: string, required: false }
           - { name: bankLinkLabel, label: Bank transfer link text, widget: string, required: false }
           - name: manageUrl

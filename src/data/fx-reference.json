@@ -1,0 +1,33 @@
+{
+  "_note": "Reference EUR exchange rates (open.er-api.com, never used to charge). A live rate that differs too much from these is ignored. Refresh about once a year: see README.",
+  "date": "2026-11-28",
+  "rates": {
+    "USD": 1.094559,
+    "EUR": 1,
+    "GBP": 0.835506,
+    "AUD": 1.645712,
+    "BRL": 6.115606,
+    "CAD": 1.559368,
+    "CZK": 24.429603,
+    "DKK": 7.474039,
+    "HKD": 8.570694,
+    "HUF": 369.801773,
+    "ILS": 3.632866,
+    "JPY": 174.601863,
+    "MXN": 21.478,
+    "NZD": 2.000189,
+    "NOK": 10.712669,
+    "PLN": 4.466672,
+    "SGD": 1.41258,
+    "SEK": 11.216623,
+    "CHF": 0.914763,
+    "TWD": 36.106497,
+    "INR": 101.581769,
+    "ANG": 1.959256,
+    "ARS": 1752.248185,
+    "CNY": 7.296567,
+    "RON": 5.343467,
+    "LBP": 97962.797204,
+    "TRY": 55.608479
+  }
+}

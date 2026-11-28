@@ -2,13 +2,47 @@
   "heading": "Choose your gift",
   "intro": "Your donation goes directly to feeding the poor.",
   "currency": "EUR",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CZK",
+    "DKK",
+    "HKD",
+    "HUF",
+    "ILS",
+    "JPY",
+    "MXN",
+    "NZD",
+    "NOK",
+    "PLN",
+    "SGD",
+    "SEK",
+    "CHF",
+    "TWD",
+    "INR",
+    "ANG",
+    "ARS",
+    "CNY",
+    "RON",
+    "LBP",
+    "TRY"
+  ],
   "defaultFrequency": "monthly",
   "monthlyOptions": [
     {
       "amount": 18,
       "label": "Feed one child",
       "text": "Gives one child daily meals for a month.",
-      "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
+      "perks": [
+        "Daily meals",
+        "Basic Schooling",
+        "Regular Prayers",
+        "Basic medical care"
+      ],
       "color": "#e89b0c",
       "showOnHome": true
     },
@@ -16,7 +50,12 @@
       "amount": 54,
       "label": "Feed three children",
       "text": "Gives three children daily meals for a month.",
-      "perks": ["Daily meals", "Basic Schooling", "Regular Prayers", "Basic medical care"],
+      "perks": [
+        "Daily meals",
+        "Basic Schooling",
+        "Regular Prayers",
+        "Basic medical care"
+      ],
       "color": "#0fa89a",
       "showOnHome": true
     }

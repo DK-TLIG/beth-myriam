@@ -25,7 +25,7 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
       {cards.map((c: any) => (
         <a class="plan" href={`/donate-now/?amount=${c.amount}&frequency=monthly#donate`} style={`--plan:${c.color}`}>
           <span class="plan-label">{c.label}</span>
-          <span class="plan-amount">{money(c.amount)}</span>
+          <span class="plan-amount" data-eur={c.amount}>{money(c.amount)}</span>
           <span class="plan-per">PER MONTH</span>
           {c.perks?.length > 0 && <ul>{c.perks.map((p: string) => <li>{p}</li>)}</ul>}
         </a>
@@ -79,6 +79,21 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
 
   <div class="container"><NewsletterForm title={home.newsletterTitle} /></div>
 </BaseLayout>
+
+<script>
+  // Show the "Help Us" amounts in the visitor's currency, like the donate form.
+  // Stays in EUR if today's rates aren't available.
+  import { convert, format, pickCurrency, loadRates } from "../lib/currency.js";
+  loadRates().then((data) => {
+    if (!data?.rates) return;
+    const rates = { EUR: 1, ...data.rates };
+    const code = pickCurrency(Object.keys(rates));
+    if (code === "EUR") return;
+    document.querySelectorAll<HTMLElement>(".plan-amount[data-eur]").forEach((el) => {
+      el.textContent = format(convert(Number(el.dataset.eur), code, rates), code);
+    });
+  });
+</script>
 
 <style>
   .help { padding: 60px 16px; display: flex; justify-content: center; }

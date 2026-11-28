@@ -5,14 +5,18 @@
 // Required secret (Cloudflare dashboard → your Pages project → Settings →
 // Variables and Secrets):  STRIPE_SECRET_KEY = sk_live_... (or sk_test_...)
 //
-// Currency and min/max come from src/data/donate.json (edited in Sveltia →
-// Settings → Donation form) and are bundled in at build time, so the form
-// and this check always agree.
+// Amounts, min/max and the currency list come from src/data/donate.json
+// (Sveltia → Settings → Donation form), all in euros. A donor may pick another
+// currency: presets are converted at the day's rate and rounded
+// (src/lib/currency.js), and Stripe charges exactly that amount in that
+// currency. If the rate feed is down, only EUR is accepted.
 import settings from "../../src/data/donate.json";
+import { getRates, allowedCurrencies } from "../_lib/rates.js";
+import { convert, toMinorUnits } from "../../src/lib/currency.js";
 
-const CURRENCY = String(settings.currency || "EUR").toLowerCase(); // single currency: EUR
 const MIN_AMOUNT = Number(settings.minAmount) || 5; // €
 const MAX_AMOUNT = Number(settings.maxAmount) || 100000; // €
+const SLACK = 0.1; // tolerance on converted min/max (rates move during the day)
 const DONATE_PATH = "/donate-now/"; // page the form lives on
 const THANKS_PATH = "/donate-now/thanks/";
 
@@ -34,26 +38,42 @@ export async function onRequestPost({ request, env }) {
 
   const monthly = form.get("frequency") === "monthly";
 
-  // A typed "other amount" wins over the preset buttons.
-  const custom = String(form.get("custom_amount") ?? "").trim().replace(",", ".");
-  const preset = form.get(monthly ? "amount_monthly" : "amount_once"); // a number or "custom"
-  const euros = Number(custom || preset);
+  const code = String(form.get("currency") || "EUR").toUpperCase();
+  if (!allowedCurrencies().includes(code)) return fail("amount");
+  let rate = 1;
+  if (code !== "EUR") {
+    rate = (await getRates())?.rates?.[code];
+    if (!rate) return fail("currency"); // rate feed down: the form switches to EUR
+  }
 
-  if (!Number.isFinite(euros) || euros < MIN_AMOUNT || euros > MAX_AMOUNT) {
+  // A typed "other amount" wins over the preset buttons. For presets the form
+  // sends the converted amount it showed (local_amount); without JavaScript
+  // it is EUR and the preset value itself.
+  const num = (v) => Number(String(v ?? "").trim().replace(",", "."));
+  const custom = String(form.get("custom_amount") ?? "").trim();
+  const preset = form.get(monthly ? "amount_monthly" : "amount_once"); // EUR amount or "custom"
+  const amount = custom
+    ? num(custom)
+    : code === "EUR"
+      ? num(preset)
+      : num(form.get("local_amount")) || convert(num(preset), code, { [code]: rate });
+
+  const slack = code === "EUR" ? 0 : SLACK;
+  if (!Number.isFinite(amount) || amount < MIN_AMOUNT * rate * (1 - slack) || amount > MAX_AMOUNT * rate * (1 + slack)) {
     return fail("amount");
   }
-  const cents = Math.round(euros * 100); // Stripe wants the smallest currency unit
+  const units = toMinorUnits(amount, code); // Stripe wants the smallest currency unit
 
   const p = new URLSearchParams();
   p.set("mode", monthly ? "subscription" : "payment");
   p.set("locale", "auto");
   p.set("line_items[0][quantity]", "1");
-  p.set("line_items[0][price_data][currency]", CURRENCY);
-  p.set("line_items[0][price_data][unit_amount]", String(cents));
+  p.set("line_items[0][price_data][currency]", code.toLowerCase());
+  p.set("line_items[0][price_data][unit_amount]", String(units));
   // Name the line item after the chosen card ("Feed one child") so it shows
   // on Stripe's checkout page and receipt.
   const options = (monthly ? settings.monthlyOptions : settings.oneOffOptions) ?? [];
-  const option = custom ? null : options.find((o) => Number(o.amount) === euros);
+  const option = custom ? null : options.find((o) => Number(o.amount) === num(preset));
   const what = option?.label ? `${option.label} – ` : "";
   p.set(
     "line_items[0][price_data][product_data][name]",
@@ -68,6 +88,7 @@ export async function onRequestPost({ request, env }) {
     p.set("payment_intent_data[metadata][source]", "website");
   }
   p.set("metadata[frequency]", monthly ? "monthly" : "once");
+  if (code !== "EUR") p.set("metadata[approx_eur]", (amount / rate).toFixed(2));
   p.set("success_url", `${origin}${THANKS_PATH}?session_id={CHECKOUT_SESSION_ID}${monthly ? "&monthly=1" : ""}`);
   p.set("cancel_url", `${origin}${DONATE_PATH}#donate`);
   // No payment_method_types: Stripe shows whatever you enable in the
