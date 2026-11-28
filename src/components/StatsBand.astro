@@ -26,7 +26,8 @@ const fmt = (v: number | string) => (typeof v === "number" ? v.toLocaleString("e
   .title { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-bottom: 40px; }
   .title p { color: #fff; font-size: 35px; font-weight: 600; margin: 0; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  .n { display: block; font-size: 60px; font-weight: 700; line-height: 1.2; }
+  li { container-type: inline-size; min-width: 0; }
+  /* Shrink the number to its column so long values (1,500,000) never overflow. */
+  .n { display: block; font-size: min(60px, 17cqi); font-weight: 700; line-height: 1.2; white-space: nowrap; }
   .l { display: block; font-size: 14px; }
-  @media (max-width: 600px) { .n { font-size: 44px; } }
 </style>
