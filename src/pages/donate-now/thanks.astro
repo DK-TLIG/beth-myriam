@@ -1,5 +1,6 @@
 ---
-// Stripe sends donors here after a successful payment.
+// Stripe sends donors here after a successful payment
+// (?session_id=cs_...&monthly=1 for subscriptions).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -7,10 +8,35 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <div class="container wrap">
     <h1>Thank you for your donation!</h1>
     <p>You'll receive a receipt by email from Stripe shortly.</p>
+    <div class="monthly" id="monthly" hidden>
+      <h2>Your monthly donation</h2>
+      <p>You can change or cancel it at any time, without logging in:</p>
+      <p><a class="btn btn-green" id="manage" href="/contact/">Change or cancel my donation</a></p>
+      <p class="hint">
+        <strong>Bookmark this page</strong>: it is your personal link to your donation settings.
+        Lost it? You can always <a href="/donate-now/cancel/">cancel with your email and card</a>, linked at the bottom of every page.
+      </p>
+    </div>
     <p><a class="btn" href="/">Back to the front page</a></p>
   </div>
 </BaseLayout>
 
+<script>
+  // The Checkout session id in this page's address opens the donor's own
+  // Stripe portal through /api/manage, so no login email is needed.
+  const q = new URLSearchParams(location.search);
+  const id = q.get("session_id");
+  if (q.has("monthly") && id) {
+    const link = document.getElementById("manage") as HTMLAnchorElement;
+    link.href = `/api/manage?session_id=${encodeURIComponent(id)}`;
+    document.getElementById("monthly")!.hidden = false;
+  }
+</script>
+
 <style>
   .wrap { padding: 90px var(--gutter) 110px; text-align: center; }
+  .monthly { max-width: 560px; margin: 24px auto 30px; padding: 20px 24px; border: 1px solid #e5e5e5; }
+  .monthly h2 { font-size: 20px; margin: 0 0 8px; }
+  .monthly p { margin: 0 0 12px; }
+  .monthly .hint { margin: 0; font-size: 13px; color: #727475; }
 </style>

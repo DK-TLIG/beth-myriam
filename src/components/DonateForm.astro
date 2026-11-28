@@ -67,9 +67,7 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
   <button type="submit">Donate</button>
   {s.secureNote && <p class="note">{s.secureNote}</p>}
   {s.bankLinkLabel && <p class="note"><a href="/donate-now/#bank-transfer">{s.bankLinkLabel}</a></p>}
-  {s.manageUrl && (
-    <p class="note">Already a monthly donor? <a href={s.manageUrl}>Change or cancel your donation</a></p>
-  )}
+  <p class="note">Already a monthly donor? <a href="/donate-now/cancel/">Cancel your donation</a>{s.manageUrl && <> or <a href={s.manageUrl}>change it</a></>}</p>
 </form>
 
 <script>

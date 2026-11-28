@@ -103,6 +103,17 @@ customer portal, branding). Put the customer-portal login link in Sveltia →
 Settings → Donation form so monthly donors — including existing GiveWP
 subscribers, who are in the same Stripe account — can manage their giving.
 
+Cancelling must be as easy as signing up, with no login (Danish requirement):
+
+- `/donate-now/cancel/` (linked in every footer and under the donate form):
+  email + last 4 digits of the card/IBAN → `functions/api/cancel.js` cancels
+  the matching Stripe subscriptions immediately (also old GiveWP ones) and
+  tells `CONTACT_TO`. MobilePay/PayPal have no last 4 digits: those donors
+  are pointed to the contact form.
+- Thank-you page after a monthly gift: button to the donor's Stripe customer
+  portal via `functions/api/manage.js` (no email). Needs the customer portal
+  activated in Stripe.
+
 Test: card `4242 4242 4242 4242`, any future date, any CVC, once as one-off and
 once as monthly; check both in the Stripe dashboard (test mode).
 

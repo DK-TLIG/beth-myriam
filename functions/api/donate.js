@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env }) {
     p.set("payment_intent_data[metadata][source]", "website");
   }
   p.set("metadata[frequency]", monthly ? "monthly" : "once");
-  p.set("success_url", `${origin}${THANKS_PATH}?session_id={CHECKOUT_SESSION_ID}`);
+  p.set("success_url", `${origin}${THANKS_PATH}?session_id={CHECKOUT_SESSION_ID}${monthly ? "&monthly=1" : ""}`);
   p.set("cancel_url", `${origin}${DONATE_PATH}#donate`);
   // No payment_method_types: Stripe shows whatever you enable in the
   // dashboard (cards, PayPal, Apple Pay, ...) when it supports the mode.
