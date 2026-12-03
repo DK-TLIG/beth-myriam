@@ -4,6 +4,7 @@
 // email first and the contact joins the list only after confirming; the
 // confirmation link lands on /newsletter-welcome/.
 import { back, readForm, field, isEmail, turnstileOk } from "../_lib/forms.js";
+import { langOf, path } from "../_lib/lang.js";
 
 export async function onRequestPost({ request, env }) {
   const form = await readForm(request);
@@ -30,7 +31,7 @@ export async function onRequestPost({ request, env }) {
   const [endpoint, body] = doi
     ? ["contacts/doubleOptinConfirmation", {
         email, attributes, includeListIds: [listId], templateId: doi,
-        redirectionUrl: `${origin}/newsletter-welcome/`,
+        redirectionUrl: `${origin}${path("/newsletter-welcome/", langOf(form.get("lang")))}`,
       }]
     : ["contacts", { email, attributes, listIds: [listId], updateEnabled: true }];
 

@@ -25,7 +25,8 @@ logo:
 
 # Media uploads: all images live in public/uploads (the old WordPress library
 # is there too, in YEAR/MONTH folders). New uploads are resized and converted
-# to WebP in the browser before they are committed.
+# to WebP in the browser before they are committed; SVGs are minified. Images
+# that bypass the CMS are caught at build time (scripts/optimize-dist-images.mjs).
 media_folder: public/uploads
 public_folder: /uploads
 media_libraries:
@@ -39,29 +40,45 @@ media_libraries:
           quality: 82
           width: 2000
           height: 2000
+        svg:
+          optimize: true # minify SVGs (strips comments and editor metadata)
 
 slug:
   encoding: ascii
   clean_accents: true
 
+# Languages. English files stay where they were; translations go in fr/, es/,
+# de/ subfolders next to them (src/content/posts/fr/x.md, src/data/fr/home.json).
+# In an entry, switch language at the top right. Text fields are translated;
+# images, amounts, links and dates are shared and edited in English only.
+# New entries start in English; add other languages from the ⋮ menu.
+# A page without a translation shows the English text on /fr/ etc.
+i18n:
+  structure: multiple_folders
+  locales: [en, fr, es, de]
+  default_locale: en
+  omit_default_locale_from_file_path: true
+  initial_locales: default
+
 # Fields shared by posts, pages and locations (YAML anchors only; Sveltia
 # logs that it ignores the `_shared` key, which is expected)
 _shared:
-  title: &title { name: title, label: Title, widget: string }
+  title: &title { name: title, label: Title, widget: string, i18n: true }
   slug: &slug
     name: slug
     label: URL slug
     widget: string
     pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', "Lowercase letters, numbers and dashes only"]
-    hint: The page address, e.g. "tokyo-in-japan" → /tokyo-in-japan/. Changing it breaks old links.
-  date: &date { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, date_format: DD.MM.YYYY }
-  excerpt: &excerpt { name: excerpt, label: Excerpt, widget: text, required: false, hint: Short summary shown in lists. }
-  description: &description { name: description, label: Meta description (search engines), widget: text, required: false, hint: About 150 characters. Falls back to the excerpt. }
-  featuredImage: &featuredImage { name: featuredImage, label: Featured image, widget: image, required: false }
-  headerImage: &headerImage { name: headerImage, label: Header image (photo behind the title), widget: image, required: false }
-  draft: &draft { name: draft, label: Draft (hidden from the site), widget: boolean, default: false, required: false }
-  wpId: &wpId { name: wpId, label: WordPress ID, widget: hidden }
-  body: &body { name: body, label: Text, widget: markdown }
+    hint: The page address, e.g. "tokyo-in-japan" → /tokyo-in-japan/ (and /fr/tokyo-in-japan/). Changing it breaks old links.
+    i18n: duplicate
+  date: &date { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, date_format: DD.MM.YYYY, i18n: duplicate }
+  excerpt: &excerpt { name: excerpt, label: Excerpt, widget: text, required: false, hint: Short summary shown in lists., i18n: true }
+  description: &description { name: description, label: Meta description (search engines), widget: text, required: false, hint: About 150 characters. Falls back to the excerpt., i18n: true }
+  featuredImage: &featuredImage { name: featuredImage, label: Featured image, widget: image, required: false, i18n: duplicate }
+  headerImage: &headerImage { name: headerImage, label: Header image (photo behind the title), widget: image, required: false, i18n: duplicate }
+  draft: &draft { name: draft, label: Draft (hidden from the site), widget: boolean, default: false, required: false, i18n: duplicate }
+  wpId: &wpId { name: wpId, label: WordPress ID, widget: hidden, i18n: duplicate }
+  body: &body { name: body, label: Text, widget: markdown, i18n: true }
 
 collections:
   # ---------------------------------------------------------------- content
@@ -69,12 +86,13 @@ collections:
     label: Blog posts
     label_singular: Blog post
     folder: src/content/posts
+    i18n: true
     extension: md
     format: frontmatter
     create: true
     slug: "{{fields.slug}}"
     identifier_field: title
-    summary: "{{title}} – {{date}}"
+    summary: "{{title}} – {{date}} {{locales}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
     fields: [*title, *slug, *date, *excerpt, *featuredImage, *headerImage, *description, *draft, *wpId, *body]
 
@@ -82,35 +100,38 @@ collections:
     label: Locations (Beth Myriams)
     label_singular: Location
     folder: src/content/locations
+    i18n: true
     extension: md
     format: frontmatter
     create: true
     slug: "{{fields.slug}}"
     identifier_field: title
-    summary: "{{cardTitle}} ({{continent}})"
+    summary: "{{cardTitle}} ({{continent}}) {{locales}}"
     sortable_fields: { fields: [continent, order, title], default: { field: order } }
     view_groups: [{ label: Continent, field: continent }]
     fields:
       - *title
       - *slug
-      - { name: cardTitle, label: Title on the Locations page, widget: string, hint: 'e.g. "Tokyo, Japan"' }
+      - { name: cardTitle, label: Title on the Locations page, widget: string, hint: 'e.g. "Tokyo, Japan"', i18n: true }
       - name: continent
         label: Continent
         widget: select
+        i18n: duplicate
         options:
           - { label: Asia, value: Asia }
           - { label: South America, value: SouthAmerica }
           - { label: Africa, value: Africa }
           - { label: North America, value: NorthAmerica }
           - { label: Europe, value: Europe }
-      - { name: order, label: Order on the Locations page, widget: number, value_type: int, default: 999, hint: Lower numbers come first. }
-      - { name: excerpt, label: Text on the Locations page, widget: text }
-      - { name: cardImage, label: Image on the Locations page, widget: image, required: false }
-      - { name: featuredImage, label: Main image, widget: image, required: false }
+      - { name: order, label: Order on the Locations page, widget: number, value_type: int, default: 999, hint: Lower numbers come first., i18n: duplicate }
+      - { name: excerpt, label: Text on the Locations page, widget: text, i18n: true }
+      - { name: cardImage, label: Image on the Locations page, widget: image, required: false, i18n: duplicate }
+      - { name: featuredImage, label: Main image, widget: image, required: false, i18n: duplicate }
       - name: gallery
         label: More photos (shown under the main image)
         widget: list
         required: false
+        i18n: duplicate
         field: { name: image, label: Photo, widget: image }
       - *headerImage
       - *date
@@ -123,6 +144,7 @@ collections:
     label: Pages
     label_singular: Page
     folder: src/content/pages
+    i18n: true
     extension: md
     format: frontmatter
     create: true
@@ -131,211 +153,253 @@ collections:
     fields: [*title, *slug, *headerImage, *excerpt, *description, *date, *draft, *wpId, *body]
 
   # ------------------------------------------------------------ main pages
+  # Text fields are translated per language; images, numbers and links are
+  # shared ("duplicate": edited in English, read-only in the other languages).
   - name: main
     label: Main pages
+    i18n: true
     files:
       - name: mission
         label: Mission
-        file: src/content/main/mission.md
+        file: src/content/main/{{locale}}/mission.md
+        i18n: true
         fields:
           - *title
-          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - &heroTitle { name: heroTitle, label: Title on the header photo, widget: string, i18n: true }
           - *headerImage
           - *description
-          - { name: body, label: Introduction, widget: markdown }
+          - { name: body, label: Introduction, widget: markdown, i18n: true }
           - name: features
             label: Yellow box
             widget: list
+            i18n: duplicate
             fields:
               - { name: icon, label: Icon, widget: image }
-              - { name: label, label: Label, widget: string }
-              - { name: text, label: Text, widget: string }
+              - { name: label, label: Label, widget: string, i18n: true }
+              - { name: text, label: Text, widget: string, i18n: true }
           - name: tiles
             label: Photo tiles
             widget: list
+            i18n: duplicate
             fields:
               - { name: image, label: Image, widget: image }
-              - { name: title, label: Title, widget: string }
-          - { name: contactKicker, label: Contact form – small title, widget: string }
-          - { name: contactTitle, label: Contact form – title, widget: string }
+              - { name: title, label: Title, widget: string, i18n: true }
+          - { name: contactKicker, label: Contact form – small title, widget: string, i18n: true }
+          - { name: contactTitle, label: Contact form – title, widget: string, i18n: true }
           - &values
             name: values
             label: Icon row
             widget: list
+            i18n: duplicate
             fields:
               - { name: icon, label: Icon, widget: image }
-              - { name: label, label: Label, widget: string }
-          - { name: centersKicker, label: Centers – small title, widget: string }
-          - { name: centersTitle, label: Centers – title, widget: string }
-          - { name: centersImage, label: Centers – background, widget: image }
+              - { name: label, label: Label, widget: string, i18n: true }
+          - { name: centersKicker, label: Centers – small title, widget: string, i18n: true }
+          - { name: centersTitle, label: Centers – title, widget: string, i18n: true }
+          - { name: centersImage, label: Centers – background, widget: image, i18n: duplicate }
           - name: centers
             label: Centers by continent
             widget: list
+            i18n: duplicate
             fields:
-              - { name: name, label: Continent, widget: string }
-              - { name: count, label: Count, widget: string }
-              - { name: countries, label: Countries, widget: string }
-              - { name: button, label: Button text, widget: string }
+              - { name: name, label: Continent, widget: string, i18n: true }
+              - { name: count, label: Count, widget: string, i18n: true }
+              - { name: countries, label: Countries, widget: string, i18n: true }
+              - { name: button, label: Button text, widget: string, i18n: true }
               - { name: link, label: Button link, widget: string }
 
       - name: about
         label: About Us
-        file: src/content/main/about-us.md
+        file: src/content/main/{{locale}}/about-us.md
+        i18n: true
         fields:
           - *title
-          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *heroTitle
           - *headerImage
           - *description
-          - { name: headline, label: Big headline, widget: text }
-          - { name: introColumns, label: Short texts next to the headline, widget: list, field: { name: text, label: Text, widget: text } }
+          - { name: headline, label: Big headline, widget: text, i18n: true }
+          - name: introColumns
+            label: Short texts next to the headline
+            widget: list
+            i18n: true
+            field: { name: text, label: Text, widget: text, i18n: true }
           - name: children
             label: Children photos
             widget: list
+            i18n: duplicate
             fields:
               - { name: image, label: Image, widget: image }
-              - { name: name, label: Name, widget: string }
-          - { name: bannerImage, label: Banner – background, widget: image }
-          - { name: bannerIcon, label: Banner – icon, widget: image }
-          - { name: bannerTitle, label: Banner – title, widget: string }
+              - { name: name, label: Name, widget: string, i18n: true }
+          - { name: bannerImage, label: Banner – background, widget: image, i18n: duplicate }
+          - { name: bannerIcon, label: Banner – icon, widget: image, i18n: duplicate }
+          - { name: bannerTitle, label: Banner – title, widget: string, i18n: true }
           - &stats
             name: bannerStats
             label: Banner – numbers
             widget: list
+            i18n: duplicate
             fields:
               - { name: value, label: Number, widget: number, value_type: int }
-              - { name: label, label: Label, widget: string }
-          - { name: body, label: Text, widget: markdown }
+              - { name: label, label: Label, widget: string, i18n: true }
+          - { name: body, label: Text, widget: markdown, i18n: true }
           - name: buttons
             label: Buttons
             widget: list
+            i18n: duplicate
             fields:
-              - { name: label, label: Text, widget: string }
+              - { name: label, label: Text, widget: string, i18n: true }
               - { name: url, label: Link, widget: string }
 
       - name: volunteer
         label: Become a Volunteer
-        file: src/content/main/become-a-volunteer.md
+        file: src/content/main/{{locale}}/become-a-volunteer.md
+        i18n: true
         fields:
           - *title
-          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *heroTitle
           - *headerImage
           - *description
           - name: steps
             label: Steps
             widget: list
+            i18n: duplicate
             fields:
-              - { name: kicker, label: Small title, widget: string }
-              - { name: title, label: Title, widget: string }
+              - { name: kicker, label: Small title, widget: string, i18n: true }
+              - { name: title, label: Title, widget: string, i18n: true }
               - { name: image, label: Background, widget: image, required: false }
-          - { name: formKicker, label: Form – small title, widget: string }
-          - { name: formTitle, label: Form – title, widget: string }
-          - { name: locationPlaceholder, label: Form – location placeholder, widget: string }
-          - { name: locationOptions, label: Form – locations to choose from, widget: list, field: { name: option, label: Location, widget: string } }
-          - { name: reasons, label: Reasons to volunteer (side column), widget: list, field: { name: reason, label: Reason, widget: string } }
-          - { name: bannerImage, label: Banner – background, widget: image }
-          - { name: bannerTitle, label: Banner – title, widget: string }
-          - { name: bannerText, label: Banner – text, widget: text }
-          - { name: bannerButton, label: Banner – button text, widget: string }
-          - { name: statsImage, label: Numbers – background, widget: image }
+          - { name: formKicker, label: Form – small title, widget: string, i18n: true }
+          - { name: formTitle, label: Form – title, widget: string, i18n: true }
+          - { name: locationPlaceholder, label: Form – location placeholder, widget: string, i18n: true }
+          - name: locationOptions
+            label: Form – locations to choose from
+            widget: list
+            i18n: true
+            field: { name: option, label: Location, widget: string, i18n: true }
+          - name: reasons
+            label: Reasons to volunteer (side column)
+            widget: list
+            i18n: true
+            field: { name: reason, label: Reason, widget: string, i18n: true }
+          - { name: bannerImage, label: Banner – background, widget: image, i18n: duplicate }
+          - { name: bannerTitle, label: Banner – title, widget: string, i18n: true }
+          - { name: bannerText, label: Banner – text, widget: text, i18n: true }
+          - { name: bannerButton, label: Banner – button text, widget: string, i18n: true }
+          - { name: statsImage, label: Numbers – background, widget: image, i18n: duplicate }
           - { <<: *stats, name: stats, label: Numbers }
 
       - name: contact
         label: Contact
-        file: src/content/main/contact.md
+        file: src/content/main/{{locale}}/contact.md
+        i18n: true
         fields:
           - *title
           - *description
-          - { name: image, label: Image, widget: image, required: false }
-          - { name: body, label: Text above the form, widget: markdown }
+          - { name: image, label: Image, widget: image, required: false, i18n: duplicate }
+          - { name: body, label: Text above the form, widget: markdown, i18n: true }
 
       - name: donate
         label: Donate Now
-        file: src/content/main/donate-now.md
+        file: src/content/main/{{locale}}/donate-now.md
+        i18n: true
         fields:
           - *title
-          - { name: heroTitle, label: Title in the box, widget: string }
+          - { name: heroTitle, label: Title in the box, widget: string, i18n: true }
           - *description
-          - { name: boxImage, label: Background photo, widget: image }
-          - { name: kicker, label: Small title, widget: string }
-          - { name: subtitle, label: Subtitle, widget: string }
+          - { name: boxImage, label: Background photo, widget: image, i18n: duplicate }
+          - { name: kicker, label: Small title, widget: string, i18n: true }
+          - { name: subtitle, label: Subtitle, widget: string, i18n: true }
           - name: links
             label: Links under the form
             widget: list
+            i18n: duplicate
             fields:
-              - { name: label, label: Text, widget: string }
+              - { name: label, label: Text, widget: string, i18n: true }
               - { name: url, label: Link, widget: string }
-          - { name: bankHeading, label: Bank transfer – heading, widget: string }
-          - { name: body, label: Bank transfer – details, widget: markdown }
-          - { name: quote, label: Big quote, widget: string }
-          - { name: quotes, label: Quotes, widget: list, field: { name: quote, label: Quote, widget: text } }
-          - { name: orphansKicker, label: Orphans – small title, widget: string }
-          - { name: orphansTitle, label: Orphans – title, widget: string }
+          - { name: bankHeading, label: Bank transfer – heading, widget: string, i18n: true }
+          - { name: body, label: Bank transfer – details, widget: markdown, i18n: true }
+          - { name: quote, label: Big quote, widget: string, i18n: true }
+          - name: quotes
+            label: Quotes
+            widget: list
+            i18n: true
+            field: { name: quote, label: Quote, widget: text, i18n: true }
+          - { name: orphansKicker, label: Orphans – small title, widget: string, i18n: true }
+          - { name: orphansTitle, label: Orphans – title, widget: string, i18n: true }
           - name: orphans
             label: Orphans
             widget: list
+            i18n: duplicate
             fields:
               - { name: image, label: Photo, widget: image }
-              - { name: name, label: Name and age, widget: string }
-              - { name: from, label: From, widget: string }
-              - { name: text, label: Text, widget: text }
+              - { name: name, label: Name and age, widget: string, i18n: true }
+              - { name: from, label: From, widget: string, i18n: true }
+              - { name: text, label: Text, widget: text, i18n: true }
           - *values
 
       - name: locations
         label: Locations page
-        file: src/content/main/locations.md
+        file: src/content/main/{{locale}}/locations.md
+        i18n: true
         fields:
           - *title
           - *description
           - name: continents
             label: Continents (order of sections)
             widget: list
+            i18n: duplicate
             fields:
               - { name: id, label: ID (used in links like /locations/#Asia), widget: select, options: [Asia, SouthAmerica, Africa, NorthAmerica, Europe] }
-              - { name: name, label: Heading, widget: string }
-          - { name: readMore, label: Button text, widget: string }
-          - { name: body, label: Text above the locations (optional), widget: markdown, required: false }
+              - { name: name, label: Heading, widget: string, i18n: true }
+          - { name: readMore, label: Button text, widget: string, i18n: true }
+          - { name: body, label: Text above the locations (optional), widget: markdown, required: false, i18n: true }
 
       - name: blog
         label: Blog page
-        file: src/content/main/blog.md
+        file: src/content/main/{{locale}}/blog.md
+        i18n: true
         fields:
           - *title
-          - { name: heroTitle, label: Title on the header photo, widget: string }
+          - *heroTitle
           - *headerImage
           - *description
-          - { name: readMore, label: Read more text, widget: string }
+          - { name: readMore, label: Read more text, widget: string, i18n: true }
 
   # --------------------------------------------------------------- settings
   - name: settings
     label: Settings
+    i18n: true
     files:
       - name: home
         label: Home page
-        file: src/data/home.json
+        file: src/data/{{locale}}/home.json
+        i18n: true
         fields:
-          - { name: title, label: Page title, widget: string }
-          - { name: description, label: Meta description, widget: text }
+          - { name: title, label: Page title, widget: string, i18n: true }
+          - { name: description, label: Meta description, widget: text, i18n: true }
           - name: slides
             label: Hero slides
             widget: list
+            i18n: duplicate
             fields:
               - { name: image, label: Image, widget: image }
-              - { name: text, label: Text (new line = line break), widget: text }
+              - { name: text, label: Text (new line = line break), widget: text, i18n: true }
               - { name: textColor, label: Text colour, widget: select, options: [{ label: White, value: light }, { label: Dark grey, value: dark }] }
-          - { name: slideSeconds, label: Seconds per slide, widget: number, value_type: int }
+          - { name: slideSeconds, label: Seconds per slide, widget: number, value_type: int, i18n: duplicate }
           - name: helpUs
             label: “Help Us” box
             widget: object
+            i18n: duplicate
             hint: The cards come from Settings → Donation form (monthly options with “Show on home page”).
             fields:
-              - { name: title, label: Title, widget: string }
+              - { name: title, label: Title, widget: string, i18n: true }
               - { name: backgroundImage, label: Background, widget: image }
-              - { name: buttonLabel, label: Button text, widget: string }
-          - { name: quote, label: Quote next to the video, widget: text }
-          - { name: vimeoUrl, label: Vimeo video URL, widget: string, pattern: ['^https://(www\.)?vimeo\.com/', "Must be a vimeo.com link"] }
+              - { name: buttonLabel, label: Button text, widget: string, i18n: true }
+          - { name: quote, label: Quote next to the video, widget: text, i18n: true }
+          - { name: vimeoUrl, label: Vimeo video URL, widget: string, i18n: duplicate, pattern: ['^https://(www\.)?vimeo\.com/', "Must be a vimeo.com link"] }
           - name: stats
             label: Impact numbers
             widget: object
+            i18n: duplicate
             fields:
               - { name: backgroundImage, label: Background, widget: image }
               - name: items
@@ -343,73 +407,84 @@ collections:
                 widget: list
                 fields:
                   - { name: value, label: Number, widget: number, value_type: int }
-                  - { name: label, label: Label, widget: string }
+                  - { name: label, label: Label, widget: string, i18n: true }
           - name: volunteersBanner
             label: Volunteers banner
             widget: object
+            i18n: duplicate
             fields:
-              - { name: title, label: Title, widget: string }
-              - { name: text, label: Text, widget: text }
-              - { name: buttonLabel, label: Button text, widget: string }
+              - { name: title, label: Title, widget: string, i18n: true }
+              - { name: text, label: Text, widget: text, i18n: true }
+              - { name: buttonLabel, label: Button text, widget: string, i18n: true }
               - { name: buttonUrl, label: Button link, widget: string }
               - { name: backgroundImage, label: Background, widget: image }
           - name: volunteers
             label: Volunteer profiles (also on Become a Volunteer)
             widget: list
+            i18n: duplicate
             fields:
               - { name: name, label: Name, widget: string }
-              - { name: place, label: Place, widget: string }
+              - { name: place, label: Place, widget: string, i18n: true }
               - { name: image, label: Photo, widget: image }
-              - { name: text, label: Text, widget: text }
+              - { name: text, label: Text, widget: text, i18n: true }
           - name: scripture
             label: Scripture banner
             widget: object
+            i18n: duplicate
             fields:
-              - { name: reference, label: Reference, widget: string }
-              - { name: text, label: Text, widget: text }
+              - { name: reference, label: Reference, widget: string, i18n: true }
+              - { name: text, label: Text, widget: text, i18n: true }
               - { name: backgroundImage, label: Background, widget: image }
-          - { name: newsletterTitle, label: Newsletter heading, widget: string }
+          - { name: newsletterTitle, label: Newsletter heading, widget: string, i18n: true }
 
       - name: navigation
         label: Navigation
-        file: src/data/navigation.json
+        file: src/data/{{locale}}/navigation.json
+        i18n: true
         fields:
           - name: items
             label: Menu
             widget: list
+            i18n: duplicate
+            hint: Links are written without language (/mission/); the site adds /fr/ etc. itself.
             fields:
-              - { name: label, label: Text, widget: string }
+              - { name: label, label: Text, widget: string, i18n: true }
               - { name: href, label: Link, widget: string }
               - { name: highlight, label: Highlight (yellow), widget: boolean, required: false }
 
       - name: footer
         label: Footer & social links
-        file: src/data/footer.json
+        file: src/data/{{locale}}/footer.json
+        i18n: true
         fields:
-          - { name: copyright, label: Copyright, widget: string }
-          - { name: backgroundImage, label: Background band, widget: image, required: false }
+          - { name: copyright, label: Copyright, widget: string, i18n: true }
+          - { name: backgroundImage, label: Background band, widget: image, required: false, i18n: duplicate }
           - name: social
             label: Social links
             widget: list
+            i18n: duplicate
             fields:
-              - { name: label, label: Text, widget: string }
+              - { name: label, label: Text, widget: string, i18n: true }
               - { name: icon, label: Icon, widget: select, options: [facebook, instagram, twitter] }
               - { name: url, label: Link, widget: string }
 
       - name: donate
         label: Donation form
-        file: src/data/donate.json
+        file: src/data/{{locale}}/donate.json
+        i18n: true
         fields:
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro text, widget: text, required: false }
-          - { name: currency, label: Currency, widget: hidden, default: EUR }
+          - { name: heading, label: Heading, widget: string, i18n: true }
+          - { name: intro, label: Intro text, widget: text, required: false, i18n: true }
+          - { name: currency, label: Currency, widget: hidden, default: EUR, i18n: duplicate }
           - name: currencies
             label: Currencies donors can choose
             hint: "ISO codes, e.g. DKK. All amounts below are in euros; other currencies are converted at the day's rate and rounded. The form picks one from the visitor's browser language."
             widget: list
+            i18n: duplicate
           - name: defaultFrequency
             label: Selected by default
             widget: select
+            i18n: duplicate
             options:
               - { label: Monthly, value: monthly }
               - { label: One-off, value: once }
@@ -417,53 +492,73 @@ collections:
             name: monthlyOptions
             label: Monthly gifts
             widget: list
+            i18n: duplicate
             summary: "{{label}} – €{{amount}}"
             fields:
               - { name: amount, label: Amount (€), widget: number, value_type: int, min: 1 }
-              - { name: label, label: Title, widget: string, hint: 'e.g. "Feed one child"' }
-              - { name: text, label: What the gift does, widget: string, required: false }
-              - { name: perks, label: Ticks, widget: list, required: false, field: { name: perk, label: Text, widget: string } }
+              - { name: label, label: Title, widget: string, hint: 'e.g. "Feed one child"', i18n: true }
+              - { name: text, label: What the gift does, widget: string, required: false, i18n: true }
+              - { name: perks, label: Ticks, widget: list, required: false, i18n: true, field: { name: perk, label: Text, widget: string, i18n: true } }
               - { name: color, label: Colour, widget: color }
               - { name: showOnHome, label: Show on home page, widget: boolean, required: false }
           - { <<: *donationOptions, name: oneOffOptions, label: One-off gifts }
-          - { name: otherLabel, label: “Other amount” title, widget: string }
-          - { name: otherText, label: “Other amount” text, widget: string }
-          - { name: minAmount, label: Smallest allowed amount (in €), widget: number, value_type: int, min: 1 }
-          - { name: maxAmount, label: Largest allowed amount (in €), widget: number, value_type: int }
-          - { name: secureNote, label: Note under the button, widget: string, required: false }
-          - { name: bankLinkLabel, label: Bank transfer link text, widget: string, required: false }
+          - { name: otherLabel, label: “Other amount” title, widget: string, i18n: true }
+          - { name: otherText, label: “Other amount” text, widget: string, i18n: true }
+          - { name: minAmount, label: Smallest allowed amount (in €), widget: number, value_type: int, min: 1, i18n: duplicate }
+          - { name: maxAmount, label: Largest allowed amount (in €), widget: number, value_type: int, i18n: duplicate }
+          - { name: secureNote, label: Note under the button, widget: string, required: false, i18n: true }
+          - { name: bankLinkLabel, label: Bank transfer link text, widget: string, required: false, i18n: true }
           - name: manageUrl
             label: Stripe customer portal link
             hint: Stripe → Settings → Billing → Customer portal → login link. Lets monthly donors change or cancel.
             widget: string
             required: false
+            i18n: duplicate
 
       - name: newsletter
         label: Newsletter form
-        file: src/data/newsletter.json
+        file: src/data/{{locale}}/newsletter.json
+        i18n: true
         fields:
-          - { name: emailLabel, label: Email label, widget: string }
-          - { name: firstNameLabel, label: First name label, widget: string }
-          - { name: lastNameLabel, label: Last name label, widget: string }
-          - { name: consentLabel, label: Consent checkbox text, widget: text }
-          - { name: unsubscribeNote, label: Unsubscribe note, widget: string }
-          - { name: buttonLabel, label: Button text, widget: string }
-          - { name: successMessage, label: Success message, widget: string }
-          - { name: confirmMessage, label: Message when double opt-in is on, widget: string }
-          - { name: errorMessage, label: Error message, widget: string }
+          - { name: emailLabel, label: Email label, widget: string, i18n: true }
+          - { name: firstNameLabel, label: First name label, widget: string, i18n: true }
+          - { name: lastNameLabel, label: Last name label, widget: string, i18n: true }
+          - { name: consentLabel, label: Consent checkbox text, widget: text, i18n: true }
+          - { name: unsubscribeNote, label: Unsubscribe note, widget: string, i18n: true }
+          - { name: buttonLabel, label: Button text, widget: string, i18n: true }
+          - { name: successMessage, label: Success message, widget: string, i18n: true }
+          - { name: confirmMessage, label: Message when double opt-in is on, widget: string, i18n: true }
+          - { name: errorMessage, label: Error message, widget: string, i18n: true }
+
+      - name: ui
+        label: Interface texts (buttons, form labels, messages)
+        file: src/data/{{locale}}/ui.json
+        i18n: true
+        fields:
+          - name: strings
+            label: Texts
+            widget: keyvalue
+            # duplicate_keys (same keys in every language) would fit better, but
+            # Sveltia up to 5.2.0 rejects it at load; true works, and the site
+            # falls back to English for any key a language lacks.
+            i18n: true
+            key_label: Where it is used
+            value_label: Text
+            hint: "Translate the texts, not the names on the left. Keep {placeholders} such as {amount} unchanged. **bold** and [link text](/path/) work in longer texts. A text missing in a language is shown in English."
 
       - name: site
         label: Site
-        file: src/data/site.json
+        file: src/data/{{locale}}/site.json
+        i18n: true
         fields:
-          - { name: name, label: Site name, widget: string }
-          - { name: titleSuffix, label: Text after page titles, widget: string }
-          - { name: tagline, label: Tagline, widget: string }
-          - { name: url, label: Site address, widget: string }
-          - { name: description, label: Default meta description, widget: text }
-          - { name: logo, label: Logo (white), widget: image }
-          - { name: favicon, label: Favicon, widget: image }
-          - { name: appleTouchIcon, label: Phone home-screen icon, widget: image }
-          - { name: defaultHeaderImage, label: Default header photo, widget: image }
-          - { name: defaultShareImage, label: Default social-share image, widget: image }
-          - { name: turnstileSiteKey, label: Cloudflare Turnstile site key, widget: string }
+          - { name: name, label: Site name, widget: string, i18n: duplicate }
+          - { name: titleSuffix, label: Text after page titles, widget: string, i18n: duplicate }
+          - { name: tagline, label: Tagline, widget: string, i18n: true }
+          - { name: url, label: Site address, widget: string, i18n: duplicate }
+          - { name: description, label: Default meta description, widget: text, i18n: true }
+          - { name: logo, label: Logo (white), widget: image, i18n: duplicate }
+          - { name: favicon, label: Favicon, widget: image, i18n: duplicate }
+          - { name: appleTouchIcon, label: Phone home-screen icon, widget: image, i18n: duplicate }
+          - { name: defaultHeaderImage, label: Default header photo, widget: image, i18n: duplicate }
+          - { name: defaultShareImage, label: Default social-share image, widget: image, i18n: duplicate }
+          - { name: turnstileSiteKey, label: Cloudflare Turnstile site key, widget: string, i18n: duplicate }

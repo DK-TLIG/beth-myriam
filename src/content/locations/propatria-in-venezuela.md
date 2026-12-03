@@ -24,4 +24,4 @@ Av. 3a entre calle 6, Propatria 7
 
 Responsible: Benito Prieto, Carmen Fernandez, Rosalia Camerlingo
 
-Email: bepriso@[gmail.com](http://gmail.com/ "http://gmail.com")
+Email: [bepriso@gmail.com](mailto:bepriso@gmail.com)

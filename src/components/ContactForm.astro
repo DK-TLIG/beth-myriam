@@ -2,34 +2,38 @@
 // Contact form -> /api/contact (emails CONTACT_TO through Brevo).
 import Turnstile from "./Turnstile.astro";
 import FormStatus from "./FormStatus.astro";
+import { langFromPath, useT } from "../i18n";
 
 interface Props { id?: string; showSubject?: boolean; labels?: boolean; button?: string }
-const { id = "contact-form", showSubject = true, labels = true, button = "Send" } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const { id = "contact-form", showSubject = true, labels = true, button = t("form.send") } = Astro.props;
 const here = Astro.url.pathname;
 ---
 
 <form class="form contact-form" id={id} method="POST" action="/api/contact">
   <input type="hidden" name="form" value={id} />
+  <input type="hidden" name="lang" value={lang} />
   <input type="hidden" name="return" value={`${here}#${id}`} />
-  <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="hp" aria-hidden="true">{t("form.website")} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   <FormStatus form={id} />
   <label>
-    <span class:list={{ "visually-hidden": !labels }}>Your Name (required)</span>
-    <input type="text" name="name" required maxlength="200" autocomplete="name" placeholder={labels ? undefined : "Name"} />
+    <span class:list={{ "visually-hidden": !labels }}>{t("form.name")}</span>
+    <input type="text" name="name" required maxlength="200" autocomplete="name" placeholder={labels ? undefined : t("ph.name")} />
   </label>
   <label>
-    <span class:list={{ "visually-hidden": !labels }}>Your Email (required)</span>
-    <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder={labels ? undefined : "Email"} />
+    <span class:list={{ "visually-hidden": !labels }}>{t("form.email")}</span>
+    <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder={labels ? undefined : t("ph.email")} />
   </label>
   {showSubject && (
     <label>
-      <span class:list={{ "visually-hidden": !labels }}>Subject</span>
-      <input type="text" name="subject" maxlength="200" placeholder={labels ? undefined : "Subject"} />
+      <span class:list={{ "visually-hidden": !labels }}>{t("form.subject")}</span>
+      <input type="text" name="subject" maxlength="200" placeholder={labels ? undefined : t("ph.subject")} />
     </label>
   )}
   <label>
-    <span class:list={{ "visually-hidden": !labels }}>Your Message</span>
-    <textarea name="message" required maxlength="10000" rows="6" placeholder={labels ? undefined : "Message"}></textarea>
+    <span class:list={{ "visually-hidden": !labels }}>{t("form.message")}</span>
+    <textarea name="message" required maxlength="10000" rows="6" placeholder={labels ? undefined : t("ph.message")}></textarea>
   </label>
   <Turnstile />
   <div><button class="btn" type="submit">{button}</button></div>

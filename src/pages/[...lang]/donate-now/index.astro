@@ -1,0 +1,122 @@
+---
+// /donate-now/ — same URL as the old GiveWP page, new layout:
+// photo header, form card first (above the fold on phones), then why/who
+// you help, then bank transfer details.
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import DonateForm from "../../../components/DonateForm.astro";
+import ValuesRow from "../../../components/ValuesRow.astro";
+import { dims } from "../../../lib/images";
+import { mainPage } from "../../../lib/content";
+import { langFromPath, langPaths, lp } from "../../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const { data: d, html, translated } = await mainPage("donate-now", lang);
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.boxImage} overlay translated={translated}>
+  <section class="hero bg-photo" style={`background-image:url('${d.boxImage}')`}>
+    <div class="container">
+      <p class="kicker">{d.kicker}</p>
+      <h1>{d.heroTitle ?? d.title}</h1>
+      <p class="sub">{d.subtitle}</p>
+    </div>
+  </section>
+
+  <div class="container main">
+    <div class="form-card"><DonateForm /></div>
+
+    <aside class="why">
+      <p class="big">{d.quote}</p>
+      <ul class="quotes">{d.quotes?.slice(0, 2).map((q: string) => <li>{q}</li>)}</ul>
+      <ValuesRow items={d.values ?? []} />
+      {d.links?.length > 0 && (
+        <ul class="links">{d.links.map((l: any) => <li><a href={lp(l.url, lang)}>{l.label}</a></li>)}</ul>
+      )}
+    </aside>
+  </div>
+
+  {d.orphans?.length > 0 && (
+    <section class="orphans">
+      <div class="container">
+        <p class="kicker">{d.orphansKicker}</p>
+        <h2>{d.orphansTitle}</h2>
+        <ul>
+          {d.orphans.map((o: any) => (
+            <li>
+              <img src={o.image} alt={o.name} {...dims(o.image)} loading="lazy" decoding="async" />
+              <div>
+                <h3>{o.name}</h3>
+                <p class="from">{o.from}</p>
+                <p>{o.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="container bank" id="bank-transfer">
+    <h2>{d.bankHeading}</h2>
+    <div class="prose" set:html={html} />
+  </section>
+
+  {d.quotes?.length > 2 && (
+    <section class="container more-quotes">
+      <ul class="quotes">{d.quotes.slice(2).map((q: string) => <li>{q}</li>)}</ul>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .hero { color: #fff; text-align: center; padding: 120px 0 150px; }
+  .hero::before { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.35)); }
+  .hero .kicker { color: #fff; opacity: 0.9; }
+  .hero h1 { color: #fff; font-size: clamp(34px, 6vw, 52px); font-weight: 700; margin: 4px 0 8px; }
+  .sub { color: #fff; font-size: 17px; margin: 0; }
+
+  .main { display: grid; grid-template-columns: minmax(0, 34rem) 1fr; gap: 50px; align-items: start; margin-top: -110px; position: relative; }
+  .form-card { background: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15); padding: 28px 26px; }
+  .why { padding-top: 140px; }
+  .big { font-size: 26px; line-height: 1.35; font-weight: 600; color: var(--heading); margin: 0 0 20px; }
+  .quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .quotes li { border-left: 3px solid var(--teal); padding-left: 14px; font-size: 14px; line-height: 1.6; color: var(--text); }
+  .why :global(.values) { padding: 30px 0 10px; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .why :global(.values img) { width: 48px; }
+  .links { list-style: none; padding: 0; margin: 10px 0 0; font-size: 14px; }
+  .links a { text-decoration: underline; color: var(--heading); }
+
+  .orphans { background: #f6f7f8; margin-top: 70px; padding: 60px 0; }
+  .orphans h2 { font-size: 34px; font-weight: 700; margin: 0 0 28px; }
+  /* Vertical cards: the portrait photo keeps its own 3:4 shape, so faces
+     are never cropped whatever the text length or screen width. */
+  /* Capped width: the source photos are soft, so they look best around 200 px wide. */
+  .orphans ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; max-width: 900px; }
+  .orphans li { background: #fff; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .orphans img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
+  .orphans li > div { padding: 14px 16px 18px; }
+  .orphans h3 { font-size: 15px; font-weight: 600; margin: 0; }
+  .orphans .from { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .orphans p { font-size: 13px; line-height: 1.55; margin: 0; }
+
+  .bank { padding-top: 60px; padding-bottom: 20px; max-width: 860px; }
+  .bank h2 { font-size: 28px; }
+  .bank :global(h3) { font-size: 16px; margin: 1.4em 0 0.3em; }
+  .more-quotes { padding-top: 30px; padding-bottom: 60px; max-width: 860px; }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; gap: 30px; }
+    .why { padding-top: 0; }
+  }
+  @media (max-width: 520px) {
+    .hero { padding: 100px 0 130px; }
+    .form-card { padding: 20px 14px; border-radius: 8px; }
+    .why :global(.values) { grid-template-columns: repeat(2, 1fr); }
+    .orphans ul { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .orphans li > div { padding: 10px 10px 12px; }
+    .orphans h3 { font-size: 13px; }
+    .orphans p { font-size: 12px; }
+  }
+</style>

@@ -3,10 +3,13 @@
 // to the surrounding form; the Pages Function verifies it.
 // The Turnstile script is loaded once per page, and only when a visitor
 // starts using a form, so plain page views load no third-party JavaScript.
-import site from "../data/site.json";
+import { data, langFromPath } from "../i18n";
+
+const lang = langFromPath(Astro.url.pathname);
+const site = data<any>("site", lang);
 ---
 
-<div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light"></div>
+<div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-theme="light" data-language={lang}></div>
 
 <script>
   let loaded = false;

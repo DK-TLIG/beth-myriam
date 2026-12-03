@@ -10,6 +10,7 @@
 // (Settings → Billing → Customer portal).
 
 import { stripe } from "../_lib/stripe.js";
+import { langOf, path } from "../_lib/lang.js";
 
 const DONATE_PATH = "/donate-now/";
 // Contact page shows "write to us and we'll change or cancel it for you".
@@ -17,7 +18,8 @@ const FALLBACK_PATH = "/contact/?form=contact-form&status=manage#contact-form";
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
-  const fail = () => Response.redirect(`${url.origin}${FALLBACK_PATH}`, 303);
+  const lang = langOf(url.searchParams.get("lang"));
+  const fail = () => Response.redirect(`${url.origin}${path(FALLBACK_PATH, lang)}`, 303);
   const id = url.searchParams.get("session_id") ?? "";
 
   if (!env.STRIPE_SECRET_KEY || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(id)) return fail();
@@ -28,7 +30,8 @@ export async function onRequestGet({ request, env }) {
 
     const p = new URLSearchParams();
     p.set("customer", session.customer);
-    p.set("return_url", `${url.origin}${DONATE_PATH}`);
+    p.set("return_url", `${url.origin}${path(DONATE_PATH, lang)}`);
+    if (lang !== "en") p.set("locale", lang);
     const portal = await stripe(env, "billing_portal/sessions", p);
     return Response.redirect(portal.url, 303);
   } catch (e) {

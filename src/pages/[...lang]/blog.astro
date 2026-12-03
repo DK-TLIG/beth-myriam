@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { dims } from "../../lib/images";
+import { entries, mainPage } from "../../lib/content";
+import { INTL, langFromPath, langPaths, lp } from "../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const { data: d, translated } = await mainPage("blog", lang);
+const posts = (await entries("posts", lang)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (date: Date) => date.toLocaleDateString(INTL[lang], { day: "numeric", month: "long", year: "numeric" });
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
+  <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
+  <div class="container">
+    <ul class="posts">
+      {posts.map((p) => (
+        <li lang={p.translated ? undefined : "en"}>
+          {p.data.featuredImage && (
+            <a href={lp(`/${p.data.slug}/`, lang)} tabindex="-1" aria-hidden="true">
+              <img src={p.data.featuredImage} alt="" {...dims(p.data.featuredImage)} loading="lazy" decoding="async" />
+            </a>
+          )}
+          <div class="body">
+            <h2><a href={lp(`/${p.data.slug}/`, lang)}>{p.data.title}</a></h2>
+            <p class="date"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p>
+            <p>{p.data.excerpt}</p>
+            <a class="more" href={lp(`/${p.data.slug}/`, lang)} aria-label={`${d.readMore}: ${p.data.title}`}>{d.readMore}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts { list-style: none; margin: 0; padding: 30px 0 60px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; align-items: start; }
+  li { border: 1px solid var(--line); }
+  img { width: 100%; }
+  .body { padding: 20px; }
+  h2 { font-size: 16px; font-weight: 400; margin: 0 0 6px; }
+  .date { font-size: 11px; letter-spacing: 1px; margin: 0 0 10px; }
+  .body p { font-size: 13px; line-height: 1.85; }
+  .more { font-size: 11px; font-weight: 700; color: var(--dark); letter-spacing: 0.5px; }
+</style>

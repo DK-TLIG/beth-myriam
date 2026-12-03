@@ -1,14 +1,38 @@
 ---
+// One 404 page for all languages (Cloudflare Pages serves /404.html for any
+// missing path). It holds the text in every language; a tiny script shows
+// the one matching the address (/fr/... → French). English without JS.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { DEFAULT_LANG, LOCALES, lp, useT } from "../i18n";
 ---
 
-<BaseLayout title="Page not found" noindex>
+<BaseLayout title={useT(DEFAULT_LANG)("404.title")} noindex>
   <div class="container wrap">
-    <h1>Page not found</h1>
-    <p>Sorry, that page doesn't exist (any more).</p>
-    <p><a class="btn" href="/">Go to the front page</a> <a class="btn btn-grey" href="/locations/">See our locations</a></p>
+    {LOCALES.map((l) => {
+      const t = useT(l);
+      return (
+        <div data-lang={l} lang={l} hidden={l !== DEFAULT_LANG}>
+          <h1>{t("404.title")}</h1>
+          <p>{t("404.text")}</p>
+          <p>
+            <a class="btn" href={lp("/", l)}>{t("404.home")}</a>{" "}
+            <a class="btn btn-grey" href={lp("/locations/", l)}>{t("404.locations")}</a>
+          </p>
+        </div>
+      );
+    })}
   </div>
 </BaseLayout>
+
+<script>
+  const l = location.pathname.split("/")[1];
+  const block = document.querySelector<HTMLElement>(`.wrap [data-lang="${CSS.escape(l)}"]`);
+  if (block && l !== "en") {
+    document.querySelectorAll<HTMLElement>(".wrap [data-lang]").forEach((b) => (b.hidden = b !== block));
+    document.documentElement.lang = l;
+    document.title = block.querySelector("h1")?.textContent ?? document.title;
+  }
+</script>
 
 <style>
   .wrap { padding: 90px var(--gutter) 110px; text-align: center; }

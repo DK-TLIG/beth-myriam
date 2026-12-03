@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/import-wp.mjs --images",
     "build": "astro build",
+    "postbuild": "node scripts/optimize-dist-images.mjs dist",
     "preview": "npm run build && wrangler pages dev dist",
     "import:wp": "node scripts/import-wp.mjs",
     "check:urls": "node scripts/check-urls.mjs"

@@ -1,0 +1,59 @@
+---
+// Cancel a monthly donation without logging in (required in Denmark:
+// cancelling must be as easy as signing up). Posts to /api/cancel.
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Turnstile from "../../../components/Turnstile.astro";
+import FormStatus from "../../../components/FormStatus.astro";
+import { data, inline, langFromPath, langPaths, lp, useT } from "../../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const donate = data<any>("donate", lang);
+const id = "cancel-form";
+const messages = {
+  cancelled: t("cancel.status.cancelled"),
+  notfound: t("cancel.status.notfound"),
+  invalid: t("cancel.status.invalid"),
+};
+---
+
+<BaseLayout title={t("cancel.title")} description={t("cancel.description")}>
+  <div class="container wrap">
+    <h1>{t("cancel.heading")}</h1>
+    <p>{t("cancel.intro")}</p>
+
+    <form class="form" id={id} method="POST" action="/api/cancel">
+      <input type="hidden" name="form" value={id} />
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="return" value={`${lp("/donate-now/cancel/", lang)}#${id}`} />
+      <label class="hp" aria-hidden="true">{t("form.website")} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      <FormStatus form={id} messages={messages} />
+      <label>
+        {t("cancel.email")}
+        <input type="email" name="email" required maxlength="254" autocomplete="email" />
+      </label>
+      <label>
+        {t("cancel.last4")}
+        <input type="text" name="last4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="1234" class="short" />
+      </label>
+      <Turnstile />
+      <div><button class="btn" type="submit">{t("cancel.button")}</button></div>
+    </form>
+
+    <p class="more">
+      {donate.manageUrl && <><span set:html={inline(t("cancel.manage", { url: donate.manageUrl }), lang)} /><br /></>}
+      <span set:html={inline(t("cancel.contact"), lang)} />
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { max-width: 620px; padding-top: 60px; padding-bottom: 90px; }
+  h1 { font-size: 28px; font-weight: 700; }
+  .form { margin: 24px 0; }
+  .form .short { max-width: 8em; }
+  .more { font-size: 14px; color: #727475; }
+  .more :global(a) { text-decoration: underline; color: var(--heading); }
+</style>

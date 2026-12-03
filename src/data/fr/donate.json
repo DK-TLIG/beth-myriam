@@ -1,0 +1,93 @@
+{
+  "heading": "Choisissez votre don",
+  "intro": "Votre don sert directement à nourrir les pauvres.",
+  "currency": "EUR",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CZK",
+    "DKK",
+    "HKD",
+    "HUF",
+    "ILS",
+    "JPY",
+    "MXN",
+    "NZD",
+    "NOK",
+    "PLN",
+    "SGD",
+    "SEK",
+    "CHF",
+    "TWD",
+    "INR",
+    "ANG",
+    "ARS",
+    "CNY",
+    "RON",
+    "LBP",
+    "TRY"
+  ],
+  "defaultFrequency": "monthly",
+  "monthlyOptions": [
+    {
+      "amount": 18,
+      "label": "Nourrir un enfant",
+      "text": "Offre à un enfant des repas quotidiens pendant un mois.",
+      "perks": [
+        "Repas quotidiens",
+        "Scolarité de base",
+        "Prière régulière",
+        "Soins médicaux de base"
+      ],
+      "color": "#e89b0c",
+      "showOnHome": true
+    },
+    {
+      "amount": 54,
+      "label": "Nourrir trois enfants",
+      "text": "Offre à trois enfants des repas quotidiens pendant un mois.",
+      "perks": [
+        "Repas quotidiens",
+        "Scolarité de base",
+        "Prière régulière",
+        "Soins médicaux de base"
+      ],
+      "color": "#0fa89a",
+      "showOnHome": true
+    }
+  ],
+  "oneOffOptions": [
+    {
+      "amount": 18,
+      "label": "Un enfant, un mois",
+      "text": "Offre à un enfant des repas quotidiens pendant un mois.",
+      "perks": [],
+      "color": "#e89b0c"
+    },
+    {
+      "amount": 54,
+      "label": "Trois enfants, un mois",
+      "text": "Offre à trois enfants des repas quotidiens pendant un mois.",
+      "perks": [],
+      "color": "#0fa89a"
+    },
+    {
+      "amount": 216,
+      "label": "Un enfant, un an",
+      "text": "Offre à un enfant des repas quotidiens pendant toute une année (12 × 18 €).",
+      "perks": [],
+      "color": "#7177d8"
+    }
+  ],
+  "otherLabel": "Autre montant",
+  "otherText": "Choisissez votre montant. Chaque don compte.",
+  "minAmount": 5,
+  "maxAmount": 100000,
+  "secureNote": "Vous continuez sur la page de paiement sécurisée de Stripe : carte, Apple Pay, Google Pay et plus encore.",
+  "bankLinkLabel": "Vous préférez un virement bancaire ? Voir les coordonnées du compte",
+  "manageUrl": ""
+}

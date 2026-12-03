@@ -1,0 +1,94 @@
+{
+  "title": "Beth Myriam",
+  "description": "Beth Myriam (das Haus Mariens) speist die Armen: 33 von Freiwilligen geführte Zentren in 20 Ländern geben jedes Jahr 1.500.000 Mahlzeiten aus.",
+  "slides": [
+    {
+      "image": "/uploads/2019/04/gutter2.jpg",
+      "text": "Errette Mich\naus der Gosse",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg",
+      "text": "Gewähre Mir Zuflucht\nund gib Mir zu essen",
+      "textColor": "dark"
+    },
+    {
+      "image": "/uploads/2019/02/unload-My-burden-and-fatigue.jpg",
+      "text": "Erleichtere Meine\nLast\nund Mühsal",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/support-Me-and-encourage-Me.jpg",
+      "text": "Unterstütze Mich\nund mache Mir Mut",
+      "textColor": "light"
+    }
+  ],
+  "slideSeconds": 6,
+  "helpUs": {
+    "title": "Helfen Sie uns",
+    "backgroundImage": "/uploads/2019/03/focus-15a.jpg",
+    "buttonLabel": "Jetzt spenden"
+  },
+  "quote": "„Richte die Unterdrückten auf und hilf den Waisen.\nBeschütze Mich, errette Mich aus der Gosse,\ngewähre Mir Zuflucht und gib Mir zu essen,\nerleichtere Meine Last und Mühsal,\nunterstütze Mich und mache Mir Mut.\n\nAlles, was du dem Geringsten Meiner Brüder tust,\ntust du Mir…\nic“\n\n(27.03.2002)",
+  "vimeoUrl": "https://vimeo.com/216408988",
+  "stats": {
+    "backgroundImage": "/uploads/2019/03/parallax-8-1-country.jpg",
+    "items": [
+      {
+        "value": 5,
+        "label": "Kontinente"
+      },
+      {
+        "value": 20,
+        "label": "Länder"
+      },
+      {
+        "value": 33,
+        "label": "Beth Myriams"
+      },
+      {
+        "value": 1500000,
+        "label": "Mahlzeiten pro Jahr"
+      }
+    ]
+  },
+  "volunteersBanner": {
+    "title": "Freiwillige",
+    "text": "Am Ende des Tages zählt nicht,\nwas du hast oder was du erreicht hast,\nsondern wen du aufgerichtet hast;\nund was du zurückgegeben hast.",
+    "buttonLabel": "Freiwillige/r werden",
+    "buttonUrl": "/become-a-volunteer/",
+    "backgroundImage": "/uploads/2017/04/parallax-18-1.jpg"
+  },
+  "volunteers": [
+    {
+      "name": "Anne Amanya",
+      "place": "Bugumbwa, Uganda",
+      "image": "/uploads/2019/06/Volunteer-Anne-Amanya-BM-Bugumbwa-in-Uganda-1024x684.jpg",
+      "text": "Sie ist für die Beth Myriam in Bugumbwa, Uganda, verantwortlich und hilft auch bei der Betreuung der Beth Myriams in Afrika. Sie plant und überwacht den Einkauf von Lebensmitteln, medizinischem Material usw."
+    },
+    {
+      "name": "Father Assad",
+      "place": "Homs, Syrien",
+      "image": "/uploads/2019/06/Screenshot-2019-06-03-at-21.13.57.png",
+      "text": "Pater Assad ist für die Beth Myriam in Homs, Syrien, verantwortlich und unterstützt auch Arme und Kranke mit Lebensmitteln und anderer Hilfe."
+    },
+    {
+      "name": "Br. Charles Fox",
+      "place": "Salomonen",
+      "image": "/uploads/2019/06/Volunteer-brother-Charles.png",
+      "text": "Br. Charles Fox ist Franziskanerbruder. Er verteilt Lebensmittel und Güter des täglichen Bedarfs an alte, arme und behinderte Menschen und andere Bedürftige in Dörfern und Gemeinden außerhalb der Stadt Honiara."
+    },
+    {
+      "name": "Eve Kabasinguzi",
+      "place": "Bugumbwa, Uganda",
+      "image": "/uploads/2019/06/Volunteer-Kabasinguzi-Eve.png",
+      "text": "Eve kommt jeden Tag in die Beth Myriam in Bugumbwa, Uganda, und kocht dort das Essen für die Kinder."
+    }
+  ],
+  "scripture": {
+    "reference": "Johannes 3,11",
+    "text": "„Wer zwei Gewänder hat, gebe eines dem Armen.\nWer zu essen hat, teile es mit den Hungrigen“",
+    "backgroundImage": "/uploads/revslider/slide-6/parallax-24.jpg"
+  },
+  "newsletterTitle": "Newsletter abonnieren"
+}

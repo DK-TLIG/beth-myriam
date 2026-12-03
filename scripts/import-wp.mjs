@@ -401,7 +401,12 @@ async function main() {
   const cards = readLocationCards();
 
   // 2. Convert content.
-  for (const dir of ["posts", "pages", "locations"]) fs.rmSync(path.join(CONTENT, dir), { recursive: true, force: true });
+  // Replace the English files only; translations in fr/, es/, de/ subfolders stay.
+  for (const dir of ["posts", "pages", "locations"]) {
+    const d = path.join(CONTENT, dir);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) if (f.endsWith(".md")) fs.rmSync(path.join(d, f));
+  }
   const checklist = [];
   const attachmentUrl = (id) => (id && byId[id] ? uploadsPath(byId[id].attachmentUrl) : undefined);
   const headerImage = (it) => {

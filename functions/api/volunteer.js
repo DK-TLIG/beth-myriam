@@ -1,6 +1,7 @@
 // POST /api/volunteer — "Become a Volunteer" form.
 // Env: BREVO_API_KEY, MAIL_FROM, VOLUNTEER_TO (falls back to CONTACT_TO), TURNSTILE_SECRET_KEY
 import { back, readForm, field, isEmail, turnstileOk, sendMail } from "../_lib/forms.js";
+import { langOf } from "../_lib/lang.js";
 
 export async function onRequestPost({ request, env }) {
   const form = await readForm(request);
@@ -25,6 +26,7 @@ export async function onRequestPost({ request, env }) {
       ["Email", email],
       ["Subject", subject],
       ["How I can help", message],
+      ["Language", langOf(form.get("lang"))],
     ],
   });
   return back(request, form, ok ? "sent" : "error");

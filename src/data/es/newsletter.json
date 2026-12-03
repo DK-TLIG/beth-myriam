@@ -1,0 +1,11 @@
+{
+  "emailLabel": "Introduce tu correo electrónico para suscribirte",
+  "firstNameLabel": "Tu NOMBRE",
+  "lastNameLabel": "Tus APELLIDOS",
+  "consentLabel": "Acepto recibir vuestros boletines y acepto la declaración de privacidad.",
+  "unsubscribeNote": "Puedes darte de baja en cualquier momento con el enlace que aparece en nuestro boletín.",
+  "buttonLabel": "SUSCRIBIRSE",
+  "successMessage": "Tu suscripción se ha realizado correctamente.",
+  "confirmMessage": "¡Gracias! Revisa tu bandeja de entrada y haz clic en el enlace para confirmar tu suscripción.",
+  "errorMessage": "No se ha podido guardar tu suscripción. Inténtalo de nuevo."
+}

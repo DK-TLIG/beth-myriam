@@ -1,0 +1,112 @@
+---
+// Posts, plain pages and location pages all live at /<slug>/, like the old
+// WordPress permalinks, and at /fr/<slug>/ etc. in the other languages.
+// A page without a translation shows the English text with a notice.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { dims } from "../../lib/images";
+import { entries, type Localized } from "../../lib/content";
+import { DEFAULT_LANG, INTL, LOCALES, langFromPath, lp, useT } from "../../i18n";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of LOCALES) {
+    const [posts, pages, locations] = await Promise.all([
+      entries("posts", lang),
+      entries("pages", lang),
+      entries("locations", lang),
+    ]);
+    const all = [
+      ...posts.map((item) => ({ item, kind: "post" as const })),
+      ...pages.map((item) => ({ item, kind: "page" as const })),
+      ...locations.map((item) => ({ item, kind: "location" as const })),
+    ];
+    const seen = new Set<string>();
+    for (const { item } of all) {
+      if (seen.has(item.en.data.slug)) throw new Error(`Duplicate slug "${item.en.data.slug}"`);
+      seen.add(item.en.data.slug);
+    }
+    paths.push(
+      ...all.map(({ item, kind }) => ({
+        params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug: item.en.data.slug },
+        props: { item, kind },
+      }))
+    );
+  }
+  return paths;
+}
+
+const { item, kind } = Astro.props as { item: Localized; kind: "post" | "page" | "location" };
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const d = item.data;
+const shownLang = item.translated ? lang : DEFAULT_LANG;
+const heroTitle = kind === "location" ? d.cardTitle : d.title;
+const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day: "numeric", month: "long", year: "numeric" }) : "";
+const crumbs =
+  kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description || d.excerpt}
+  image={d.featuredImage || d.cardImage || d.headerImage}
+  type={kind === "post" ? "article" : "website"}
+  overlay
+  noindex={d.slug === "newsletter-welcome"}
+  translated={item.translated}
+>
+  <PageHero title={heroTitle} image={d.headerImage} crumb={d.title} crumbs={crumbs} />
+
+  <div class="container wrap">
+    <h1 class="title">{d.title}</h1>
+    {kind === "post" && date && <p class="meta"><time datetime={new Date(d.date).toISOString()}>{date}</time></p>}
+
+    {kind === "location" ? (
+      <div class="location">
+        <div class="photos">
+          {[d.featuredImage, ...(d.gallery ?? [])].filter(Boolean).map((src: string, i: number) => (
+            <img src={src} alt={i === 0 ? d.cardTitle : ""} {...dims(src)} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+          ))}
+        </div>
+        <div class="prose" set:html={item.html} />
+      </div>
+    ) : (
+      <>
+        {kind === "post" && d.featuredImage && <img class="lead post-img" src={d.featuredImage} alt="" {...dims(d.featuredImage)} />}
+        <div class="prose" set:html={item.html} />
+      </>
+    )}
+
+    {kind === "location" && <p class="back"><a class="btn btn-green" href={lp("/locations/", lang)} data-back>{t("back.locations")}</a></p>}
+    {kind === "post" && <p class="back"><a class="btn btn-dark" href={lp("/blog/", lang)} data-back>{t("back.blog")}</a></p>}
+  </div>
+</BaseLayout>
+
+<script>
+  // If we came from the list page, go back in history so the browser restores its scroll position.
+  const back = document.querySelector<HTMLAnchorElement>("a[data-back]");
+  back?.addEventListener("click", (e) => {
+    try {
+      const ref = new URL(document.referrer);
+      if (ref.origin === location.origin && ref.pathname === new URL(back.href).pathname && history.length > 1) {
+        e.preventDefault();
+        history.back();
+      }
+    } catch {}
+  });
+</script>
+
+<style>
+  .wrap { padding-top: 50px; padding-bottom: 60px; }
+  .title { font-size: 28px; font-weight: 700; margin-bottom: 20px; }
+  .meta { margin-top: -12px; font-size: 12px; letter-spacing: 1px; }
+  /* Photos left, text right (stacked on phones: photos first), like the old site. */
+  .location { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 50px; align-items: start; }
+  .photos { display: grid; gap: 24px; }
+  .photos img { width: 100%; height: auto; }
+  .lead { width: 100%; max-width: 560px; height: auto; }
+  .post-img { margin-bottom: 30px; }
+  .back { text-align: right; margin-top: 30px; }
+  @media (max-width: 800px) { .location { grid-template-columns: 1fr; } }
+</style>

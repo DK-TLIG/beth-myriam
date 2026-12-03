@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import ValuesRow from "../../components/ValuesRow.astro";
+import { dims } from "../../lib/images";
+import { mainPage } from "../../lib/content";
+import { langFromPath, langPaths, lp, useT } from "../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const { data: d, html, translated } = await mainPage("mission", lang);
+---
+
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
+  <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
+
+  <div class="container grid top">
+    <div class="intro">
+      <h2 class="h">{d.title}</h2>
+      <div class="prose" set:html={html} />
+    </div>
+    <aside class="features">
+      <ul>
+        {d.features?.map((f: any) => (
+          <li>
+            <img src={f.icon} alt="" width="30" height="30" loading="lazy" />
+            <div><span class="k">{f.label}</span><span>{f.text}</span></div>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+
+  <div class="container grid">
+    <ul class="tiles">
+      {d.tiles?.map((t: any) => (
+        <li><img src={t.image} alt="" {...dims(t.image)} loading="lazy" /><span>{t.title}</span></li>
+      ))}
+    </ul>
+    <aside class="contact">
+      <p class="kicker center">{d.contactKicker}</p>
+      <h2 class="center">{d.contactTitle}</h2>
+      <ContactForm id="mission-contact" showSubject={false} labels={false} button={t("form.sendNow")} />
+    </aside>
+  </div>
+
+  <div class="container"><ValuesRow items={d.values ?? []} /></div>
+
+  <section class="centers bg-photo light" style={`background-image:url('${d.centersImage}')`}>
+    <div class="container">
+      <div class="card">
+        <p class="kicker center">{d.centersKicker}</p>
+        <h2 class="center">{d.centersTitle}</h2>
+        {d.centers?.map((c: any) => (
+          <div class="center-row">
+            <h3><span>{c.name}</span><span class="dots" aria-hidden="true"></span><span>{c.count}</span></h3>
+            <p>{c.countries}</p>
+            <a class="btn btn-orange" href={lp(c.link, lang)}>{c.button}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+  .top { padding-top: 50px; padding-bottom: 30px; }
+  .intro { border-right: 1px solid #e5e5e5; padding-right: 30px; }
+  .h { font-size: 28px; font-weight: 700; }
+  .features { background: var(--yellow); padding: 20px 30px; align-self: start; }
+  .features ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .features li { display: flex; gap: 16px; align-items: flex-start; color: #fff; font-size: 13px; line-height: 1.5; }
+  .features img { width: 30px; flex: none; }
+  .features .k { display: block; font-size: 10px; letter-spacing: 2px; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.4fr 1fr; grid-auto-rows: 140px; gap: 16px; }
+  .tiles li { position: relative; overflow: hidden; }
+  .tiles li:first-child { grid-row: span 2; }
+  .tiles img { width: 100%; height: 100%; object-fit: cover; }
+  .tiles span { position: absolute; inset: auto 0 14px; text-align: center; color: #fff; letter-spacing: 2px; text-shadow: 0 0 6px rgba(0,0,0,.6); }
+  .contact { border-left: 1px solid #e5e5e5; padding-left: 30px; }
+  .contact h2 { font-weight: 400; font-size: 25px; }
+  .centers { padding: 50px 0 60px; }
+  .card { background: #fff; max-width: 450px; padding: 26px 26px 20px; }
+  .card h2 { font-weight: 400; }
+  .center-row { margin: 24px 0; }
+  .center-row h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin: 0; }
+  .center-row .dots { flex: 1; border-bottom: 1px solid #f1f1f1; }
+  .center-row p { font-size: 12px; margin: 0 0 6px; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .intro { border: 0; padding: 0; }
+    .contact { border: 0; padding: 0; }
+  }
+</style>

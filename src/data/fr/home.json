@@ -1,0 +1,94 @@
+{
+  "title": "Beth Myriam",
+  "description": "Beth Myriam (la Maison de Marie) nourrit les pauvres : 33 centres tenus par des bénévoles dans 20 pays servent 1 500 000 repas par an.",
+  "slides": [
+    {
+      "image": "/uploads/2019/04/gutter2.jpg",
+      "text": "Secours-Moi\ndu caniveau",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg",
+      "text": "Abrite-Moi\net nourris-Moi",
+      "textColor": "dark"
+    },
+    {
+      "image": "/uploads/2019/02/unload-My-burden-and-fatigue.jpg",
+      "text": "Décharge-Moi de\nMon fardeau\net de Ma fatigue",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/support-Me-and-encourage-Me.jpg",
+      "text": "Soutiens-Moi et\nencourage-Moi",
+      "textColor": "light"
+    }
+  ],
+  "slideSeconds": 6,
+  "helpUs": {
+    "title": "Aidez-nous",
+    "backgroundImage": "/uploads/2019/03/focus-15a.jpg",
+    "buttonLabel": "Faire un don"
+  },
+  "quote": "« Relève les opprimés et aide les orphelins ;\nprotège-Moi, secours-Moi du caniveau,\nabrite-Moi et nourris-Moi ;\ndécharge-Moi de Mon fardeau et de Ma fatigue ;\nsoutiens-Moi et encourage-Moi.\n\nTout ce que tu fais au moindre de Mes frères,\nc’est à Moi que tu le fais…\nic »\n\n(27/03/2002)",
+  "vimeoUrl": "https://vimeo.com/216408988",
+  "stats": {
+    "backgroundImage": "/uploads/2019/03/parallax-8-1-country.jpg",
+    "items": [
+      {
+        "value": 5,
+        "label": "Continents"
+      },
+      {
+        "value": 20,
+        "label": "Pays"
+      },
+      {
+        "value": 33,
+        "label": "Beth Myriam"
+      },
+      {
+        "value": 1500000,
+        "label": "Repas par an"
+      }
+    ]
+  },
+  "volunteersBanner": {
+    "title": "Bénévoles",
+    "text": "Au bout du compte, ce n’est pas\nce que vous avez ou ce que vous avez accompli qui compte,\nc’est qui vous avez relevé ;\nc’est ce que vous avez donné en retour.",
+    "buttonLabel": "Devenir bénévole",
+    "buttonUrl": "/become-a-volunteer/",
+    "backgroundImage": "/uploads/2017/04/parallax-18-1.jpg"
+  },
+  "volunteers": [
+    {
+      "name": "Anne Amanya",
+      "place": "Bugumbwa, Ouganda",
+      "image": "/uploads/2019/06/Volunteer-Anne-Amanya-BM-Bugumbwa-in-Uganda-1024x684.jpg",
+      "text": "Elle est responsable de la Beth Myriam de Bugumbwa en Ouganda et aide aussi à superviser les Beth Myriam d’Afrique. Elle planifie et supervise l’achat de nourriture, de fournitures médicales, etc."
+    },
+    {
+      "name": "Father Assad",
+      "place": "Homs, Syrie",
+      "image": "/uploads/2019/06/Screenshot-2019-06-03-at-21.13.57.png",
+      "text": "Le père Assad est responsable de la Beth Myriam de Homs en Syrie et aide aussi les pauvres et les malades avec de la nourriture et d’autres formes d’assistance."
+    },
+    {
+      "name": "Br. Charles Fox",
+      "place": "Îles Salomon",
+      "image": "/uploads/2019/06/Volunteer-brother-Charles.png",
+      "text": "Le frère Charles Fox est un frère franciscain. Il distribue de la nourriture et des biens de première nécessité aux personnes âgées, pauvres, handicapées et à d’autres personnes dans le besoin, dans des villages et communautés en dehors de la ville d’Honiara."
+    },
+    {
+      "name": "Eve Kabasinguzi",
+      "place": "Bugumbwa, Ouganda",
+      "image": "/uploads/2019/06/Volunteer-Kabasinguzi-Eve.png",
+      "text": "Eve vient chaque jour à la Beth Myriam de Bugumbwa en Ouganda, où elle prépare les repas des enfants."
+    }
+  ],
+  "scripture": {
+    "reference": "Jean 3:11",
+    "text": "« Si tu as deux tuniques, donnes-en une au pauvre.\nSi tu as de quoi manger, partage avec ceux qui ont faim »",
+    "backgroundImage": "/uploads/revslider/slide-6/parallax-24.jpg"
+  },
+  "newsletterTitle": "Abonnement à la newsletter"
+}

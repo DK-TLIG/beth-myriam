@@ -7,6 +7,8 @@ contact and volunteer forms go through Brevo; spam protection is Cloudflare Turn
 
 No server and no database: only static files plus a few Pages Functions in `functions/`.
 
+The site is in **English, French, Spanish and German** (see [Languages](#languages)).
+
 ## Layout
 
 ```
@@ -17,17 +19,23 @@ src/
     pages/        plain pages         (Sveltia: Pages)
     main/         mission, about, volunteer, contact, donate-now, locations, blog
                   — the rebuilt WordPress pages; each file has its own fields
+    */fr/ es/ de/ translations of the files above, same file names
   data/           home.json, navigation.json, footer.json, site.json,
-                  donate.json, newsletter.json  (Sveltia: Settings)
+                  donate.json, newsletter.json, ui.json  (Sveltia: Settings)
+                  fr/ es/ de/  translations of those files
                   wp-map.json, image-sizes.json (generated, don't edit)
-  pages/          routes; [slug].astro serves posts, pages and locations at /<slug>/
-  components/     header, footer, slider, forms, ...
+  i18n/           languages, links per language, interface texts (index.ts)
+  lib/content.ts  loads an entry in a language, falling back to English
+  pages/[...lang]/  every page, once per language: /mission/, /fr/mission/, ...;
+                  [slug].astro serves posts, pages and locations at /<slug>/
+  components/     header (with language switcher), footer, slider, forms, ...
 functions/
   api/donate.js       Stripe Checkout (one-off + monthly, EUR)
   api/contact.js      contact form → email via Brevo
   api/volunteer.js    volunteer form → email via Brevo
   api/newsletter.js   newsletter signup → Brevo contact list
   _middleware.js      old WordPress URLs: /?page_id=…, /?p=…, /wp-content/uploads/…
+  _lib/lang.js        languages for the functions (return to /fr/…, Stripe in French, …)
 public/
   uploads/        all images (the WordPress media library, optimised) + CMS uploads
   admin/          Sveltia CMS (index.html, config.yml)
@@ -35,7 +43,7 @@ public/
   _routes.json    Functions only run on /, /index.php, /api/*, /wp-content/*
 scripts/
   import-wp.mjs   one-off WordPress importer (needs source/, see below)
-  check-urls.mjs  checks every old URL against a running site
+  check-urls.mjs  checks every old URL and every page (all languages) on a running site
 source/           export, backup, mirror — NOT committed (secrets + donor data)
 ```
 
@@ -147,7 +155,10 @@ GitHub account. Sign-in, users and roles come from
 [Sveltia CMS Additions](https://sveltiacms.app/docs/additions), a Cloudflare
 Worker at `sveltia-cms-additions.webteam-70e.workers.dev`
 (`auth_type: additions` in `public/admin/config.yml`). It needs Sveltia CMS
-0.271.0 or later, pinned in `public/admin/index.html`.
+0.271.0 or later; the version is pinned in `public/admin/index.html`
+(5.1.0 since December 2026). Before upgrading, read the release notes and
+open `/admin/` on a preview: Sveltia checks the config on load and lists any
+errors on the sign-in screen.
 
 - First run: `/admin/` → "Use Admin Secret" (`ADMIN_SECRET` is in the Worker's
   settings; keep it in a password manager). The wizard creates the first admin
@@ -160,7 +171,66 @@ Worker at `sveltia-cms-additions.webteam-70e.workers.dev`
   the app on the bypass list.
 
 Every save is a commit; Pages rebuilds in about a minute. Uploaded images are
-resized to max 2000 px and converted to WebP in the browser before upload.
+resized to max 2000 px and converted to WebP in the browser before upload
+(HEIC phone photos included, camera/GPS metadata removed); SVGs are minified.
+Images that bypass the CMS (e.g. committed straight to GitHub) are caught at
+build time: `scripts/optimize-dist-images.mjs` runs after every `npm run build`
+and shrinks anything over 2000 px or 500 KB in the published copy only, listing
+each change in the build log. Keep the Cloudflare build command `npm run build`
+so this step runs.
+
+## Languages
+
+English is the default and keeps the old URLs (`/mission/`). French, Spanish
+and German live under `/fr/`, `/es/` and `/de/` with the same slugs
+(`/fr/mission/`). The header has a language switcher; each page tells search
+engines about its other-language versions (`hreflang`, also in the sitemap).
+
+- **The home page follows the visitor's language.** `functions/_middleware.js`
+  sends a first visit to `/` to `/fr/`, `/es/` or `/de/` when the browser
+  prefers that language (Accept-Language); others stay on English. A language
+  picked in the header switcher is remembered (cookie `bm_lang`, one year) and
+  wins over the browser. Only `/` redirects: links to any other page open
+  exactly as written, and search engines (no language header) get English.
+- **Translations sit next to the English files**, in `fr/`, `es/` and `de/`
+  subfolders (`src/content/locations/fr/tokyo-in-japan.md`,
+  `src/data/de/home.json`). That is the Sveltia CMS i18n layout
+  "multiple_folders" with the default language left out of the path.
+- **In Sveltia** every entry has a language switcher at the top right. Texts
+  are translated per language; images, amounts, links and dates are shared and
+  edited in English only. New entries start in English; other languages are
+  added from the ⋮ menu.
+- **A page that has no translation yet** shows the English text with a short
+  notice, and tells search engines the English page is the original. So adding
+  an English-only post never breaks a link.
+- **Buttons, form labels and messages** are in `src/data/ui.json` (Sveltia →
+  Settings → Interface texts). Texts may contain `{placeholders}` and simple
+  `**bold**` / `[link](/path/)`; links are pointed at the right language
+  automatically, so write them without `/fr/`.
+- **Forms and donations follow the page language**: the functions send
+  visitors back to `/fr/…`, Stripe Checkout and its receipt are in French, and
+  staff emails say which language the visitor used. Staff emails themselves
+  stay in English.
+- **Adding a language**: add it to `LOCALES` (+ names) in `src/i18n/index.ts`,
+  `functions/_lib/lang.js`, the sitemap and 404 lists in `astro.config.mjs`,
+  and `i18n.locales` in `public/admin/config.yml`; then translate `ui.json`.
+
+The first French, Spanish and German texts were machine-translated (December
+2026) and still need a review by native speakers. True Life in God titles and
+quotations were then aligned with the official translations on ww3.tlig.org;
+keep them that way:
+
+| | Messages (title) | Foundation | Plural |
+|---|---|---|---|
+| French | la Vraie Vie en Dieu | Fondation pour la Vraie Vie en Dieu | les Beth Myriam |
+| Spanish | la Verdadera Vida en Dios | Fundación para la Verdadera Vida en Dios | las Beth Myriams |
+| German | „Wahres Leben in Gott“ (no "Das") | Stiftung für Das Wahre Leben in Gott | die Beth Myriams |
+
+Quotations are copied from the official message pages (e.g. 27 March 2002 =
+ww3.tlig.org/fr/messages/1077/), never translated anew. **The French
+translation of the messages is the reference** (verified by Vassula): other
+languages must match it, including singular/plural forms of address
+(tu/vous), and French wording is kept exactly as published.
 
 ## The WordPress import
 

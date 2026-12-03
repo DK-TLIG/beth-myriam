@@ -1,10 +1,11 @@
 ---
-// Shared page shell: <head> SEO (title, description, canonical, Open Graph),
-// header and footer. `overlay` lets the header sit on top of a photo hero.
+// Shared page shell: <head> SEO (title, description, canonical, Open Graph,
+// hreflang), header and footer. `overlay` lets the header sit on top of a
+// photo hero. The language comes from the URL (/fr/... → French).
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import site from "../data/site.json";
+import { DEFAULT_LANG, INTL, LANG_NAMES, LOCALES, data, langFromPath, lp, stripLang, useT } from "../i18n";
 
 interface Props {
   title: string;
@@ -15,23 +16,36 @@ interface Props {
   type?: "website" | "article";
   /** Exact <title>; otherwise "<title> – <suffix>" like WordPress did. */
   fullTitle?: string;
+  /** False when this language has no translation and English is shown instead. */
+  translated?: boolean;
 }
-const { title, description, image, overlay = false, noindex = false, type = "website", fullTitle } = Astro.props;
+const { title, description, image, overlay = false, noindex = false, type = "website", fullTitle, translated = true } = Astro.props;
+
+const lang = langFromPath(Astro.url.pathname);
+const site = data<any>("site", lang);
+const t = useT(lang);
+const path = stripLang(Astro.url.pathname);
+const url = (l: (typeof LOCALES)[number]) => new URL(lp(path, l), site.url).href;
 
 const pageTitle = fullTitle ?? `${title} – ${site.titleSuffix}`;
 const desc = (description || site.description).slice(0, 300);
-const canonical = new URL(Astro.url.pathname, site.url).href;
+// An untranslated page points search engines at the English original.
+const canonical = translated ? url(lang) : url(DEFAULT_LANG);
 const ogImage = new URL(image || site.defaultShareImage, site.url).href;
+// Shown text is English on an untranslated page.
+const contentLang = translated ? lang : DEFAULT_LANG;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={INTL[lang].slice(0, 2)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
+    {translated && !noindex && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    {translated && !noindex && <link rel="alternate" hreflang="x-default" href={url(DEFAULT_LANG)} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
@@ -39,6 +53,7 @@ const ogImage = new URL(image || site.defaultShareImage, site.url).href;
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={INTL[contentLang].replace("-", "_")} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={site.favicon} sizes="32x32" />
     <link rel="apple-touch-icon" href={site.appleTouchIcon} />
@@ -49,9 +64,13 @@ const ogImage = new URL(image || site.defaultShareImage, site.url).href;
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <Header overlay={overlay} />
-    <main id="main">
+    <a class="skip" href="#main">{t("skip")}</a>
+    {/* Untranslated pages get the solid header so the notice below it stays visible. */}
+    <Header overlay={overlay && translated} />
+    <main id="main" lang={contentLang !== lang ? contentLang : undefined}>
+      {!translated && (
+        <p class="untranslated" lang={lang}>{t("lang.notTranslated")}</p>
+      )}
       <slot />
     </main>
     <Footer />
@@ -64,4 +83,8 @@ const ogImage = new URL(image || site.defaultShareImage, site.url).href;
     padding: 8px 14px; border-radius: 3px;
   }
   .skip:focus { top: 8px; }
+  .untranslated {
+    position: relative; z-index: 30; margin: 0; padding: 10px 16px; text-align: center;
+    background: #fff6d6; color: #5a4a00; font-size: 14px; border-bottom: 1px solid #f0e0a0;
+  }
 </style>

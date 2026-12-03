@@ -1,18 +1,15 @@
 ---
+import { langFromPath, useT } from "../i18n";
 // Shows the result after a form function redirects back with
 // ?form=<name>&status=<code>. Messages are props so pages/data can edit them.
 interface Props {
   form: string;
   messages?: Record<string, string>;
 }
-const defaults: Record<string, string> = {
-  sent: "Thank you! Your message has been sent.",
-  invalid: "Please fill in all required fields with a valid email address.",
-  captcha: "Please confirm you are not a robot and try again.",
-  error: "Sorry, something went wrong. Please try again later.",
-  cancel: "Write to us below with the email address you donated with, and we'll change or cancel your monthly donation for you.",
-  manage: "We couldn't open your donation settings. Write to us below with the email address you donated with, and we'll change or cancel your monthly donation for you.",
-};
+const t = useT(langFromPath(Astro.url.pathname));
+const defaults: Record<string, string> = Object.fromEntries(
+  ["sent", "invalid", "captcha", "error", "cancel", "manage"].map((k) => [k, t(`status.${k}`)])
+);
 const { form, messages = {} } = Astro.props;
 const all = { ...defaults, ...messages };
 ---

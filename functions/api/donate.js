@@ -13,27 +13,30 @@
 import settings from "../../src/data/donate.json";
 import { getRates, allowedCurrencies } from "../_lib/rates.js";
 import { convert, toMinorUnits } from "../../src/lib/currency.js";
+import { langOf, optionLabel, path, ui } from "../_lib/lang.js";
 
 const MIN_AMOUNT = Number(settings.minAmount) || 5; // €
 const MAX_AMOUNT = Number(settings.maxAmount) || 100000; // €
 const SLACK = 0.1; // tolerance on converted min/max (rates move during the day)
-const DONATE_PATH = "/donate-now/"; // page the form lives on
+const DONATE_PATH = "/donate-now/"; // page the form lives on (/fr/donate-now/ etc.)
 const THANKS_PATH = "/donate-now/thanks/";
 
 export async function onRequestPost({ request, env }) {
   const origin = new URL(request.url).origin;
-  const fail = (code) => Response.redirect(`${origin}${DONATE_PATH}?error=${code}#donate`, 303);
-
-  if (!env.STRIPE_SECRET_KEY) {
-    console.error("STRIPE_SECRET_KEY is not set");
-    return fail("config");
-  }
+  let lang = "en";
+  const fail = (code) => Response.redirect(`${origin}${path(DONATE_PATH, lang)}?error=${code}#donate`, 303);
 
   let form;
   try {
     form = await request.formData();
   } catch {
     return fail("amount");
+  }
+  lang = langOf(form.get("lang"));
+
+  if (!env.STRIPE_SECRET_KEY) {
+    console.error("STRIPE_SECRET_KEY is not set");
+    return fail("config");
   }
 
   const monthly = form.get("frequency") === "monthly";
@@ -66,18 +69,19 @@ export async function onRequestPost({ request, env }) {
 
   const p = new URLSearchParams();
   p.set("mode", monthly ? "subscription" : "payment");
-  p.set("locale", "auto");
+  p.set("locale", lang === "en" ? "auto" : lang); // Stripe checkout in the page language
   p.set("line_items[0][quantity]", "1");
   p.set("line_items[0][price_data][currency]", code.toLowerCase());
   p.set("line_items[0][price_data][unit_amount]", String(units));
   // Name the line item after the chosen card ("Feed one child") so it shows
   // on Stripe's checkout page and receipt.
   const options = (monthly ? settings.monthlyOptions : settings.oneOffOptions) ?? [];
-  const option = custom ? null : options.find((o) => Number(o.amount) === num(preset));
-  const what = option?.label ? `${option.label} – ` : "";
+  const index = custom ? -1 : options.findIndex((o) => Number(o.amount) === num(preset));
+  const label = index >= 0 ? optionLabel(monthly ? "monthlyOptions" : "oneOffOptions", index, lang) : "";
+  const what = label ? `${label} – ` : "";
   p.set(
     "line_items[0][price_data][product_data][name]",
-    `${what}${monthly ? "Monthly donation" : "Donation"} – Beth Myriam`
+    `${what}${ui(monthly ? "donate.stripeMonthly" : "donate.stripeOnce", lang)} – Beth Myriam`
   );
   if (monthly) {
     p.set("line_items[0][price_data][recurring][interval]", "month");
@@ -88,9 +92,10 @@ export async function onRequestPost({ request, env }) {
     p.set("payment_intent_data[metadata][source]", "website");
   }
   p.set("metadata[frequency]", monthly ? "monthly" : "once");
+  p.set("metadata[language]", lang);
   if (code !== "EUR") p.set("metadata[approx_eur]", (amount / rate).toFixed(2));
-  p.set("success_url", `${origin}${THANKS_PATH}?session_id={CHECKOUT_SESSION_ID}${monthly ? "&monthly=1" : ""}`);
-  p.set("cancel_url", `${origin}${DONATE_PATH}#donate`);
+  p.set("success_url", `${origin}${path(THANKS_PATH, lang)}?session_id={CHECKOUT_SESSION_ID}${monthly ? "&monthly=1" : ""}`);
+  p.set("cancel_url", `${origin}${path(DONATE_PATH, lang)}#donate`);
   // No payment_method_types: Stripe shows whatever you enable in the
   // dashboard (cards, PayPal, Apple Pay, ...) when it supports the mode.
 
