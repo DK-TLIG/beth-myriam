@@ -171,7 +171,13 @@ errors on the sign-in screen.
   the app on the bypass list.
 
 Every save is a commit; Pages rebuilds in about a minute. Uploaded images are
-resized to max 2000 px and converted to WebP in the browser before upload.
+resized to max 2000 px and converted to WebP in the browser before upload
+(HEIC phone photos included, camera/GPS metadata removed); SVGs are minified.
+Images that bypass the CMS (e.g. committed straight to GitHub) are caught at
+build time: `scripts/optimize-dist-images.mjs` runs after every `npm run build`
+and shrinks anything over 2000 px or 500 KB in the published copy only, listing
+each change in the build log. Keep the Cloudflare build command `npm run build`
+so this step runs.
 
 ## Languages
 

@@ -25,7 +25,8 @@ logo:
 
 # Media uploads: all images live in public/uploads (the old WordPress library
 # is there too, in YEAR/MONTH folders). New uploads are resized and converted
-# to WebP in the browser before they are committed.
+# to WebP in the browser before they are committed; SVGs are minified. Images
+# that bypass the CMS are caught at build time (scripts/optimize-dist-images.mjs).
 media_folder: public/uploads
 public_folder: /uploads
 media_libraries:
@@ -39,6 +40,8 @@ media_libraries:
           quality: 82
           width: 2000
           height: 2000
+        svg:
+          optimize: true # minify SVGs (strips comments and editor metadata)
 
 slug:
   encoding: ascii
