@@ -78,9 +78,20 @@ const misc = [
 ];
 for (const u of misc) await expectOk(u);
 
+// 4. Every page in the sitemap (all languages: /, /fr/, /es/, /de/)
+let sitemap = 0;
+const smFile = path.join(ROOT, "dist/sitemap-0.xml");
+if (fs.existsSync(smFile)) {
+  for (const m of fs.readFileSync(smFile, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    await expectOk(new URL(m[1]).pathname);
+    sitemap++;
+  }
+}
+
 console.log(`pages/posts: ${passed}/${checked} ok (old path, ?page_id= and ?p=)`);
 console.log(`media: ${media} attachments checked (original + resized URL)`);
 console.log(`misc: ${misc.length} URLs checked`);
+console.log(`sitemap: ${sitemap} pages checked`);
 if (failures.length) {
   console.log(`\n${failures.length} failure(s):`);
   for (const f of failures) console.log("  " + f);
