@@ -147,7 +147,10 @@ GitHub account. Sign-in, users and roles come from
 [Sveltia CMS Additions](https://sveltiacms.app/docs/additions), a Cloudflare
 Worker at `sveltia-cms-additions.webteam-70e.workers.dev`
 (`auth_type: additions` in `public/admin/config.yml`). It needs Sveltia CMS
-0.271.0 or later, pinned in `public/admin/index.html`.
+0.271.0 or later; the version is pinned in `public/admin/index.html`
+(5.1.0 since December 2026). Before upgrading, read the release notes and
+open `/admin/` on a preview: Sveltia checks the config on load and lists any
+errors on the sign-in screen.
 
 - First run: `/admin/` → "Use Admin Secret" (`ADMIN_SECRET` is in the Worker's
   settings; keep it in a password manager). The wizard creates the first admin
