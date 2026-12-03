@@ -1,37 +1,50 @@
 ---
 // Posts, plain pages and location pages all live at /<slug>/, like the old
-// WordPress permalinks.
-import { getCollection, render } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import { dims } from "../lib/images";
+// WordPress permalinks, and at /fr/<slug>/ etc. in the other languages.
+// A page without a translation shows the English text with a notice.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { dims } from "../../lib/images";
+import { entries, type Localized } from "../../lib/content";
+import { DEFAULT_LANG, INTL, LOCALES, langFromPath, lp, useT } from "../../i18n";
 
 export async function getStaticPaths() {
-  const live = ({ data }: { data: { draft?: boolean } }) => !data.draft;
-  const [posts, pages, locations] = await Promise.all([
-    getCollection("posts", live),
-    getCollection("pages", live),
-    getCollection("locations", live),
-  ]);
-  const all = [
-    ...posts.map((entry) => ({ entry, kind: "post" as const })),
-    ...pages.map((entry) => ({ entry, kind: "page" as const })),
-    ...locations.map((entry) => ({ entry, kind: "location" as const })),
-  ];
-  const seen = new Set<string>();
-  for (const { entry } of all) {
-    if (seen.has(entry.data.slug)) throw new Error(`Duplicate slug "${entry.data.slug}"`);
-    seen.add(entry.data.slug);
+  const paths = [];
+  for (const lang of LOCALES) {
+    const [posts, pages, locations] = await Promise.all([
+      entries("posts", lang),
+      entries("pages", lang),
+      entries("locations", lang),
+    ]);
+    const all = [
+      ...posts.map((item) => ({ item, kind: "post" as const })),
+      ...pages.map((item) => ({ item, kind: "page" as const })),
+      ...locations.map((item) => ({ item, kind: "location" as const })),
+    ];
+    const seen = new Set<string>();
+    for (const { item } of all) {
+      if (seen.has(item.en.data.slug)) throw new Error(`Duplicate slug "${item.en.data.slug}"`);
+      seen.add(item.en.data.slug);
+    }
+    paths.push(
+      ...all.map(({ item, kind }) => ({
+        params: { lang: lang === DEFAULT_LANG ? undefined : lang, slug: item.en.data.slug },
+        props: { item, kind },
+      }))
+    );
   }
-  return all.map(({ entry, kind }) => ({ params: { slug: entry.data.slug }, props: { entry, kind } }));
+  return paths;
 }
 
-const { entry, kind } = Astro.props as any;
-const { Content } = await render(entry);
-const d = entry.data;
+const { item, kind } = Astro.props as { item: Localized; kind: "post" | "page" | "location" };
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const d = item.data;
+const shownLang = item.translated ? lang : DEFAULT_LANG;
 const heroTitle = kind === "location" ? d.cardTitle : d.title;
-const date = d.date ? new Date(d.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
-const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" }] : kind === "post" ? [{ label: "Blog", href: "/blog/" }] : [];
+const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day: "numeric", month: "long", year: "numeric" }) : "";
+const crumbs =
+  kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
 ---
 
 <BaseLayout
@@ -41,6 +54,7 @@ const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" 
   type={kind === "post" ? "article" : "website"}
   overlay
   noindex={d.slug === "newsletter-welcome"}
+  translated={item.translated}
 >
   <PageHero title={heroTitle} image={d.headerImage} crumb={d.title} crumbs={crumbs} />
 
@@ -55,17 +69,17 @@ const crumbs = kind === "location" ? [{ label: "Locations", href: "/locations/" 
             <img src={src} alt={i === 0 ? d.cardTitle : ""} {...dims(src)} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
           ))}
         </div>
-        <div class="prose"><Content /></div>
+        <div class="prose" set:html={item.html} />
       </div>
     ) : (
       <>
         {kind === "post" && d.featuredImage && <img class="lead post-img" src={d.featuredImage} alt="" {...dims(d.featuredImage)} />}
-        <div class="prose"><Content /></div>
+        <div class="prose" set:html={item.html} />
       </>
     )}
 
-    {kind === "location" && <p class="back"><a class="btn btn-green" href="/locations/" data-back>Back to Locations</a></p>}
-    {kind === "post" && <p class="back"><a class="btn btn-dark" href="/blog/" data-back>Back to Blog</a></p>}
+    {kind === "location" && <p class="back"><a class="btn btn-green" href={lp("/locations/", lang)} data-back>{t("back.locations")}</a></p>}
+    {kind === "post" && <p class="back"><a class="btn btn-dark" href={lp("/blog/", lang)} data-back>{t("back.blog")}</a></p>}
   </div>
 </BaseLayout>
 

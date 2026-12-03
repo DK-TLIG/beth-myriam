@@ -2,8 +2,16 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+/** Markdown files in a collection folder, translations included. */
+const files = (folder: string) =>
+  glob({ pattern: "**/*.md", base: `./src/content/${folder}`, generateId: ({ entry }) => entry.replace(/\.md$/, "") });
+
 // Shared fields. `slug` is the URL path segment (pages, posts and locations all
-// live at the site root, as they did in WordPress: /<slug>/).
+// live at the site root, as they did in WordPress: /<slug>/, and /fr/<slug>/ etc.).
+//
+// Each collection holds English files at its root and translations in
+// fr/, es/, de/ subfolders (written by Sveltia CMS). Entry ids are the file
+// path ("tokyo-in-japan", "fr/tokyo-in-japan"); see src/lib/content.ts.
 const base = {
   title: z.string(),
   slug: z.string(),
@@ -17,19 +25,19 @@ const base = {
 };
 
 const posts = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
+  loader: files("posts"),
   schema: z.object({ ...base, date: z.coerce.date() }),
 });
 
 const pages = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  loader: files("pages"),
   schema: z.object(base),
 });
 
 export const CONTINENTS = ["Asia", "SouthAmerica", "Africa", "NorthAmerica", "Europe"] as const;
 
 const locations = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/locations" }),
+  loader: files("locations"),
   schema: z.object({
     ...base,
     cardTitle: z.string(),
@@ -43,7 +51,7 @@ const locations = defineCollection({
 // Rebuilt WordPress pages (mission, about, ...). Each file has its own fields,
 // edited in Sveltia under "Main pages"; the page templates read them.
 const main = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/main" }),
+  loader: files("main"),
   schema: z
     .object({
       title: z.string(),

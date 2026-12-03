@@ -1,19 +1,24 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ContactForm from "../components/ContactForm.astro";
-import NewsletterForm from "../components/NewsletterForm.astro";
-import { mainPage } from "../lib/main";
-import { dims } from "../lib/images";
-import home from "../data/home.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import NewsletterForm from "../../components/NewsletterForm.astro";
+import { dims } from "../../lib/images";
+import { mainPage } from "../../lib/content";
+import { langFromPath, langPaths, lp, useT, data } from "../../i18n";
 
-const { data: d, Content } = await mainPage("contact");
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const home = data<any>("home", lang);
+const { data: d, html, translated } = await mainPage("contact", lang);
 ---
 
-<BaseLayout title={d.title} description={d.description} image={d.image}>
+<BaseLayout title={d.title} description={d.description} image={d.image} translated={translated}>
   <div class="container grid">
     <div>
       <h1 class="h">{d.title}</h1>
-      <div class="prose"><Content /></div>
+      <div class="prose" set:html={html} />
       <ContactForm id="contact-form" />
     </div>
     {d.image && <img src={d.image} alt="" {...dims(d.image)} />}

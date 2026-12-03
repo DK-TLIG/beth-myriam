@@ -1,15 +1,21 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import HeroSlider from "../components/HeroSlider.astro";
-import VolunteerCards from "../components/VolunteerCards.astro";
-import StatsBand from "../components/StatsBand.astro";
-import NewsletterForm from "../components/NewsletterForm.astro";
-import home from "../data/home.json";
-import donate from "../data/donate.json";
-import site from "../data/site.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroSlider from "../../components/HeroSlider.astro";
+import VolunteerCards from "../../components/VolunteerCards.astro";
+import StatsBand from "../../components/StatsBand.astro";
+import NewsletterForm from "../../components/NewsletterForm.astro";
+import { INTL, data, langFromPath, langPaths, lp, useT } from "../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const home = data<any>("home", lang);
+const donate = data<any>("donate", lang);
+const site = data<any>("site", lang);
 
 const money = (n: number) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency: donate.currency, minimumFractionDigits: 2 }).format(n);
+  new Intl.NumberFormat(INTL[lang], { style: "currency", currency: donate.currency, minimumFractionDigits: 2 }).format(n);
 const vimeoId = home.vimeoUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
 const lines = (s: string) => s.split("\n");
 // "Help Us" cards = monthly donation options marked "show on home page"
@@ -23,21 +29,21 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
     <div class="box">
       <h2>{home.helpUs.title}</h2>
       {cards.map((c: any) => (
-        <a class="plan" href={`/donate-now/?amount=${c.amount}&frequency=monthly#donate`} style={`--plan:${c.color}`}>
+        <a class="plan" href={lp(`/donate-now/?amount=${c.amount}&frequency=monthly#donate`, lang)} style={`--plan:${c.color}`}>
           <span class="plan-label">{c.label}</span>
           <span class="plan-amount" data-eur={c.amount}>{money(c.amount)}</span>
-          <span class="plan-per">PER MONTH</span>
+          <span class="plan-per">{t("home.perMonth")}</span>
           {c.perks?.length > 0 && <ul>{c.perks.map((p: string) => <li>{p}</li>)}</ul>}
         </a>
       ))}
-      <a class="btn btn-blue" href="/donate-now/#donate">{home.helpUs.buttonLabel}</a>
+      <a class="btn btn-blue" href={lp("/donate-now/#donate", lang)}>{home.helpUs.buttonLabel}</a>
     </div>
   </section>
 
   <section class="quote-video">
     <div class="container two">
       <blockquote>
-        {home.quote.split(/\n\s*\n/).map((para) => (
+        {home.quote.split(/\n\s*\n/).map((para: string) => (
           <p>{lines(para).map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>
         ))}
       </blockquote>
@@ -45,7 +51,7 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
         <div class="video">
           <iframe
             src={`https://player.vimeo.com/video/${vimeoId}?dnt=1`}
-            title="Beth Myriam video"
+            title={t("home.video")}
             loading="lazy"
             allow="fullscreen; picture-in-picture"
             allowfullscreen
@@ -62,7 +68,7 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
       <div class="vol-text">
         <h2>{home.volunteersBanner.title}</h2>
         <p>{lines(home.volunteersBanner.text).map((l, j) => <>{j > 0 && <br />}{l}</>)}</p>
-        <a class="btn" href={home.volunteersBanner.buttonUrl}>{home.volunteersBanner.buttonLabel}</a>
+        <a class="btn" href={lp(home.volunteersBanner.buttonUrl, lang)}>{home.volunteersBanner.buttonLabel}</a>
       </div>
     </div>
   </section>
@@ -83,14 +89,14 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
 <script>
   // Show the "Help Us" amounts in the visitor's currency, like the donate form.
   // Stays in EUR if today's rates aren't available.
-  import { convert, format, pickCurrency, loadRates } from "../lib/currency.js";
+  import { convert, format, pickCurrency, loadRates } from "../../lib/currency.js";
   loadRates().then((data) => {
     if (!data?.rates) return;
     const rates = { EUR: 1, ...data.rates };
     const code = pickCurrency(Object.keys(rates));
     if (code === "EUR") return;
     document.querySelectorAll<HTMLElement>(".plan-amount[data-eur]").forEach((el) => {
-      el.textContent = format(convert(Number(el.dataset.eur), code, rates), code);
+      el.textContent = format(convert(Number(el.dataset.eur), code, rates), code, document.documentElement.lang || undefined);
     });
   });
 </script>

@@ -1,0 +1,28 @@
+---
+// Not-found page for /fr/, /es/, /de/. Built here and moved to /<lang>/404.html
+// after the build (astro.config.mjs): Cloudflare Pages serves the nearest
+// 404.html, so a missing /fr/... page gets the French one. English: /404.html.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { DEFAULT_LANG, LOCALES, langFromPath, lp, useT } from "../../i18n";
+
+export const getStaticPaths = () => LOCALES.filter((l) => l !== DEFAULT_LANG).map((lang) => ({ params: { lang } }));
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+---
+
+<BaseLayout title={t("404.title")} noindex>
+  <div class="container wrap">
+    <h1>{t("404.title")}</h1>
+    <p>{t("404.text")}</p>
+    <p>
+      <a class="btn" href={lp("/", lang)}>{t("404.home")}</a>{" "}
+      <a class="btn btn-grey" href={lp("/locations/", lang)}>{t("404.locations")}</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap { padding: 90px var(--gutter) 110px; text-align: center; }
+  .btn + .btn { margin-left: 10px; }
+</style>

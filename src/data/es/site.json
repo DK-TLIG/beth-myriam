@@ -1,0 +1,13 @@
+{
+  "name": "Beth Myriam",
+  "titleSuffix": "Bethmyriam",
+  "tagline": "Alimentar a los pobres",
+  "url": "https://www.bethmyriam.org",
+  "description": "Beth Myriam (la Casa de María) alimenta a los pobres: 33 centros atendidos por voluntarios en 20 países sirven 1.500.000 comidas al año.",
+  "logo": "/uploads/2019/02/main_logo_white-1.png",
+  "favicon": "/uploads/2019/06/cropped-favicon-32x32-32x32.png",
+  "appleTouchIcon": "/uploads/2019/06/cropped-favicon-32x32-180x180.png",
+  "defaultHeaderImage": "/uploads/2017/04/parallax-30-1.jpg",
+  "defaultShareImage": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg",
+  "turnstileSiteKey": "1x00000000000000000000AA"
+}

@@ -1,14 +1,19 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import StatsBand from "../components/StatsBand.astro";
-import { mainPage } from "../lib/main";
-import { dims } from "../lib/images";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import StatsBand from "../../components/StatsBand.astro";
+import { dims } from "../../lib/images";
+import { mainPage } from "../../lib/content";
+import { langFromPath, langPaths, lp, useT } from "../../i18n";
 
-const { data: d, Content } = await mainPage("about-us");
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const { data: d, html, translated } = await mainPage("about-us", lang);
 ---
 
-<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay>
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
   <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
 
   <div class="container intro">
@@ -25,8 +30,8 @@ const { data: d, Content } = await mainPage("about-us");
   <StatsBand image={d.bannerImage} icon={d.bannerIcon} title={d.bannerTitle} items={d.bannerStats ?? []} />
 
   <div class="container body">
-    <div class="prose"><Content /></div>
-    <p class="buttons">{d.buttons?.map((b: any) => <a class="btn" href={b.url}>{b.label}</a>)}</p>
+    <div class="prose" set:html={html} />
+    <p class="buttons">{d.buttons?.map((b: any) => <a class="btn" href={lp(b.url, lang)}>{b.label}</a>)}</p>
   </div>
 </BaseLayout>
 

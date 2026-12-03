@@ -1,22 +1,25 @@
 ---
 // Locations index, generated from the Locations collection, grouped by
 // continent (anchors #Asia, #SouthAmerica, ... match the old page).
-import { getCollection } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { mainPage } from "../lib/main";
-import { dims } from "../lib/images";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { dims } from "../../lib/images";
+import { entries, mainPage } from "../../lib/content";
+import { INTL, langFromPath, langPaths, lp } from "../../i18n";
 
-const { data: d, Content, hasBody } = await mainPage("locations");
-const all = (await getCollection("locations", ({ data }: any) => !data.draft)).sort(
-  (a: any, b: any) => a.data.order - b.data.order || a.data.cardTitle.localeCompare(b.data.cardTitle)
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const { data: d, html, hasBody, translated } = await mainPage("locations", lang);
+const all = (await entries("locations", lang)).sort(
+  (a, b) => a.data.order - b.data.order || a.data.cardTitle.localeCompare(b.data.cardTitle, INTL[lang])
 );
-const groups = (d.continents ?? []).map((c: any) => ({ ...c, items: all.filter((l: any) => l.data.continent === c.id) }));
+const groups = (d.continents ?? []).map((c: any) => ({ ...c, items: all.filter((l) => l.data.continent === c.id) }));
 ---
 
-<BaseLayout title={d.title} description={d.description}>
+<BaseLayout title={d.title} description={d.description} translated={translated}>
   <div class="container wrap">
     <h1 class="visually-hidden">{d.heroTitle ?? d.title}</h1>
-    {hasBody && <div class="prose"><Content /></div>}
+    {hasBody && <div class="prose" set:html={html} />}
     {groups.filter((g: any) => g.items.length).map((g: any) => (
       <section id={g.id} aria-labelledby={`h-${g.id}`}>
         <h2 id={`h-${g.id}`} class="continent">{g.name}</h2>
@@ -26,9 +29,9 @@ const groups = (d.continents ?? []).map((c: any) => ({ ...c, items: all.filter((
             return (
               <li>
                 {img && <img src={img} alt="" {...dims(img)} loading="lazy" decoding="async" />}
-                <h3><a href={`/${l.data.slug}/`}>{l.data.cardTitle}</a></h3>
-                <p>{l.data.excerpt}</p>
-                <a class="btn btn-grey" href={`/${l.data.slug}/`} aria-label={`${d.readMore}: ${l.data.cardTitle}`}>{d.readMore}</a>
+                <h3 lang={l.translated ? undefined : "en"}><a href={lp(`/${l.data.slug}/`, lang)}>{l.data.cardTitle}</a></h3>
+                <p lang={l.translated ? undefined : "en"}>{l.data.excerpt}</p>
+                <a class="btn btn-grey" href={lp(`/${l.data.slug}/`, lang)} aria-label={`${d.readMore}: ${l.data.cardTitle}`}>{d.readMore}</a>
               </li>
             );
           })}

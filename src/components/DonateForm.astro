@@ -9,40 +9,54 @@
 // offers other currencies (src/lib/currency.js): it guesses one from the
 // browser language and converts the euro amounts at today's rate. If the rate
 // feed is down, everything stays in EUR.
-import settings from "../data/donate.json";
+import { INTL, data, inline, langFromPath, lp, useT } from "../i18n";
 
-const s = settings as any;
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const s = data<any>("donate", lang);
 const currency: string = s.currency || "EUR";
 const freqDefault: "monthly" | "once" = s.defaultFrequency === "once" ? "once" : "monthly";
 const groups = [
-  { freq: "monthly", name: "amount_monthly", options: s.monthlyOptions ?? [], per: " / month" },
+  { freq: "monthly", name: "amount_monthly", options: s.monthlyOptions ?? [], per: ` ${t("donate.perMonth")}` },
   { freq: "once", name: "amount_once", options: s.oneOffOptions ?? [], per: "" },
 ] as const;
 
 const money = (n: number) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
-const symbol = money(0).replace(/[\d.,\s]/g, "");
+  new Intl.NumberFormat(INTL[lang], { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+const symbol = money(0).replace(/[\d.,\s\u00a0\u202f]/g, "");
+// Texts the browser script needs, in this page's language.
+const i18n = {
+  button: t("donate.button"),
+  monthly: t("donate.buttonMonthly"),
+  once: t("donate.buttonOnce"),
+  fx: t("donate.fxNote"),
+  amount: t("donate.err.amount"),
+  stripe: t("donate.err.stripe"),
+  config: t("donate.err.config"),
+  currency: t("donate.err.currency"),
+};
 ---
 
-<form class="donate" id="donate" method="POST" action="/api/donate" data-symbol={symbol}>
+<form class="donate" id="donate" method="POST" action="/api/donate" data-symbol={symbol} data-i18n={JSON.stringify(i18n)}>
+  <input type="hidden" name="lang" value={lang} />
   {s.heading && <h2>{s.heading}</h2>}
   {s.intro && <p class="intro">{s.intro}</p>}
 
   <fieldset class="freq">
-    <legend class="visually-hidden">How often?</legend>
-    <label><input type="radio" name="frequency" value="monthly" checked={freqDefault === "monthly"} /><span>Monthly</span></label>
-    <label><input type="radio" name="frequency" value="once" checked={freqDefault === "once"} /><span>One-off</span></label>
+    <legend class="visually-hidden">{t("donate.howOften")}</legend>
+    <label><input type="radio" name="frequency" value="monthly" checked={freqDefault === "monthly"} /><span>{t("donate.monthly")}</span></label>
+    <label><input type="radio" name="frequency" value="once" checked={freqDefault === "once"} /><span>{t("donate.once")}</span></label>
   </fieldset>
 
   <label class="cur" hidden>
-    <span>Currency</span>
+    <span>{t("donate.currency")}</span>
     <select name="currency"><option value="EUR">EUR</option></select>
   </label>
   <input type="hidden" name="local_amount" value="" />
 
   {groups.map((g) => (
     <fieldset class="options" data-for={g.freq} hidden={g.freq !== freqDefault}>
-      <legend class="visually-hidden">{g.freq === "monthly" ? "Monthly gift" : "One-off gift"}</legend>
+      <legend class="visually-hidden">{g.freq === "monthly" ? t("donate.monthlyGift") : t("donate.onceGift")}</legend>
       {g.options.map((o: any, i: number) => (
         <label class="card" style={`--c:${o.color || "#00baa3"}`}>
           <input type="radio" name={g.name} value={o.amount} checked={i === 0} data-label={o.label} />
@@ -67,17 +81,17 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
   ))}
 
   <label class="custom">
-    <span>Your amount (<span class="sym">{symbol}</span>) <small class="per-hint"></small></span>
+    <span>{t("donate.yourAmount")} (<span class="sym">{symbol}</span>) <small class="per-hint"></small></span>
     <input type="number" name="custom_amount" min={s.minAmount} max={s.maxAmount} step="1" inputmode="numeric" />
   </label>
 
   <p class="error" role="alert" hidden data-min-text={money(s.minAmount)} data-max-text={money(s.maxAmount)}></p>
 
-  <button type="submit">Donate</button>
+  <button type="submit">{t("donate.button")}</button>
   <p class="note fx" hidden></p>
   {s.secureNote && <p class="note">{s.secureNote}</p>}
-  {s.bankLinkLabel && <p class="note"><a href="/donate-now/#bank-transfer">{s.bankLinkLabel}</a></p>}
-  <p class="note">Already a monthly donor? <a href="/donate-now/cancel/">Cancel your donation</a>{s.manageUrl && <> or <a href={s.manageUrl}>change it</a></>}</p>
+  {s.bankLinkLabel && <p class="note"><a href={lp("/donate-now/#bank-transfer", lang)}>{s.bankLinkLabel}</a></p>}
+  <p class="note" set:html={inline(t("donate.cancelNote"), lang) + (s.manageUrl ? " " + inline(t("donate.changeNote", { url: s.manageUrl }), lang) : "")} />
 </form>
 
 <script>
@@ -92,6 +106,8 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
     const fxNote = form.querySelector<HTMLElement>(".fx")!;
     const box = form.querySelector<HTMLElement>(".error");
+    const tx: Record<string, string> = JSON.parse(form.dataset.i18n || "{}");
+    const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
     const minEur = Number(customInput.min) || 1;
     const maxEur = Number(customInput.max) || 100000;
     let rates: Record<string, number> = { EUR: 1 };
@@ -100,9 +116,10 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
     const freq = () => form.querySelector<HTMLInputElement>('input[name="frequency"]:checked')?.value ?? "monthly";
     const chosen = () => form.querySelector<HTMLInputElement>(`input[name="amount_${freq()}"]:checked`);
     const inCur = (eur: number) => convert(eur, code, rates);
-    const fmt = (n: number) => format(n, code);
+    const pageLang = document.documentElement.lang || undefined;
+    const fmt = (n: number) => format(n, code, pageLang);
     const symbol = () =>
-      new Intl.NumberFormat(undefined, { style: "currency", currency: code }).formatToParts(0).find((p) => p.type === "currency")?.value ?? code;
+      new Intl.NumberFormat(pageLang, { style: "currency", currency: code }).formatToParts(0).find((p) => p.type === "currency")?.value ?? code;
 
     const sync = () => {
       const f = freq();
@@ -114,8 +131,7 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
       if (!isCustom) customInput.value = ""; // a preset is what gets charged
       const amount = isCustom ? Number(customInput.value.replace(",", ".")) : inCur(Number(pick?.value));
       localInput.value = !isCustom && code !== "EUR" && amount > 0 ? String(amount) : "";
-      const when = f === "monthly" ? " every month" : " now";
-      button.textContent = amount > 0 ? `Donate ${fmt(amount)}${when}` : "Donate";
+      button.textContent = amount > 0 ? fill(f === "monthly" ? tx.monthly : tx.once, { amount: fmt(amount) }) : tx.button;
     };
 
     // Show every amount in the chosen currency.
@@ -130,7 +146,7 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
       }
       fxNote.hidden = code === "EUR";
       fxNote.textContent =
-        code === "EUR" ? "" : `Amounts are converted from euros at today's rate (1 EUR = ${rates[code].toLocaleString(undefined, { maximumFractionDigits: 4 })} ${code}) and rounded. Rates by ExchangeRate-API.`;
+        code === "EUR" ? "" : fill(tx.fx, { rate: rates[code].toLocaleString(document.documentElement.lang, { maximumFractionDigits: 4 }), code });
       sync();
     };
 
@@ -163,10 +179,10 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
     sync();
 
     const messages: Record<string, () => string> = {
-      amount: () => `Please choose an amount between ${box?.dataset.minText} and ${box?.dataset.maxText}.`,
-      stripe: () => "Something went wrong with the payment service. Please try again.",
-      config: () => "Donations are not set up yet. Please contact us.",
-      currency: () => "Currency conversion isn't available right now, so amounts are shown in euros. Please try again.",
+      amount: () => fill(tx.amount, { min: box?.dataset.minText ?? "", max: box?.dataset.maxText ?? "" }),
+      stripe: () => tx.stripe,
+      config: () => tx.config,
+      currency: () => tx.currency,
     };
     const code0 = q.get("error");
     const showError = () => {
@@ -181,7 +197,7 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
       if (data?.rates && code0 !== "currency") {
         rates = { EUR: 1, ...data.rates };
         const allowed = Object.keys(rates);
-        const names = new Intl.DisplayNames(undefined, { type: "currency" });
+        const names = new Intl.DisplayNames(document.documentElement.lang || undefined, { type: "currency" });
         const label = (c: string) => `${c} – ${names.of(c) ?? c}`;
         select.replaceChildren(...[...allowed].sort().map((c) => new Option(label(c), c)));
         code = pickCurrency(allowed);
@@ -247,6 +263,7 @@ const symbol = money(0).replace(/[\d.,\s]/g, "");
   button:focus-visible { outline: 3px solid var(--heading); outline-offset: 3px; }
   .error { color: #b00020; margin: 0; font-weight: 500; }
   .note { font-size: 13px; line-height: 1.5; margin: 0; color: var(--text); text-align: center; }
-  .note a { text-decoration: underline; color: var(--heading); }
+  /* :global — the cancel/change links are inserted as HTML from the interface texts */
+  .note :global(a) { text-decoration: underline; color: var(--heading); }
   @media (max-width: 420px) { .perks { grid-template-columns: 1fr; } .card .body { padding-left: 40px; } }
 </style>

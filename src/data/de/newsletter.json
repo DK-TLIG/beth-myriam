@@ -1,0 +1,11 @@
+{
+  "emailLabel": "Geben Sie Ihre E-Mail-Adresse ein, um sich anzumelden",
+  "firstNameLabel": "Ihr VORNAME",
+  "lastNameLabel": "Ihr NACHNAME",
+  "consentLabel": "Ich möchte Ihre Newsletter erhalten und akzeptiere die Datenschutzerklärung.",
+  "unsubscribeNote": "Sie können sich jederzeit über den Link in unserem Newsletter abmelden.",
+  "buttonLabel": "ANMELDEN",
+  "successMessage": "Ihre Anmeldung war erfolgreich.",
+  "confirmMessage": "Danke! Bitte sehen Sie in Ihrem Posteingang nach und klicken Sie auf den Link, um Ihre Anmeldung zu bestätigen.",
+  "errorMessage": "Ihre Anmeldung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+}

@@ -1,5 +1,9 @@
 ---
-import footer from "../data/footer.json";
+import { data, langFromPath, lp, useT } from "../i18n";
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const footer = data<any>("footer", lang);
 
 const icons: Record<string, string> = {
   twitter: "M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5 0 2 1.4 3.7 3.3 4.1-.6.2-1.2.2-1.9.1.5 1.6 2.1 2.8 3.9 2.9A8.3 8.3 0 0 1 2 18.5 11.7 11.7 0 0 0 8.3 20.3c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2.2z",
@@ -13,9 +17,9 @@ const icons: Record<string, string> = {
   <div class="container row">
     <p class="copy">{footer.copyright}</p>
     {/* Always reachable without login or email (Danish requirement). */}
-    <p class="manage"><a href="/donate-now/cancel/">Cancel a monthly donation</a></p>
+    <p class="manage"><a href={lp("/donate-now/cancel/", lang)}>{t("footer.cancel")}</a></p>
     <ul class="social">
-      {footer.social.map((s) => (
+      {footer.social.map((s: any) => (
         <li>
           <a href={s.url} rel="noopener" target="_blank">
             {icons[s.icon] && (

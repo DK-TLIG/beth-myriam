@@ -1,0 +1,94 @@
+{
+  "title": "Beth Myriam",
+  "description": "Beth Myriam (la Casa de María) alimenta a los pobres: 33 centros atendidos por voluntarios en 20 países sirven 1.500.000 comidas al año.",
+  "slides": [
+    {
+      "image": "/uploads/2019/04/gutter2.jpg",
+      "text": "Rescátame\nde la cuneta",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/Shelter-Me-and-feed-Me-1.jpg",
+      "text": "Dame abrigo\ny alimento",
+      "textColor": "dark"
+    },
+    {
+      "image": "/uploads/2019/02/unload-My-burden-and-fatigue.jpg",
+      "text": "Alíviame de\nMi carga\ny Mi fatiga",
+      "textColor": "light"
+    },
+    {
+      "image": "/uploads/2019/02/support-Me-and-encourage-Me.jpg",
+      "text": "Dame apoyo\ny ánimo",
+      "textColor": "light"
+    }
+  ],
+  "slideSeconds": 6,
+  "helpUs": {
+    "title": "Ayúdanos",
+    "backgroundImage": "/uploads/2019/03/focus-15a.jpg",
+    "buttonLabel": "Donar ahora"
+  },
+  "quote": "«Levanta a los oprimidos y ayuda a los huérfanos.\nProtégeme, rescátame de la cuneta,\ndame abrigo y alimento;\nalíviame de Mi carga y Mi fatiga,\ndame apoyo y ánimo.\n\nTodo lo que hagas al menor de Mis hermanos\nMe lo haces a Mí…\nIC»\n\n(27/03/2002)",
+  "vimeoUrl": "https://vimeo.com/216408988",
+  "stats": {
+    "backgroundImage": "/uploads/2019/03/parallax-8-1-country.jpg",
+    "items": [
+      {
+        "value": 5,
+        "label": "Continentes"
+      },
+      {
+        "value": 20,
+        "label": "Países"
+      },
+      {
+        "value": 33,
+        "label": "Beth Myriams"
+      },
+      {
+        "value": 1500000,
+        "label": "Comidas al año"
+      }
+    ]
+  },
+  "volunteersBanner": {
+    "title": "Voluntarios",
+    "text": "Al final del día no se trata\nde lo que tienes o de lo que has logrado,\nse trata de a quién has levantado;\nse trata de lo que has devuelto.",
+    "buttonLabel": "Hazte voluntario",
+    "buttonUrl": "/become-a-volunteer/",
+    "backgroundImage": "/uploads/2017/04/parallax-18-1.jpg"
+  },
+  "volunteers": [
+    {
+      "name": "Anne Amanya",
+      "place": "Bugumbwa, Uganda",
+      "image": "/uploads/2019/06/Volunteer-Anne-Amanya-BM-Bugumbwa-in-Uganda-1024x684.jpg",
+      "text": "Es la responsable de la Beth Myriam de Bugumbwa en Uganda y también ayuda a supervisar las Beth Myriams de África. Planifica y supervisa la compra de alimentos, material médico, etc."
+    },
+    {
+      "name": "Father Assad",
+      "place": "Homs, Siria",
+      "image": "/uploads/2019/06/Screenshot-2019-06-03-at-21.13.57.png",
+      "text": "El padre Assad es el responsable de la Beth Myriam de Homs en Siria y también ayuda a los pobres y enfermos con alimentos y otras formas de asistencia."
+    },
+    {
+      "name": "Br. Charles Fox",
+      "place": "Islas Salomón",
+      "image": "/uploads/2019/06/Volunteer-brother-Charles.png",
+      "text": "El hermano Charles Fox es un fraile franciscano. Reparte alimentos y artículos básicos a personas mayores, pobres, con discapacidad y otras personas necesitadas en aldeas y comunidades fuera de la ciudad de Honiara."
+    },
+    {
+      "name": "Eve Kabasinguzi",
+      "place": "Bugumbwa, Uganda",
+      "image": "/uploads/2019/06/Volunteer-Kabasinguzi-Eve.png",
+      "text": "Eve acude cada día a la Beth Myriam de Bugumbwa en Uganda, donde prepara la comida de los niños."
+    }
+  ],
+  "scripture": {
+    "reference": "Juan 3:11",
+    "text": "«Si tienes dos túnicas, da una al pobre.\nSi tienes comida, compártela con los que tienen hambre»",
+    "backgroundImage": "/uploads/revslider/slide-6/parallax-24.jpg"
+  },
+  "newsletterTitle": "Suscripción al boletín"
+}

@@ -2,15 +2,17 @@
 // Full-width hero slider (replaces Slider Revolution). Slides cross-fade;
 // arrows and dots work with keyboard. Without JS the first slide shows.
 import { dims } from "../lib/images";
+import { langFromPath, useT } from "../i18n";
 
 interface Slide { image: string; text: string; textColor?: "light" | "dark" }
 interface Props { slides: Slide[]; seconds?: number }
 const { slides, seconds = 6 } = Astro.props;
+const t = useT(langFromPath(Astro.url.pathname));
 ---
 
-<section class="slider" aria-roledescription="carousel" aria-label="Highlights" data-seconds={seconds}>
+<section class="slider" aria-roledescription="carousel" aria-label={t("slider.label")} data-seconds={seconds}>
   {slides.map((s, i) => (
-    <div class:list={["slide", { active: i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i === 0 ? undefined : "true"}>
+    <div class:list={["slide", { active: i === 0 }]} role="group" aria-roledescription="slide" aria-label={t("slider.slide", { n: i + 1, total: slides.length })} aria-hidden={i === 0 ? undefined : "true"}>
       <img src={s.image} alt="" {...dims(s.image)} loading={i === 0 ? "eager" : "lazy"} fetchpriority={i === 0 ? "high" : undefined} decoding="async" />
       <p class:list={["caption", s.textColor === "dark" ? "dark" : "light"]}>
         {s.text.split("\n").map((line, j) => <>{j > 0 && <br />}{line}</>)}
@@ -19,10 +21,10 @@ const { slides, seconds = 6 } = Astro.props;
   ))}
   {slides.length > 1 && (
     <>
-      <button class="arrow prev" type="button" aria-label="Previous slide">‹</button>
-      <button class="arrow next" type="button" aria-label="Next slide">›</button>
+      <button class="arrow prev" type="button" aria-label={t("slider.prev")}>‹</button>
+      <button class="arrow next" type="button" aria-label={t("slider.next")}>›</button>
       <div class="dots">
-        {slides.map((_, i) => <button type="button" aria-label={`Show slide ${i + 1}`} aria-current={i === 0 ? "true" : undefined}></button>)}
+        {slides.map((_, i) => <button type="button" aria-label={t("slider.show", { n: i + 1 })} aria-current={i === 0 ? "true" : undefined}></button>)}
       </div>
     </>
   )}

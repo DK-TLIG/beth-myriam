@@ -1,0 +1,93 @@
+{
+  "heading": "Wählen Sie Ihre Spende",
+  "intro": "Ihre Spende kommt direkt der Speisung der Armen zugute.",
+  "currency": "EUR",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CZK",
+    "DKK",
+    "HKD",
+    "HUF",
+    "ILS",
+    "JPY",
+    "MXN",
+    "NZD",
+    "NOK",
+    "PLN",
+    "SGD",
+    "SEK",
+    "CHF",
+    "TWD",
+    "INR",
+    "ANG",
+    "ARS",
+    "CNY",
+    "RON",
+    "LBP",
+    "TRY"
+  ],
+  "defaultFrequency": "monthly",
+  "monthlyOptions": [
+    {
+      "amount": 18,
+      "label": "Ein Kind speisen",
+      "text": "Schenkt einem Kind einen Monat lang tägliche Mahlzeiten.",
+      "perks": [
+        "Tägliche Mahlzeiten",
+        "Grundschulbildung",
+        "Regelmäßiges Gebet",
+        "Medizinische Grundversorgung"
+      ],
+      "color": "#e89b0c",
+      "showOnHome": true
+    },
+    {
+      "amount": 54,
+      "label": "Drei Kinder speisen",
+      "text": "Schenkt drei Kindern einen Monat lang tägliche Mahlzeiten.",
+      "perks": [
+        "Tägliche Mahlzeiten",
+        "Grundschulbildung",
+        "Regelmäßiges Gebet",
+        "Medizinische Grundversorgung"
+      ],
+      "color": "#0fa89a",
+      "showOnHome": true
+    }
+  ],
+  "oneOffOptions": [
+    {
+      "amount": 18,
+      "label": "Ein Kind, ein Monat",
+      "text": "Schenkt einem Kind einen Monat lang tägliche Mahlzeiten.",
+      "perks": [],
+      "color": "#e89b0c"
+    },
+    {
+      "amount": 54,
+      "label": "Drei Kinder, ein Monat",
+      "text": "Schenkt drei Kindern einen Monat lang tägliche Mahlzeiten.",
+      "perks": [],
+      "color": "#0fa89a"
+    },
+    {
+      "amount": 216,
+      "label": "Ein Kind, ein Jahr",
+      "text": "Schenkt einem Kind ein ganzes Jahr lang tägliche Mahlzeiten (12 × 18 €).",
+      "perks": [],
+      "color": "#7177d8"
+    }
+  ],
+  "otherLabel": "Anderer Betrag",
+  "otherText": "Wählen Sie Ihren eigenen Betrag. Jede Spende hilft.",
+  "minAmount": 5,
+  "maxAmount": 100000,
+  "secureNote": "Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet: Karte, Apple Pay, Google Pay und mehr.",
+  "bankLinkLabel": "Lieber per Banküberweisung? Zu den Kontodaten",
+  "manageUrl": ""
+}

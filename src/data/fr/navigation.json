@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "label": "Accueil",
+      "href": "/"
+    },
+    {
+      "label": "Mission",
+      "href": "/mission/"
+    },
+    {
+      "label": "Lieux",
+      "href": "/locations/"
+    },
+    {
+      "label": "Bénévolat",
+      "href": "/become-a-volunteer/"
+    },
+    {
+      "label": "À propos",
+      "href": "/about-us/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "FAIRE UN DON",
+      "href": "/donate-now/",
+      "highlight": true
+    }
+  ]
+}

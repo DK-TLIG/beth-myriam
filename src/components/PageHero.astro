@@ -1,19 +1,21 @@
 ---
 // Photo header with title and breadcrumb (theme "page header image layout 3").
-import site from "../data/site.json";
+import { data, langFromPath, lp, useT } from "../i18n";
 
 interface Props { title: string; image?: string; crumb?: string; crumbs?: { label: string; href: string }[] }
 const { title, image, crumb, crumbs = [] } = Astro.props;
-const bg = image || site.defaultHeaderImage;
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const bg = image || data<any>("site", lang).defaultHeaderImage;
 ---
 
 <section class="hero bg-photo" style={`background-image:url('${bg}')`}>
   <div class="container">
     <h1>{title}</h1>
-    <nav aria-label="Breadcrumb" class="crumbs">
-      <a href="/">Home</a>
+    <nav aria-label={t("crumb.label")} class="crumbs">
+      <a href={lp("/", lang)}>{t("crumb.home")}</a>
       {crumbs.map((c) => (
-        <><span aria-hidden="true">›</span><a href={c.href}>{c.label}</a></>
+        <><span aria-hidden="true">›</span><a href={lp(c.href, lang)}>{c.label}</a></>
       ))}
       <span aria-hidden="true">›</span>
       <span aria-current="page">{crumb ?? title}</span>

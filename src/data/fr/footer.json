@@ -1,0 +1,21 @@
+{
+  "copyright": "© Copyright MMXIX Beth Myriam",
+  "backgroundImage": "/uploads/2017/04/parallax-7-2.jpg",
+  "social": [
+    {
+      "label": "TWITTER",
+      "icon": "twitter",
+      "url": "https://twitter.com/tligbethmyriam"
+    },
+    {
+      "label": "INSTAGRAM",
+      "icon": "instagram",
+      "url": "https://instagram.com/bethmyriam"
+    },
+    {
+      "label": "FACEBOOK",
+      "icon": "facebook",
+      "url": "https://m.facebook.com/tligbethmyriam/"
+    }
+  ]
+}

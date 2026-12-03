@@ -10,6 +10,7 @@
 // vars) to tell staff about each cancellation.
 import { back, readForm, field, isEmail, turnstileOk, sendMail } from "../_lib/forms.js";
 import { stripe } from "../_lib/stripe.js";
+import { langOf, path } from "../_lib/lang.js";
 
 const PAGE = "/donate-now/cancel/";
 const LIVE = new Set(["active", "trialing", "past_due", "unpaid", "incomplete"]);
@@ -23,15 +24,17 @@ function last4(pm) {
 export async function onRequestPost({ request, env }) {
   const form = await readForm(request);
   if (!form) return back(request, null, "error", PAGE);
-  if (field(form, "website")) return back(request, form, "notfound", PAGE); // honeypot
+  const lang = langOf(form.get("lang"));
+  const page = path(PAGE, lang);
+  if (field(form, "website")) return back(request, form, "notfound", page); // honeypot
 
   const email = field(form, "email", 254);
   const digits = field(form, "last4", 10).replace(/\D/g, "");
-  if (!isEmail(email) || digits.length !== 4) return back(request, form, "invalid", PAGE);
-  if (!(await turnstileOk(form, request, env))) return back(request, form, "captcha", PAGE);
+  if (!isEmail(email) || digits.length !== 4) return back(request, form, "invalid", page);
+  if (!(await turnstileOk(form, request, env))) return back(request, form, "captcha", page);
   if (!env.STRIPE_SECRET_KEY) {
     console.error("STRIPE_SECRET_KEY is not set");
-    return back(request, form, "error", PAGE);
+    return back(request, form, "error", page);
   }
 
   try {
@@ -59,7 +62,7 @@ export async function onRequestPost({ request, env }) {
       }
     }
 
-    if (!toCancel.length) return back(request, form, "notfound", PAGE);
+    if (!toCancel.length) return back(request, form, "notfound", page);
 
     for (const s of toCancel) await stripe(env, `subscriptions/${s.id}`, undefined, "DELETE");
     console.log(`cancel: ${toCancel.length} subscription(s) cancelled`);
@@ -71,15 +74,16 @@ export async function onRequestPost({ request, env }) {
         subject: "Beth Myriam: monthly donation cancelled on the website",
         rows: [
           ["Email", email],
+          ["Language", lang],
           ["Subscriptions", toCancel.map((s) => s.id).join(", ")],
           ["Note", "Cancelled by the donor via /donate-now/cancel/. No action needed."],
         ],
       }).catch(() => {});
     }
-    return back(request, form, "cancelled", PAGE);
+    return back(request, form, "cancelled", page);
   } catch (e) {
     console.error("cancel: Stripe error:", e.message);
-    return back(request, form, "error", PAGE);
+    return back(request, form, "error", page);
   }
 }
 

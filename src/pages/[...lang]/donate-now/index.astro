@@ -2,16 +2,20 @@
 // /donate-now/ — same URL as the old GiveWP page, new layout:
 // photo header, form card first (above the fold on phones), then why/who
 // you help, then bank transfer details.
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import DonateForm from "../../components/DonateForm.astro";
-import ValuesRow from "../../components/ValuesRow.astro";
-import { mainPage } from "../../lib/main";
-import { dims } from "../../lib/images";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import DonateForm from "../../../components/DonateForm.astro";
+import ValuesRow from "../../../components/ValuesRow.astro";
+import { dims } from "../../../lib/images";
+import { mainPage } from "../../../lib/content";
+import { langFromPath, langPaths, lp } from "../../../i18n";
 
-const { data: d, Content } = await mainPage("donate-now");
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const { data: d, html, translated } = await mainPage("donate-now", lang);
 ---
 
-<BaseLayout title={d.title} description={d.description} image={d.boxImage} overlay>
+<BaseLayout title={d.title} description={d.description} image={d.boxImage} overlay translated={translated}>
   <section class="hero bg-photo" style={`background-image:url('${d.boxImage}')`}>
     <div class="container">
       <p class="kicker">{d.kicker}</p>
@@ -28,7 +32,7 @@ const { data: d, Content } = await mainPage("donate-now");
       <ul class="quotes">{d.quotes?.slice(0, 2).map((q: string) => <li>{q}</li>)}</ul>
       <ValuesRow items={d.values ?? []} />
       {d.links?.length > 0 && (
-        <ul class="links">{d.links.map((l: any) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
+        <ul class="links">{d.links.map((l: any) => <li><a href={lp(l.url, lang)}>{l.label}</a></li>)}</ul>
       )}
     </aside>
   </div>
@@ -56,7 +60,7 @@ const { data: d, Content } = await mainPage("donate-now");
 
   <section class="container bank" id="bank-transfer">
     <h2>{d.bankHeading}</h2>
-    <div class="prose"><Content /></div>
+    <div class="prose" set:html={html} />
   </section>
 
   {d.quotes?.length > 2 && (

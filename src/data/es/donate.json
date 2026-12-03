@@ -1,0 +1,93 @@
+{
+  "heading": "Elige tu donativo",
+  "intro": "Tu donativo se destina directamente a alimentar a los pobres.",
+  "currency": "EUR",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "AUD",
+    "BRL",
+    "CAD",
+    "CZK",
+    "DKK",
+    "HKD",
+    "HUF",
+    "ILS",
+    "JPY",
+    "MXN",
+    "NZD",
+    "NOK",
+    "PLN",
+    "SGD",
+    "SEK",
+    "CHF",
+    "TWD",
+    "INR",
+    "ANG",
+    "ARS",
+    "CNY",
+    "RON",
+    "LBP",
+    "TRY"
+  ],
+  "defaultFrequency": "monthly",
+  "monthlyOptions": [
+    {
+      "amount": 18,
+      "label": "Alimentar a un niño",
+      "text": "Da a un niño comidas diarias durante un mes.",
+      "perks": [
+        "Comidas diarias",
+        "Escolarización básica",
+        "Oración regular",
+        "Atención médica básica"
+      ],
+      "color": "#e89b0c",
+      "showOnHome": true
+    },
+    {
+      "amount": 54,
+      "label": "Alimentar a tres niños",
+      "text": "Da a tres niños comidas diarias durante un mes.",
+      "perks": [
+        "Comidas diarias",
+        "Escolarización básica",
+        "Oración regular",
+        "Atención médica básica"
+      ],
+      "color": "#0fa89a",
+      "showOnHome": true
+    }
+  ],
+  "oneOffOptions": [
+    {
+      "amount": 18,
+      "label": "Un niño, un mes",
+      "text": "Da a un niño comidas diarias durante un mes.",
+      "perks": [],
+      "color": "#e89b0c"
+    },
+    {
+      "amount": 54,
+      "label": "Tres niños, un mes",
+      "text": "Da a tres niños comidas diarias durante un mes.",
+      "perks": [],
+      "color": "#0fa89a"
+    },
+    {
+      "amount": 216,
+      "label": "Un niño, un año",
+      "text": "Da a un niño comidas diarias durante todo un año (12 × 18 €).",
+      "perks": [],
+      "color": "#7177d8"
+    }
+  ],
+  "otherLabel": "Otra cantidad",
+  "otherText": "Elige tu propia cantidad. Cada donativo ayuda.",
+  "minAmount": 5,
+  "maxAmount": 100000,
+  "secureNote": "Continuarás en la página de pago segura de Stripe: tarjeta, Apple Pay, Google Pay y más.",
+  "bankLinkLabel": "¿Prefieres una transferencia bancaria? Ver los datos de la cuenta",
+  "manageUrl": ""
+}

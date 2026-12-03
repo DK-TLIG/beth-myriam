@@ -1,16 +1,21 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import VolunteerForm from "../components/VolunteerForm.astro";
-import VolunteerCards from "../components/VolunteerCards.astro";
-import StatsBand from "../components/StatsBand.astro";
-import { mainPage } from "../lib/main";
-import home from "../data/home.json";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import VolunteerForm from "../../components/VolunteerForm.astro";
+import VolunteerCards from "../../components/VolunteerCards.astro";
+import StatsBand from "../../components/StatsBand.astro";
+import { mainPage } from "../../lib/content";
+import { langFromPath, langPaths, lp, useT, data } from "../../i18n";
 
-const { data: d } = await mainPage("become-a-volunteer");
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const home = data<any>("home", lang);
+const { data: d, translated } = await mainPage("become-a-volunteer", lang);
 ---
 
-<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay>
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
   <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
 
   <ol class="container steps">
@@ -35,7 +40,7 @@ const { data: d } = await mainPage("become-a-volunteer");
       <div class="text">
         <h2>{d.bannerTitle}</h2>
         <p>{d.bannerText}</p>
-        <a class="btn btn-orange-big" href="/contact/">{d.bannerButton}</a>
+        <a class="btn btn-orange-big" href={lp("/contact/", lang)}>{d.bannerButton}</a>
       </div>
     </div>
   </section>

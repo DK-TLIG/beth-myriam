@@ -3,28 +3,32 @@
 // (Main pages → Become a Volunteer).
 import Turnstile from "./Turnstile.astro";
 import FormStatus from "./FormStatus.astro";
+import { langFromPath, lp, useT } from "../i18n";
 
 interface Props { placeholder: string; options: string[] }
 const { placeholder, options } = Astro.props;
 const id = "volunteer-form";
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
 ---
 
 <form class="form" id={id} method="POST" action="/api/volunteer">
   <input type="hidden" name="form" value={id} />
-  <input type="hidden" name="return" value={`/become-a-volunteer/#${id}`} />
-  <label class="hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
-  <FormStatus form={id} messages={{ sent: "Thank you for offering to help! We will get back to you soon." }} />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="return" value={`${lp("/become-a-volunteer/", lang)}#${id}`} />
+  <label class="hp" aria-hidden="true">{t("form.website")} <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  <FormStatus form={id} messages={{ sent: t("status.volunteerSent") }} />
   <label>
-    <span class="visually-hidden">Location</span>
+    <span class="visually-hidden">{t("form.location")}</span>
     <select name="location">
       <option value="">{placeholder}</option>
       {options.map((o) => <option>{o}</option>)}
     </select>
   </label>
-  <label><span class="visually-hidden">Name</span><input type="text" name="name" required maxlength="200" autocomplete="name" placeholder="Name" /></label>
-  <label><span class="visually-hidden">Email</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="Email" /></label>
-  <label><span class="visually-hidden">Subject</span><input type="text" name="subject" required maxlength="200" placeholder="Subject" /></label>
-  <label><span class="visually-hidden">Message</span><textarea name="message" required maxlength="10000" rows="5" placeholder="Message"></textarea></label>
+  <label><span class="visually-hidden">{t("ph.name")}</span><input type="text" name="name" required maxlength="200" autocomplete="name" placeholder={t("ph.name")} /></label>
+  <label><span class="visually-hidden">{t("ph.email")}</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t("ph.email")} /></label>
+  <label><span class="visually-hidden">{t("ph.subject")}</span><input type="text" name="subject" required maxlength="200" placeholder={t("ph.subject")} /></label>
+  <label><span class="visually-hidden">{t("ph.message")}</span><textarea name="message" required maxlength="10000" rows="5" placeholder={t("ph.message")}></textarea></label>
   <Turnstile />
-  <div><button class="btn" type="submit">SEND NOW</button></div>
+  <div><button class="btn" type="submit">{t("form.sendNow")}</button></div>
 </form>

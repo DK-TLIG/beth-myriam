@@ -1,23 +1,26 @@
 ---
 // Stripe sends donors here after a successful payment
 // (?session_id=cs_...&monthly=1 for subscriptions).
-import BaseLayout from "../../layouts/BaseLayout.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { inline, langFromPath, langPaths, lp, useT } from "../../../i18n";
+
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
 ---
 
-<BaseLayout title="Thank you" description="Thank you for your donation to Beth Myriam." noindex>
+<BaseLayout title={t("thanks.title")} description={t("thanks.description")} noindex>
   <div class="container wrap">
-    <h1>Thank you for your donation!</h1>
-    <p>You'll receive a receipt by email from Stripe shortly.</p>
+    <h1>{t("thanks.heading")}</h1>
+    <p>{t("thanks.receipt")}</p>
     <div class="monthly" id="monthly" hidden>
-      <h2>Your monthly donation</h2>
-      <p>You can change or cancel it at any time, without logging in:</p>
-      <p><a class="btn btn-green" id="manage" href="/contact/">Change or cancel my donation</a></p>
-      <p class="hint">
-        <strong>Bookmark this page</strong>: it is your personal link to your donation settings.
-        Lost it? You can always <a href="/donate-now/cancel/">cancel with your email and card</a>, linked at the bottom of every page.
-      </p>
+      <h2>{t("thanks.monthlyHeading")}</h2>
+      <p>{t("thanks.monthlyText")}</p>
+      <p><a class="btn btn-green" id="manage" href={lp("/contact/", lang)} data-lang={lang}>{t("thanks.manageButton")}</a></p>
+      <p class="hint" set:html={inline(t("thanks.bookmark"), lang)} />
     </div>
-    <p><a class="btn" href="/">Back to the front page</a></p>
+    <p><a class="btn" href={lp("/", lang)}>{t("thanks.home")}</a></p>
   </div>
 </BaseLayout>
 
@@ -28,7 +31,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   const id = q.get("session_id");
   if (q.has("monthly") && id) {
     const link = document.getElementById("manage") as HTMLAnchorElement;
-    link.href = `/api/manage?session_id=${encodeURIComponent(id)}`;
+    link.href = `/api/manage?session_id=${encodeURIComponent(id)}&lang=${link.dataset.lang}`;
     document.getElementById("monthly")!.hidden = false;
   }
 </script>
@@ -39,4 +42,5 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   .monthly h2 { font-size: 20px; margin: 0 0 8px; }
   .monthly p { margin: 0 0 12px; }
   .monthly .hint { margin: 0; font-size: 13px; color: #727475; }
+  .hint :global(a) { text-decoration: underline; }
 </style>

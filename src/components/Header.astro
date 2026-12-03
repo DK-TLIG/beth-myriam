@@ -1,48 +1,75 @@
 ---
-// Logo + menu. Over a photo hero it is transparent (as on the old site);
-// elsewhere it gets the theme's dark bar so the white menu stays readable.
-// On small screens the menu opens as a side panel (works without JS via :target).
-import site from "../data/site.json";
-import nav from "../data/navigation.json";
+// Logo + menu + language switcher. Over a photo hero it is transparent (as on
+// the old site); elsewhere it gets the theme's dark bar so the white menu stays
+// readable. On small screens the menu opens as a side panel (works without JS
+// via :target).
+import { LANG_NAMES, LOCALES, data, langFromPath, lp, stripLang, useT } from "../i18n";
 import { dims } from "../lib/images";
 
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
-const here = Astro.url.pathname;
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const site = data<any>("site", lang);
+const nav = data<any>("navigation", lang);
+const here = stripLang(Astro.url.pathname);
 const isCurrent = (href: string) => (href === "/" ? here === "/" : here.startsWith(href));
+const langs = LOCALES.map((l) => ({ code: l, name: LANG_NAMES[l], href: lp(here, l), current: l === lang }));
 ---
 
 <header class:list={["site-header", { overlay }]}>
   <div class="container bar">
-    <a class="logo" href="/" aria-label={`${site.name} – home`}>
+    <a class="logo" href={lp("/", lang)} aria-label={t("nav.home", { site: site.name })}>
       <img src={site.logo} alt={site.name} {...dims(site.logo)} />
     </a>
-    <nav class="menu" aria-label="Main">
+    <nav class="menu" aria-label={t("nav.main")}>
       <ul>
-        {nav.items.map((item) => (
+        {nav.items.map((item: any) => (
           <li>
-            <a href={item.href} class:list={{ highlight: item.highlight }} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            <a href={lp(item.href, lang)} class:list={{ highlight: item.highlight }} aria-current={isCurrent(item.href) ? "page" : undefined}>
               {item.label}
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    <a class="open" href="#mobile-menu" aria-label="Open menu">
+    <nav class="langs" aria-label={t("lang.label")}>
+      {langs.map((l) => (
+        <a href={l.href} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>
+          <span aria-hidden="true">{l.code.toUpperCase()}</span><span class="visually-hidden">{l.name}</span>
+        </a>
+      ))}
+    </nav>
+    <a class="open" href="#mobile-menu" aria-label={t("nav.open")}>
       <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" /></svg>
     </a>
   </div>
   <div id="mobile-menu" class="panel">
-    <a class="close" href="#" aria-label="Close menu">
+    <a class="close" href="#" aria-label={t("nav.close")}>
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#fff" stroke-width="2" /></svg>
     </a>
     <ul>
-      {nav.items.map((item) => (
-        <li><a href={item.href} class:list={{ highlight: item.highlight }}>{item.label}</a></li>
+      {nav.items.map((item: any) => (
+        <li><a href={lp(item.href, lang)} class:list={{ highlight: item.highlight }}>{item.label}</a></li>
+      ))}
+    </ul>
+    <ul class="panel-langs" aria-label={t("lang.label")}>
+      {langs.map((l) => (
+        <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>{l.name}</a></li>
       ))}
     </ul>
   </div>
 </header>
+
+<script>
+  // Remember the language a visitor picks, so the home page (/) opens in it
+  // next time instead of following the browser language (functions/_middleware.js).
+  document.querySelectorAll<HTMLAnchorElement>("a[data-lang-choice]").forEach((a) =>
+    a.addEventListener("click", () => {
+      document.cookie = `bm_lang=${a.dataset.langChoice}; path=/; max-age=31536000; SameSite=Lax`;
+    })
+  );
+</script>
 
 <style>
   .site-header { background: var(--header-bg); border-bottom: 1px solid var(--line); position: relative; z-index: 20; }
@@ -54,6 +81,7 @@ const isCurrent = (href: string) => (href === "/" ? here === "/" : here.startsWi
   }
   .bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
   .logo img { width: 213px; height: auto; max-height: 36px; object-fit: contain; object-position: left; }
+  .menu { margin-left: auto; }
   .menu ul { display: flex; list-style: none; margin: 0; padding: 0; }
   .menu li + li::before { content: "|"; color: #fff; opacity: 0.8; margin: 0 14px; font-size: 13px; }
   .menu a {
@@ -61,6 +89,16 @@ const isCurrent = (href: string) => (href === "/" ? here === "/" : here.startsWi
   }
   .menu a:hover, .menu a[aria-current="page"] { opacity: 0.8; }
   .menu a.highlight, .panel a.highlight { color: #ffef00; font-weight: 700; }
+  .langs { display: flex; gap: 2px; margin-left: 22px; }
+  .langs a {
+    color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 1px; padding: 3px 6px; border-radius: 3px;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.35); opacity: 0.75;
+  }
+  .langs a:hover { opacity: 1; }
+  .langs a[aria-current="true"] { opacity: 1; background: rgba(255, 255, 255, 0.18); }
+  .panel-langs { border-top: 1px solid rgba(255, 255, 255, 0.2); margin-top: 24px !important; padding-top: 16px !important; }
+  .panel-langs a { font-size: 14px; opacity: 0.8; }
+  .panel-langs a[aria-current="true"] { opacity: 1; font-weight: 600; }
   .open { display: none; padding: 8px; }
   .panel {
     position: fixed; inset: 0 0 0 auto; width: min(300px, 85vw); background: #444; padding: 40px;
@@ -70,8 +108,11 @@ const isCurrent = (href: string) => (href === "/" ? here === "/" : here.startsWi
   .panel ul { list-style: none; margin: 40px 0 0; padding: 0; }
   .panel a { color: #fff; display: block; padding: 8px 0; font-size: 15px; font-weight: 400; }
   .close { position: absolute; top: 20px; right: 20px; }
+  @media (max-width: 1100px) {
+    .menu li + li::before { margin: 0 9px; }
+  }
   @media (max-width: 960px) {
-    .menu { display: none; }
+    .menu, .langs { display: none; }
     .open { display: block; }
     .bar { min-height: 64px; }
   }

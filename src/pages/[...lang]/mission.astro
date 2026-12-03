@@ -1,21 +1,26 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHero from "../components/PageHero.astro";
-import ContactForm from "../components/ContactForm.astro";
-import ValuesRow from "../components/ValuesRow.astro";
-import { mainPage } from "../lib/main";
-import { dims } from "../lib/images";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import ValuesRow from "../../components/ValuesRow.astro";
+import { dims } from "../../lib/images";
+import { mainPage } from "../../lib/content";
+import { langFromPath, langPaths, lp, useT } from "../../i18n";
 
-const { data: d, Content } = await mainPage("mission");
+export const getStaticPaths = langPaths;
+
+const lang = langFromPath(Astro.url.pathname);
+const t = useT(lang);
+const { data: d, html, translated } = await mainPage("mission", lang);
 ---
 
-<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay>
+<BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
   <PageHero title={d.heroTitle ?? d.title} image={d.headerImage} crumb={d.title} />
 
   <div class="container grid top">
     <div class="intro">
       <h2 class="h">{d.title}</h2>
-      <div class="prose"><Content /></div>
+      <div class="prose" set:html={html} />
     </div>
     <aside class="features">
       <ul>
@@ -38,7 +43,7 @@ const { data: d, Content } = await mainPage("mission");
     <aside class="contact">
       <p class="kicker center">{d.contactKicker}</p>
       <h2 class="center">{d.contactTitle}</h2>
-      <ContactForm id="mission-contact" showSubject={false} labels={false} button="SEND NOW" />
+      <ContactForm id="mission-contact" showSubject={false} labels={false} button={t("form.sendNow")} />
     </aside>
   </div>
 
@@ -53,7 +58,7 @@ const { data: d, Content } = await mainPage("mission");
           <div class="center-row">
             <h3><span>{c.name}</span><span class="dots" aria-hidden="true"></span><span>{c.count}</span></h3>
             <p>{c.countries}</p>
-            <a class="btn btn-orange" href={c.link}>{c.button}</a>
+            <a class="btn btn-orange" href={lp(c.link, lang)}>{c.button}</a>
           </div>
         ))}
       </div>
