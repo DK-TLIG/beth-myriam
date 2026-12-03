@@ -34,4 +34,4 @@ Address: Monte Chimborazo 610-5, Lomas De Chapultepec, 11010 Mexico City, Mexico
 
 Mobile: 00521-5543549636
 
-Email: h[ilda.farah@gmail.com](mailto:ilda.farah@gmail.com)
+Email: [hilda.farah@gmail.com](mailto:hilda.farah@gmail.com)
