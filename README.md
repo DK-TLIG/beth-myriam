@@ -211,9 +211,18 @@ engines about its other-language versions (`hreflang`, also in the sitemap).
   visitors back to `/fr/…`, Stripe Checkout and its receipt are in French, and
   staff emails say which language the visitor used. Staff emails themselves
   stay in English.
-- **Adding a language**: add it to `LOCALES` (+ names) in `src/i18n/index.ts`,
-  `functions/_lib/lang.js`, the sitemap and 404 lists in `astro.config.mjs`,
-  and `i18n.locales` in `public/admin/config.yml`; then translate `ui.json`.
+- **Publishing a language** is a switch in `src/data/languages.json`
+  (Sveltia → Settings → Published languages); English is always on. A
+  switched-off language is not built: no `/de/…` pages, not in the language
+  switcher, the sitemap or `hreflang`, the home page never redirects to it
+  and the forms treat it as English. Its translation files stay in place and
+  stay editable in Sveltia, so switching it back on is all it takes. With
+  only English on, the language switcher is hidden.
+- **Adding a language**: add it to `ALL_LOCALES` (+ names) in
+  `src/i18n/index.ts`, the lists in `functions/_lib/lang.js` and
+  `astro.config.mjs`, a switch in `src/data/languages.json` and in the
+  Published languages entry, and `i18n.locales` in `public/admin/config.yml`;
+  then translate `ui.json`.
 
 The first French, Spanish and German texts were machine-translated (December
 2026) and still need a review by native speakers. True Life in God titles and

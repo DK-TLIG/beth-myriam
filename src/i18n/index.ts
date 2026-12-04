@@ -9,16 +9,30 @@
 //   src/content/locations/x.md    English        src/content/locations/fr/x.md
 // Anything missing in a language falls back to English.
 
-export const LOCALES = ["en", "fr", "es", "de"] as const;
-export type Lang = (typeof LOCALES)[number];
+import published from "../data/languages.json";
+
+/** Every language the site has content for (published or not). */
+export const ALL_LOCALES = ["en", "fr", "es", "de"] as const;
+export type Lang = (typeof ALL_LOCALES)[number];
 export const DEFAULT_LANG: Lang = "en";
+
+/**
+ * Published languages: the ones built, listed in the switcher, sitemap and
+ * hreflang, and offered by the home-page redirect. Switched on and off in
+ * src/data/languages.json (Sveltia → Settings → Published languages); English
+ * is always on. An unpublished language keeps its translation files, so it
+ * can be switched on again at any time.
+ */
+export const LOCALES: readonly Lang[] = ALL_LOCALES.filter(
+  (l) => l === DEFAULT_LANG || (published as Record<string, boolean>)[l] === true
+);
 
 /** Names shown in the language switcher (each in its own language). */
 export const LANG_NAMES: Record<Lang, string> = { en: "English", fr: "Français", es: "Español", de: "Deutsch" };
 /** Locale for number/date formatting and <html lang>. */
 export const INTL: Record<Lang, string> = { en: "en-GB", fr: "fr-FR", es: "es-ES", de: "de-DE" };
 
-export const isLang = (x: unknown): x is Lang => LOCALES.includes(x as Lang);
+export const isLang = (x: unknown): x is Lang => ALL_LOCALES.includes(x as Lang);
 
 /** getStaticPaths entries for a page that exists in every language. */
 export const langPaths = () => LOCALES.map((l) => ({ params: { lang: l === DEFAULT_LANG ? undefined : l } }));

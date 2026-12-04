@@ -8,8 +8,10 @@ import enUi from "../../src/data/ui.json";
 import frUi from "../../src/data/fr/ui.json";
 import esUi from "../../src/data/es/ui.json";
 import deUi from "../../src/data/de/ui.json";
+import published from "../../src/data/languages.json";
 
-export const LOCALES = ["en", "fr", "es", "de"];
+// Only published languages (src/data/languages.json); English is always on.
+export const LOCALES = ["en", "fr", "es", "de"].filter((l) => l === "en" || published[l] === true);
 const DONATE = { en: enDonate, fr: frDonate, es: esDonate, de: deDonate };
 const UI = { en: enUi, fr: frUi, es: esUi, de: deUi };
 

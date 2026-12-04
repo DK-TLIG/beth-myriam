@@ -546,6 +546,21 @@ collections:
             value_label: Text
             hint: "Translate the texts, not the names on the left. Keep {placeholders} such as {amount} unchanged. **bold** and [link text](/path/) work in longer texts. A text missing in a language is shown in English."
 
+      - name: languages
+        label: Published languages
+        file: src/data/languages.json
+        i18n: false
+        description: >-
+          Languages shown on the website. English is always on. A switched-off
+          language keeps its translations here in the CMS (keep editing them);
+          its pages just aren't published, it disappears from the language
+          switcher and visitors are no longer sent to it. Switch it on when
+          the translation is ready.
+        fields:
+          - { name: fr, label: Français (French), widget: boolean, default: true }
+          - { name: es, label: Español (Spanish), widget: boolean, default: true }
+          - { name: de, label: Deutsch (German), widget: boolean, default: true }
+
       - name: site
         label: Site
         file: src/data/{{locale}}/site.json

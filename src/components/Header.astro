@@ -1,5 +1,6 @@
 ---
-// Logo + menu + language switcher. Over a photo hero it is transparent (as on
+// Logo + menu + language switcher (published languages only; hidden when
+// English is the only one). Over a photo hero it is transparent (as on
 // the old site); elsewhere it gets the theme's dark bar so the white menu stays
 // readable. On small screens the menu opens as a side panel (works without JS
 // via :target).
@@ -33,13 +34,15 @@ const langs = LOCALES.map((l) => ({ code: l, name: LANG_NAMES[l], href: lp(here,
         ))}
       </ul>
     </nav>
-    <nav class="langs" aria-label={t("lang.label")}>
-      {langs.map((l) => (
-        <a href={l.href} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>
-          <span aria-hidden="true">{l.code.toUpperCase()}</span><span class="visually-hidden">{l.name}</span>
-        </a>
-      ))}
-    </nav>
+    {langs.length > 1 && (
+      <nav class="langs" aria-label={t("lang.label")}>
+        {langs.map((l) => (
+          <a href={l.href} hreflang={l.code} lang={l.code} title={l.name} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>
+            <span aria-hidden="true">{l.code.toUpperCase()}</span><span class="visually-hidden">{l.name}</span>
+          </a>
+        ))}
+      </nav>
+    )}
     <a class="open" href="#mobile-menu" aria-label={t("nav.open")}>
       <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="#fff" stroke-width="2" /></svg>
     </a>
@@ -53,11 +56,13 @@ const langs = LOCALES.map((l) => ({ code: l, name: LANG_NAMES[l], href: lp(here,
         <li><a href={lp(item.href, lang)} class:list={{ highlight: item.highlight }}>{item.label}</a></li>
       ))}
     </ul>
-    <ul class="panel-langs" aria-label={t("lang.label")}>
-      {langs.map((l) => (
-        <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>{l.name}</a></li>
-      ))}
-    </ul>
+    {langs.length > 1 && (
+      <ul class="panel-langs" aria-label={t("lang.label")}>
+        {langs.map((l) => (
+          <li><a href={l.href} hreflang={l.code} lang={l.code} aria-current={l.current ? "true" : undefined} data-lang-choice={l.code}>{l.name}</a></li>
+        ))}
+      </ul>
+    )}
   </div>
 </header>
 
