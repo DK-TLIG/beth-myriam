@@ -72,6 +72,8 @@ strong, b { font-weight: 600; color: var(--heading); }
 }
 
 /* Photo background with the theme's dark filter */
+/* <picture> wrappers come from scripts/responsive-images.mjs; layouts treat the <img> as before. */
+picture { display: contents; }
 .bg-photo { position: relative; background-size: cover; background-position: center; isolation: isolate; }
 .bg-photo::before { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: -1; }
 .bg-photo.light::before { background: rgba(0, 0, 0, 0.15); }

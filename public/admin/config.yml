@@ -396,6 +396,7 @@ collections:
               - { name: buttonLabel, label: Button text, widget: string, i18n: true }
           - { name: quote, label: Quote next to the video, widget: text, i18n: true }
           - { name: vimeoUrl, label: Vimeo video URL, widget: string, i18n: duplicate, pattern: ['^https://(www\.)?vimeo\.com/', "Must be a vimeo.com link"] }
+          - { name: videoPoster, label: Video cover image, widget: image, i18n: duplicate, required: false, hint: "Shown until the visitor presses play (the Vimeo player loads only then, which keeps the page fast). Use a still from the video." }
           - name: stats
             label: Impact numbers
             widget: object
