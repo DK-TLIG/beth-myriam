@@ -44,6 +44,7 @@ public/
 scripts/
   import-wp.mjs   one-off WordPress importer (needs source/, see below)
   check-urls.mjs  checks every old URL and every page (all languages) on a running site
+  optimize-dist-images.mjs, responsive-images.mjs  image steps after every build (see Sveltia)
 source/           export, backup, mirror — NOT committed (secrets + donor data)
 ```
 
@@ -176,8 +177,17 @@ resized to max 2000 px and converted to WebP in the browser before upload
 Images that bypass the CMS (e.g. committed straight to GitHub) are caught at
 build time: `scripts/optimize-dist-images.mjs` runs after every `npm run build`
 and shrinks anything over 2000 px or 500 KB in the published copy only, listing
-each change in the build log. Keep the Cloudflare build command `npm run build`
-so this step runs.
+each change in the build log. Then `scripts/responsive-images.mjs` gives every
+page image AVIF and WebP copies in several widths (`/_img/`, cached for a year)
+and wraps it in `<picture>`, so phones download small files and old browsers
+still get the original. Keep the Cloudflare build command `npm run build` so
+these steps run, and turn on build caching in Pages (Settings → Builds): the
+copies are kept in `node_modules/.astro/` and a build without them takes about
+a minute longer.
+
+The home-page video shows a cover image (Settings → Home page → Video cover
+image) with a play button; the Vimeo player and its ~200 KB of scripts load
+only when someone presses play.
 
 ## Languages
 

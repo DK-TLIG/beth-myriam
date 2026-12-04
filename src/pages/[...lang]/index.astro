@@ -5,6 +5,7 @@ import VolunteerCards from "../../components/VolunteerCards.astro";
 import StatsBand from "../../components/StatsBand.astro";
 import NewsletterForm from "../../components/NewsletterForm.astro";
 import { INTL, data, langFromPath, langPaths, lp, useT } from "../../i18n";
+import { dims } from "../../lib/images";
 
 export const getStaticPaths = langPaths;
 
@@ -49,13 +50,15 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
       </blockquote>
       {vimeoId && (
         <div class="video">
-          <iframe
-            src={`https://player.vimeo.com/video/${vimeoId}?dnt=1`}
-            title={t("home.video")}
-            loading="lazy"
-            allow="fullscreen; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+          {/* Cover image + play button; the Vimeo player (~200 KB of scripts)
+              loads only when pressed. Without JavaScript it links to Vimeo. */}
+          <a class="video-play" href={home.vimeoUrl} data-vimeo={vimeoId} data-title={t("home.video")}>
+            {home.videoPoster && <img src={home.videoPoster} alt="" {...dims(home.videoPoster)} loading="lazy" decoding="async" sizes="auto, (max-width: 800px) 100vw, 560px" />}
+            <span class="play-icon" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff" /></svg>
+            </span>
+            <span class="visually-hidden">{t("home.play")}: {t("home.video")}</span>
+          </a>
         </div>
       )}
     </div>
@@ -87,6 +90,20 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
 </BaseLayout>
 
 <script>
+  // Swap the video cover for the Vimeo player on click.
+  document.querySelectorAll<HTMLAnchorElement>("a[data-vimeo]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = `https://player.vimeo.com/video/${a.dataset.vimeo}?dnt=1&autoplay=1`;
+      f.title = a.dataset.title ?? "";
+      f.allow = "autoplay; fullscreen; picture-in-picture";
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.focus();
+    })
+  );
+
   // Show the "Help Us" amounts in the visitor's currency, like the donate form.
   // Stays in EUR if today's rates aren't available.
   import { convert, format, pickCurrency, loadRates } from "../../lib/currency.js";
@@ -122,7 +139,16 @@ const cards = ((donate as any).monthlyOptions ?? []).filter((o: any) => o.showOn
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
   blockquote { margin: 0; text-align: center; color: #727475; font-size: 15px; line-height: 1.75; }
   .video { position: relative; aspect-ratio: 16 / 9; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video { background: #000; }
+  .video :global(iframe), .video-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-play { display: grid; place-items: center; overflow: hidden; }
+  .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .play-icon {
+    position: relative; display: grid; place-items: center; width: 76px; height: 50px; border-radius: 8px;
+    background: rgba(0, 0, 0, 0.7); transition: background 0.15s;
+  }
+  .video-play:hover .play-icon, .video-play:focus-visible .play-icon { background: var(--blue); }
+  .video-play:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
   .vol-banner { padding: 100px 0 150px; color: #fff; }
   .vol-text { margin-left: auto; width: 50%; text-align: center; }

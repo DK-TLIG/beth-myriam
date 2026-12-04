@@ -29,7 +29,8 @@ const localized404 = {
 export default defineConfig({
   site: site.url,
   trailingSlash: "always",
-  build: { format: "directory" },
+  // CSS is small (~20 KB a page): inlined so it doesn't block the first paint.
+  build: { format: "directory", inlineStylesheets: "always" },
   integrations: [
     localized404,
     sitemap({
