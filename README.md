@@ -64,6 +64,45 @@ npm ci                               # installs exactly what package-lock.json l
 cp .dev.vars.example .dev.vars       # only needed for `npm run preview`
 ```
 
+### Windows
+
+Everything runs natively on Windows 10/11; WSL is not needed. Use
+**PowerShell** (Windows Terminal → PowerShell).
+
+1. Install Node.js and Git (or download the installers from nodejs.org and
+   git-scm.com; the defaults are fine):
+
+   ```powershell
+   winget install OpenJS.NodeJS.LTS     # any version 22 or newer works
+   winget install Git.Git
+   ```
+
+   Then **close and reopen PowerShell**, so it finds the new `node`, `npm`
+   and `git` commands, and check: `node -v` should print v22 or newer.
+
+2. Allow npm to run. PowerShell blocks scripts by default, which shows up as
+   *"npm.ps1 cannot be loaded because running scripts is disabled on this
+   system"*. Allow them for your own account once:
+
+   ```powershell
+   Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   ```
+
+3. Clone and install. Run the lines one at a time; Windows PowerShell 5 doesn't
+   understand `&&`:
+
+   ```powershell
+   git clone <repo-url> bethmyriam
+   cd bethmyriam
+   npm ci
+   Copy-Item .dev.vars.example .dev.vars    # only needed for `npm run preview`
+   ```
+
+The commands under [Develop](#develop) work as written in PowerShell (`cp` is
+a PowerShell alias for `Copy-Item`; in the old Command Prompt use `copy`).
+Stop `npm run dev` or `npm run preview` with Ctrl+C. Git may convert line
+endings to CRLF in your copy; that is fine, the repository keeps LF.
+
 `source/` (export, mirror) is not in the repo; it is only needed to re-run the
 WordPress importer, never for building or editing the site.
 
