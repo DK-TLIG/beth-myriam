@@ -273,22 +273,6 @@ engines about its other-language versions (`hreflang`, also in the sitemap).
   Published languages entry, and `i18n.locales` in `public/admin/config.yml`;
   then translate `ui.json`.
 
-The first French, Spanish and German texts were machine-translated (December
-2026) and still need a review by native speakers. True Life in God titles and
-quotations were then aligned with the official translations on ww3.tlig.org;
-keep them that way:
-
-| | Messages (title) | Foundation | Plural |
-|---|---|---|---|
-| French | la Vraie Vie en Dieu | Fondation pour la Vraie Vie en Dieu | les Beth Myriam |
-| Spanish | la Verdadera Vida en Dios | Fundación para la Verdadera Vida en Dios | las Beth Myriams |
-| German | „Wahres Leben in Gott“ (no "Das") | Stiftung für Das Wahre Leben in Gott | die Beth Myriams |
-
-Quotations are copied from the official message pages (e.g. 27 March 2002 =
-ww3.tlig.org/fr/messages/1077/), never translated anew. **The French
-translation of the messages is the reference** (verified by Vassula): other
-languages must match it, including singular/plural forms of address
-(tu/vous), and French wording is kept exactly as published.
 
 ## The WordPress import
 
