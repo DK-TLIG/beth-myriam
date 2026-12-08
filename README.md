@@ -196,7 +196,7 @@ GitHub account. Sign-in, users and roles come from
 Worker at `sveltia-cms-additions.webteam-70e.workers.dev`
 (`auth_type: additions` in `public/admin/config.yml`). It needs Sveltia CMS
 0.271.0 or later; the version is pinned in `public/admin/index.html`
-(5.1.0 since December 2026). Before upgrading, read the release notes and
+(5.6.7 since December 2026). Before upgrading, read the release notes and
 open `/admin/` on a preview: Sveltia checks the config on load and lists any
 errors on the sign-in screen.
 
