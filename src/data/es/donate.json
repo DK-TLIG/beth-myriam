@@ -90,7 +90,7 @@
   "otherText": "Elige tu propia cantidad. Cada donativo ayuda.",
   "minAmount": 5,
   "maxAmount": 100000,
-  "secureNote": "Continuarás en la página de pago segura de Stripe: tarjeta, Apple Pay, Google Pay y más.",
+  "secureNote": "",
   "bankLinkLabel": "¿Prefieres una transferencia bancaria? Ver los datos de la cuenta",
   "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }

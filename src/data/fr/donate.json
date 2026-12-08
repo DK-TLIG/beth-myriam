@@ -90,7 +90,7 @@
   "otherText": "Choisissez votre montant. Chaque don compte.",
   "minAmount": 5,
   "maxAmount": 100000,
-  "secureNote": "Vous continuez sur la page de paiement sécurisée de Stripe : carte, Apple Pay, Google Pay et plus encore.",
+  "secureNote": "",
   "bankLinkLabel": "Vous préférez un virement bancaire ? Voir les coordonnées du compte",
   "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }

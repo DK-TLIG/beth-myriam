@@ -90,7 +90,7 @@
   "otherText": "Wählen Sie Ihren eigenen Betrag. Jede Spende hilft.",
   "minAmount": 5,
   "maxAmount": 100000,
-  "secureNote": "Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet: Karte, Apple Pay, Google Pay und mehr.",
+  "secureNote": "",
   "bankLinkLabel": "Lieber per Banküberweisung? Zu den Kontodaten",
   "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }
