@@ -13,14 +13,16 @@
      These keep the same grey look but pass WCAG AA contrast. */
   --text: #616161;        /* body copy, 6.2:1 */
   --heading: #5f6163;     /* headings, 6.3:1 */
-  --muted: #767676;       /* small labels/kickers, 4.5:1 */
+  --muted: #6b6b6b;       /* small labels/kickers, 5:1 even on light grey */
+  --muted-text: #666869;  /* secondary text (quotes, notes), 5.1:1 on #f5f5f5 */
   --field-border: #c4c4c4;
   --dark: #444444;
   --header-bg: #3f3f3f;
   --line: #f1f1f1;
   --soft: #f9f9f9;
-  --teal: #00baa3;
-  --blue: #0088cc;
+  --teal: #00baa3;        /* brand teal: borders, accents (too light behind white text) */
+  --teal-dark: #008575;   /* teal behind white text, 4.5:1 */
+  --blue: #0077b3;        /* white text on it 4.9:1 */
   --violet: #7177d8;
   --yellow: #f0b73a;
   --orange: #ff9900;
@@ -80,7 +82,7 @@ picture { display: contents; }
 
 /* Buttons */
 .btn {
-  display: inline-block; font: 500 14px/1 var(--font); color: #fff; background: var(--teal);
+  display: inline-block; font: 500 14px/1 var(--font); color: #fff; background: var(--teal-dark);
   padding: 14px 26px; border-radius: 30px; border: 0; cursor: pointer; letter-spacing: 0.5px;
   text-align: center; transition: filter 0.15s;
 }
