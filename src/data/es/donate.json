@@ -66,21 +66,24 @@
       "label": "Un niño, un mes",
       "text": "Da a un niño comidas diarias durante un mes.",
       "perks": [],
-      "color": "#e89b0c"
+      "color": "#e89b0c",
+      "showOnHome": false
     },
     {
       "amount": 54,
       "label": "Tres niños, un mes",
       "text": "Da a tres niños comidas diarias durante un mes.",
       "perks": [],
-      "color": "#0fa89a"
+      "color": "#0fa89a",
+      "showOnHome": false
     },
     {
       "amount": 216,
       "label": "Un niño, un año",
       "text": "Da a un niño comidas diarias durante todo un año (12 × 18 €).",
       "perks": [],
-      "color": "#7177d8"
+      "color": "#7177d8",
+      "showOnHome": false
     }
   ],
   "otherLabel": "Otra cantidad",

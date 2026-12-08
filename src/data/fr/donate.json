@@ -66,21 +66,24 @@
       "label": "Un enfant, un mois",
       "text": "Offre à un enfant des repas quotidiens pendant un mois.",
       "perks": [],
-      "color": "#e89b0c"
+      "color": "#e89b0c",
+      "showOnHome": false
     },
     {
       "amount": 54,
       "label": "Trois enfants, un mois",
       "text": "Offre à trois enfants des repas quotidiens pendant un mois.",
       "perks": [],
-      "color": "#0fa89a"
+      "color": "#0fa89a",
+      "showOnHome": false
     },
     {
       "amount": 216,
       "label": "Un enfant, un an",
       "text": "Offre à un enfant des repas quotidiens pendant toute une année (12 × 18 €).",
       "perks": [],
-      "color": "#7177d8"
+      "color": "#7177d8",
+      "showOnHome": false
     }
   ],
   "otherLabel": "Autre montant",

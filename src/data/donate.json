@@ -66,28 +66,31 @@
       "label": "One child, one month",
       "text": "Gives one child daily meals for a month.",
       "perks": [],
-      "color": "#e89b0c"
+      "color": "#e89b0c",
+      "showOnHome": false
     },
     {
       "amount": 54,
       "label": "Three children, one month",
       "text": "Gives three children daily meals for a month.",
       "perks": [],
-      "color": "#0fa89a"
+      "color": "#0fa89a",
+      "showOnHome": false
     },
     {
       "amount": 216,
       "label": "One child, one year",
       "text": "Gives one child daily meals for a whole year (12 × €18).",
       "perks": [],
-      "color": "#7177d8"
+      "color": "#7177d8",
+      "showOnHome": false
     }
   ],
   "otherLabel": "Other amount",
   "otherText": "Choose your own amount. Every gift helps.",
   "minAmount": 5,
   "maxAmount": 100000,
-  "secureNote": "You continue to Stripe's secure payment page: card, Apple Pay, Google Pay and more.",
+  "secureNote": "",
   "bankLinkLabel": "Prefer a bank transfer? See the account details",
   "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }

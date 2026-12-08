@@ -66,21 +66,24 @@
       "label": "Ein Kind, ein Monat",
       "text": "Schenkt einem Kind einen Monat lang tägliche Mahlzeiten.",
       "perks": [],
-      "color": "#e89b0c"
+      "color": "#e89b0c",
+      "showOnHome": false
     },
     {
       "amount": 54,
       "label": "Drei Kinder, ein Monat",
       "text": "Schenkt drei Kindern einen Monat lang tägliche Mahlzeiten.",
       "perks": [],
-      "color": "#0fa89a"
+      "color": "#0fa89a",
+      "showOnHome": false
     },
     {
       "amount": 216,
       "label": "Ein Kind, ein Jahr",
       "text": "Schenkt einem Kind ein ganzes Jahr lang tägliche Mahlzeiten (12 × 18 €).",
       "perks": [],
-      "color": "#7177d8"
+      "color": "#7177d8",
+      "showOnHome": false
     }
   ],
   "otherLabel": "Anderer Betrag",
