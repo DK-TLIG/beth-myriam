@@ -89,5 +89,5 @@
   "maxAmount": 100000,
   "secureNote": "Vous continuez sur la page de paiement sécurisée de Stripe : carte, Apple Pay, Google Pay et plus encore.",
   "bankLinkLabel": "Vous préférez un virement bancaire ? Voir les coordonnées du compte",
-  "manageUrl": ""
+  "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }
