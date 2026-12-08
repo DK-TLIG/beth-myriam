@@ -26,8 +26,8 @@
 /donations-credit-card /donate-now/ 301
 /donations-thankyou/ /donate-now/thanks/ 301
 /donations-thankyou /donate-now/thanks/ 301
-/donor-dashboard/ /donate-now/ 301
-/donor-dashboard /donate-now/ 301
+/donor-dashboard/ /donate-now/cancel/ 301
+/donor-dashboard /donate-now/cancel/ 301
 /faq/ / 301
 /faq / 301
 /gallery/ / 301
@@ -70,8 +70,8 @@
 /shop /donate-now/ 301
 /stripe-checkout-result/ /donate-now/thanks/ 301
 /stripe-checkout-result /donate-now/thanks/ 301
-/subscriptions/ /donate-now/ 301
-/subscriptions /donate-now/ 301
+/subscriptions/ /donate-now/cancel/ 301
+/subscriptions /donate-now/cancel/ 301
 
 # WordPress feeds, archives and leftovers
 /feed /feed.xml 301
