@@ -71,9 +71,11 @@ const t = useT(langFromPath(Astro.url.pathname));
   }
   .prev { left: 10px; }
   .next { right: 10px; }
-  .dots { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; gap: 6px; justify-content: center; }
-  .dots button { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; background: transparent; padding: 0; cursor: pointer; }
-  .dots button[aria-current="true"] { background: #fff; }
+  .dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; gap: 2px; justify-content: center; }
+  /* 24 × 24 px tap area around a 12 px dot */
+  .dots button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; padding: 0; cursor: pointer; }
+  .dots button::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
+  .dots button[aria-current="true"]::before { background: #fff; }
   .arrow:focus-visible, .dots button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   @media (max-width: 600px) { .caption { right: 6%; max-width: 80%; } .arrow { font-size: 40px; } }
 </style>
