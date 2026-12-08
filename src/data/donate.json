@@ -89,5 +89,5 @@
   "maxAmount": 100000,
   "secureNote": "You continue to Stripe's secure payment page: card, Apple Pay, Google Pay and more.",
   "bankLinkLabel": "Prefer a bank transfer? See the account details",
-  "manageUrl": ""
+  "manageUrl": "https://billing.stripe.com/p/login/bJe9AU8yH4AI2qj4lM3Ru00"
 }
