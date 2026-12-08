@@ -64,9 +64,11 @@ const REDIRECT = {
   680: "/donate-now/", 681: "/donate-now/", 682: "/donate-now/",
   683: "/donate-now/", 2189: "/donate-now/", 2155: "/donate-now/",
   2186: THANKS, 2187: "/donate-now/", 2188: THANKS,
-  // GiveWP donor pages -> new form (shows the Stripe customer-portal link)
+  // GiveWP donor pages -> new form (shows the Stripe customer-portal link).
+  // Donor Dashboard and Subscriptions (linked from GiveWP's emails to monthly
+  // donors) -> the cancel page, which also links to the portal.
   32: "/donate-now/", 34: THANKS, 6968: THANKS, 6969: "/donate-now/",
-  6970: "/donate-now/", 39291: "/donate-now/", 7040: "/donate-now/",
+  6970: "/donate-now/", 39291: "/donate-now/cancel/", 7040: "/donate-now/cancel/",
   7619: "/donate-now/", 9193: "/donate-now/",
   // bank details live on the donate page only (one place to maintain)
   1928: "/donate-now/#bank-transfer",
