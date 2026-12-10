@@ -72,7 +72,7 @@ _shared:
     hint: The page address, e.g. "tokyo-in-japan" → /tokyo-in-japan/ (and /fr/tokyo-in-japan/). Changing it breaks old links.
     i18n: duplicate
   date: &date { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, date_format: DD.MM.YYYY, i18n: duplicate }
-  excerpt: &excerpt { name: excerpt, label: Excerpt, widget: text, required: false, hint: Short summary shown in lists., i18n: true }
+  excerpt: &excerpt { name: excerpt, label: Excerpt, widget: text, required: false, maxlength: 300, hint: "Short summary shown in the blog list: one or two sentences (max 300 characters). Put the full article in Text below.", i18n: true }
   description: &description { name: description, label: Meta description (search engines), widget: text, required: false, hint: About 150 characters. Falls back to the excerpt., i18n: true }
   featuredImage: &featuredImage { name: featuredImage, label: Featured image, widget: image, required: false, i18n: duplicate }
   headerImage: &headerImage { name: headerImage, label: Header image (photo behind the title), widget: image, required: false, i18n: duplicate }
