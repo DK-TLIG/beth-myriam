@@ -2,7 +2,7 @@
   "emailLabel": "Geben Sie Ihre E-Mail-Adresse ein, um sich anzumelden",
   "firstNameLabel": "Ihr VORNAME",
   "lastNameLabel": "Ihr NACHNAME",
-  "consentLabel": "Ich möchte Ihre Newsletter erhalten und akzeptiere die Datenschutzerklärung.",
+  "consentLabel": "Ich möchte Ihre Newsletter erhalten und akzeptiere die [Datenschutzerklärung](/privacy-policy/).",
   "unsubscribeNote": "Sie können sich jederzeit über den Link in unserem Newsletter abmelden.",
   "buttonLabel": "ANMELDEN",
   "successMessage": "Ihre Anmeldung war erfolgreich.",

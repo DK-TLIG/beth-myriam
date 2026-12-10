@@ -2,7 +2,7 @@
 // Contact form -> /api/contact (emails CONTACT_TO through Brevo).
 import Turnstile from "./Turnstile.astro";
 import FormStatus from "./FormStatus.astro";
-import { langFromPath, useT } from "../i18n";
+import { inline, langFromPath, useT } from "../i18n";
 
 interface Props { id?: string; showSubject?: boolean; labels?: boolean; button?: string }
 const lang = langFromPath(Astro.url.pathname);
@@ -35,6 +35,7 @@ const here = Astro.url.pathname;
     <span class:list={{ "visually-hidden": !labels }}>{t("form.message")}</span>
     <textarea name="message" required maxlength="10000" rows="6" placeholder={labels ? undefined : t("ph.message")}></textarea>
   </label>
+  <p class="privacy-note" set:html={inline(t("form.privacy"), lang)} />
   <Turnstile />
   <div><button class="btn" type="submit">{button}</button></div>
 </form>

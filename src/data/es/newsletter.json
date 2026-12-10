@@ -2,7 +2,7 @@
   "emailLabel": "Introduce tu correo electrónico para suscribirte",
   "firstNameLabel": "Tu NOMBRE",
   "lastNameLabel": "Tus APELLIDOS",
-  "consentLabel": "Acepto recibir vuestros boletines y acepto la declaración de privacidad.",
+  "consentLabel": "Acepto recibir vuestros boletines y acepto la [declaración de privacidad](/privacy-policy/).",
   "unsubscribeNote": "Puedes darte de baja en cualquier momento con el enlace que aparece en nuestro boletín.",
   "buttonLabel": "SUSCRIBIRSE",
   "successMessage": "Tu suscripción se ha realizado correctamente.",

@@ -524,7 +524,7 @@ collections:
           - { name: emailLabel, label: Email label, widget: string, i18n: true }
           - { name: firstNameLabel, label: First name label, widget: string, i18n: true }
           - { name: lastNameLabel, label: Last name label, widget: string, i18n: true }
-          - { name: consentLabel, label: Consent checkbox text, widget: text, i18n: true }
+          - { name: consentLabel, label: Consent checkbox text, widget: text, i18n: true, hint: "Keep the link to the privacy policy: [text](/privacy-policy/)." }
           - { name: unsubscribeNote, label: Unsubscribe note, widget: string, i18n: true }
           - { name: buttonLabel, label: Button text, widget: string, i18n: true }
           - { name: successMessage, label: Success message, widget: string, i18n: true }
