@@ -4,13 +4,15 @@ import PageHero from "../../components/PageHero.astro";
 import StatsBand from "../../components/StatsBand.astro";
 import { dims } from "../../lib/images";
 import { mainPage } from "../../lib/content";
-import { langFromPath, langPaths, lp, useT } from "../../i18n";
+import { data, langFromPath, langPaths, lp, useT } from "../../i18n";
 
 export const getStaticPaths = langPaths;
 
 const lang = langFromPath(Astro.url.pathname);
 const t = useT(lang);
 const { data: d, html, translated } = await mainPage("about-us", lang);
+// Same numbers as the home page (Sveltia → Home → Impact numbers).
+const stats = data<any>("home", lang).stats?.items ?? [];
 ---
 
 <BaseLayout title={d.title} description={d.description} image={d.headerImage} overlay translated={translated}>
@@ -27,7 +29,7 @@ const { data: d, html, translated } = await mainPage("about-us", lang);
     ))}
   </ul>
 
-  <StatsBand image={d.bannerImage} icon={d.bannerIcon} title={d.bannerTitle} items={d.bannerStats ?? []} />
+  <StatsBand image={d.bannerImage} icon={d.bannerIcon} title={d.bannerTitle} items={stats} />
 
   <div class="container body">
     <div class="prose" set:html={html} />

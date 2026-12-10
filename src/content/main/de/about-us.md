@@ -19,11 +19,6 @@ children:
 bannerImage: /uploads/2017/04/parallax-8-1.jpg
 bannerIcon: /uploads/2017/04/icon-charity-white-1.png
 bannerTitle: Die Armen speisen.
-bannerStats:
-- value: 20
-  label: LÄNDER
-- value: 33
-  label: ZENTREN
 buttons:
 - label: WEBSITE „WAHRES LEBEN IN GOTT“
   url: http://www.tlig.org

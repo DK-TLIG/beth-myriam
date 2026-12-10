@@ -19,11 +19,6 @@ children:
 bannerImage: /uploads/2017/04/parallax-8-1.jpg
 bannerIcon: /uploads/2017/04/icon-charity-white-1.png
 bannerTitle: Alimentar a los pobres.
-bannerStats:
-- value: 20
-  label: PAÍSES
-- value: 33
-  label: CENTROS
 buttons:
 - label: WEB DE LA VERDADERA VIDA EN DIOS
   url: http://www.tlig.org

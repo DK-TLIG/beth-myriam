@@ -19,11 +19,6 @@ children:
 bannerImage: /uploads/2017/04/parallax-8-1.jpg
 bannerIcon: /uploads/2017/04/icon-charity-white-1.png
 bannerTitle: Nourrir les pauvres.
-bannerStats:
-- value: 20
-  label: PAYS
-- value: 33
-  label: CENTRES
 buttons:
 - label: SITE DE LA VRAIE VIE EN DIEU
   url: http://www.tlig.org

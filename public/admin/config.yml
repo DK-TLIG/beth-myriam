@@ -232,15 +232,7 @@ collections:
               - { name: name, label: Name, widget: string, i18n: true }
           - { name: bannerImage, label: Banner – background, widget: image, i18n: duplicate }
           - { name: bannerIcon, label: Banner – icon, widget: image, i18n: duplicate }
-          - { name: bannerTitle, label: Banner – title, widget: string, i18n: true }
-          - &stats
-            name: bannerStats
-            label: Banner – numbers
-            widget: list
-            i18n: duplicate
-            fields:
-              - { name: value, label: Number, widget: number, value_type: int }
-              - { name: label, label: Label, widget: string, i18n: true }
+          - { name: bannerTitle, label: Banner – title, widget: string, i18n: true, hint: "The numbers in this banner come from Home → Impact numbers." }
           - { name: body, label: Text, widget: markdown, i18n: true }
           - name: buttons
             label: Buttons
@@ -285,7 +277,13 @@ collections:
           - { name: bannerText, label: Banner – text, widget: text, i18n: true }
           - { name: bannerButton, label: Banner – button text, widget: string, i18n: true }
           - { name: statsImage, label: Numbers – background, widget: image, i18n: duplicate }
-          - { <<: *stats, name: stats, label: Numbers }
+          - name: stats
+            label: Numbers
+            widget: list
+            i18n: duplicate
+            fields:
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: label, label: Label, widget: string, i18n: true }
 
       - name: contact
         label: Contact

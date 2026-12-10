@@ -48,7 +48,7 @@ const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day
 // photos and the "Feeding the poor." band from About Us, with the four
 // numbers from the home page, so everything stays in step with Sveltia.
 const welcome = d.slug === "newsletter-welcome" ? (await mainPage("about-us", lang)).data : null;
-const welcomeStats = welcome ? data<any>("home", lang).stats?.items ?? welcome.bannerStats ?? [] : [];
+const welcomeStats = welcome ? data<any>("home", lang).stats?.items ?? [] : [];
 const volunteerBtn = welcome?.buttons?.find((b: any) => b.url?.includes("become-a-volunteer"));
 const crumbs =
   kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
