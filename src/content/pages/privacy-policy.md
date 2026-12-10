@@ -72,6 +72,10 @@ We use these service providers. They process your data on our behalf and under d
 
 Switzerland is recognised by the EU as having an adequate level of data protection, so data can flow between the EU and us without extra safeguards. When data goes to the USA, the transfer is covered by the Swiss–US and EU–US Data Privacy Frameworks and by standard contractual clauses.
 
+## We don't sell your data
+
+We never sell or rent your personal data, and we don't share it with anyone for advertising. It only goes to the service providers listed above, so that they can do their work for us.
+
 ## How long we keep your data
 
 - **Donations:** 10 years from the end of the financial year, as Swiss law requires for accounting records (Code of Obligations, article 958f).
@@ -87,6 +91,12 @@ We don't use cookies for statistics, advertising or tracking, so you won't see a
 
 Cloudflare's spam check runs only when you use a form, and Vimeo's player only when you play the video. Stripe's own cookies are set on Stripe's payment page, not on this site.
 
+**Do Not Track:** we don't track visitors across websites, so a "Do Not Track" or "Global Privacy Control" setting in your browser changes nothing here: you are not tracked either way.
+
+## Children
+
+This site is not aimed at children. We don't knowingly collect personal data from children under 13, or under 16 in the European Union. If we learn that a child has sent us personal data, we delete it. Parents can write to us at [privacy contact email].
+
 ## Your rights
 
 You have the right to:
@@ -99,7 +109,7 @@ You have the right to:
 - object to how we use it,
 - withdraw your consent at any time, for example to the newsletter.
 
-To use any of these rights, write to [privacy contact email]. We answer within one month.
+These rights apply to everyone, wherever you live. To use any of them, write to [privacy contact email]. We answer within one month.
 
 If you think we handle your data wrongly, you can complain to the Swiss [Federal Data Protection and Information Commissioner (FDPIC)](https://www.edoeb.admin.ch/). If you live in the EU or EEA, you can also complain to the data protection authority in your own country.
 
