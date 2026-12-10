@@ -3,7 +3,7 @@
 // account as before; replaces the embedded sibforms.com form + reCAPTCHA).
 import Turnstile from "./Turnstile.astro";
 import FormStatus from "./FormStatus.astro";
-import { data, langFromPath, useT } from "../i18n";
+import { data, inline, langFromPath, useT } from "../i18n";
 
 interface Props { title?: string }
 const { title } = Astro.props;
@@ -31,7 +31,7 @@ const here = Astro.url.pathname;
         <input type="text" name="lastName" required maxlength="100" autocomplete="family-name" /></label>
       <label class="check">
         <input type="checkbox" name="consent" value="yes" required />
-        <span>{t.consentLabel}<span class="req">*</span></span>
+        <span><span set:html={inline(t.consentLabel, lang)} /><span class="req">*</span></span>
       </label>
       <small>{t.unsubscribeNote}</small>
       <Turnstile />
@@ -51,6 +51,7 @@ const here = Astro.url.pathname;
   .card b { color: #3c4858; font-size: 15px; font-weight: 700; }
   .card input[type="email"], .card input[type="text"] { border: 1px solid #c0ccd9; border-radius: 3px; background: #fafbfc; margin-top: 6px; }
   .req { color: #ff4949; }
+  .check :global(a) { text-decoration: underline; color: inherit; }
   small { color: #64708a; font-size: 11px; line-height: 1.4; }
   .sub { font: 700 15px Helvetica, Arial, sans-serif; color: #fff; background: #3e4857; border: 0; border-radius: 3px; padding: 10px 16px; cursor: pointer; }
   .sub:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }

@@ -91,6 +91,7 @@ const i18n = {
   <p class="note fx" hidden></p>
   {s.secureNote && <p class="note">{s.secureNote}</p>}
   {s.bankLinkLabel && <p class="note"><a href={lp("/donate-now/#bank-transfer", lang)}>{s.bankLinkLabel}</a></p>}
+  <p class="note" set:html={inline(t("donate.privacy"), lang)} />
   <p class="note" set:html={inline(t("donate.cancelNote"), lang) + (s.manageUrl ? " " + inline(t("donate.changeNote", { url: s.manageUrl }), lang) : "")} />
 </form>
 

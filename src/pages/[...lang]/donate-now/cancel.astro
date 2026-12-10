@@ -38,6 +38,7 @@ const messages = {
         {t("cancel.last4")}
         <input type="text" name="last4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="1234" class="short" />
       </label>
+      <p class="privacy-note" set:html={inline(t("form.privacy"), lang)} />
       <Turnstile />
       <div><button class="btn" type="submit">{t("cancel.button")}</button></div>
     </form>

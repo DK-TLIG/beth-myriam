@@ -2,7 +2,7 @@
   "emailLabel": "Saisissez votre adresse e-mail pour vous abonner",
   "firstNameLabel": "Votre PRÉNOM",
   "lastNameLabel": "Votre NOM",
-  "consentLabel": "J’accepte de recevoir vos newsletters et j’accepte la déclaration de confidentialité.",
+  "consentLabel": "J’accepte de recevoir vos newsletters et j’accepte la [déclaration de confidentialité](/privacy-policy/).",
   "unsubscribeNote": "Vous pouvez vous désabonner à tout moment grâce au lien figurant dans notre newsletter.",
   "buttonLabel": "S’ABONNER",
   "successMessage": "Votre abonnement a bien été enregistré.",

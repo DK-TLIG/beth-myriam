@@ -3,7 +3,7 @@
 // (Main pages → Become a Volunteer).
 import Turnstile from "./Turnstile.astro";
 import FormStatus from "./FormStatus.astro";
-import { langFromPath, lp, useT } from "../i18n";
+import { inline, langFromPath, lp, useT } from "../i18n";
 
 interface Props { placeholder: string; options: string[] }
 const { placeholder, options } = Astro.props;
@@ -29,6 +29,7 @@ const t = useT(lang);
   <label><span class="visually-hidden">{t("ph.email")}</span><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder={t("ph.email")} /></label>
   <label><span class="visually-hidden">{t("ph.subject")}</span><input type="text" name="subject" required maxlength="200" placeholder={t("ph.subject")} /></label>
   <label><span class="visually-hidden">{t("ph.message")}</span><textarea name="message" required maxlength="10000" rows="5" placeholder={t("ph.message")}></textarea></label>
+  <p class="privacy-note" set:html={inline(t("form.privacy"), lang)} />
   <Turnstile />
   <div><button class="btn" type="submit">{t("form.sendNow")}</button></div>
 </form>

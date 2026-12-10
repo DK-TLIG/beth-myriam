@@ -2,7 +2,7 @@
   "emailLabel": "Enter your email address to subscribe",
   "firstNameLabel": "Enter your FIRSTNAME",
   "lastNameLabel": "Enter your LASTNAME",
-  "consentLabel": "I agree to receive your newsletters and accept the data privacy statement.",
+  "consentLabel": "I agree to receive your newsletters and accept the [data privacy statement](/privacy-policy/).",
   "unsubscribeNote": "You may unsubscribe at any time using the link in our newsletter.",
   "buttonLabel": "SUBSCRIBE",
   "successMessage": "Your subscription has been successful.",
