@@ -8,16 +8,20 @@ This policy explains what personal data we collect on bethmyriam.org, why we col
 
 ## Who we are
 
-The data controller is:
+Beth Myriam is run by a Swiss foundation. The data controller is:
 
-**[Organisation name]**\
+**Foundation for True Life in God, Beth Myriam Fund**\
 [Street and number]\
-[Postcode and city]\
-[Country]\
-Registration number (CVR): [number]\
+[Postcode] Geneva\
+Switzerland\
+Company identification number (UID): [CHE-xxx.xxx.xxx]\
 Email: [privacy contact email]
 
 We are not required to appoint a data protection officer. For anything about your personal data, write to [privacy contact email].
+
+**Which law applies.** As a foundation in Switzerland, we follow the Swiss Federal Act on Data Protection (FADP). Because we also receive donations from people in the European Union and the European Economic Area, we follow the EU General Data Protection Regulation (GDPR) for them. The legal bases below refer to the GDPR.
+
+**Our representative in the EU** (GDPR article 27): [Name of representative], [address in an EU country], [email]. People in the EU can also contact our representative about their data.
 
 ## What we collect and why
 
@@ -27,7 +31,7 @@ When you donate, you are sent to Stripe's secure payment page. Stripe collects y
 
 We use this to process your gift, to send you a receipt, to run your monthly donation if you choose one, and to keep the accounts we are required to keep by law.
 
-Legal basis: carrying out your donation (GDPR article 6(1)(b)) and our bookkeeping obligations (article 6(1)(c)).
+Legal basis: carrying out your donation (GDPR article 6(1)(b)) and our legal obligation to keep accounts under Swiss law (article 6(1)(c)).
 
 ### Cancelling or changing a monthly donation
 
@@ -55,7 +59,7 @@ Legal basis: our legitimate interest in a secure, working website (article 6(1)(
 
 ## A gift can say something about your faith
 
-Beth Myriam is a Christian charity, so the fact that you support us may reveal something about your religious beliefs. The GDPR gives this extra protection. We process it as a not-for-profit body with a religious aim, only about people who support us (article 9(2)(d)), and we never share it outside our organisation without your consent.
+Beth Myriam is a Christian charity, so the fact that you support us may reveal something about your religious beliefs. Both Swiss law and the GDPR give this extra protection as sensitive data. We process it as a not-for-profit foundation with a religious aim, only about people who support us (GDPR article 9(2)(d)), and we never share it outside our organisation without your consent.
 
 ## Who helps us
 
@@ -66,11 +70,11 @@ We use these service providers. They process your data on our behalf and under d
 - **Cloudflare** (USA and EU): hosting of this website and the spam check on our forms.
 - **Vimeo** (USA): the video on our home page. Vimeo is only contacted when you press play, and the player is loaded with tracking switched off.
 
-When data goes to the USA, the transfer is covered by the EU–US Data Privacy Framework and the European Commission's standard contractual clauses.
+Switzerland is recognised by the EU as having an adequate level of data protection, so data can flow between the EU and us without extra safeguards. When data goes to the USA, the transfer is covered by the Swiss–US and EU–US Data Privacy Frameworks and by standard contractual clauses.
 
 ## How long we keep your data
 
-- **Donations:** 5 years from the end of the financial year, as Danish bookkeeping law requires.
+- **Donations:** 10 years from the end of the financial year, as Swiss law requires for accounting records (Code of Obligations, article 958f).
 - **Messages from the contact and volunteer forms:** as long as we need them to handle your request, and at most [2 years].
 - **Newsletter:** until you unsubscribe.
 
@@ -97,7 +101,7 @@ You have the right to:
 
 To use any of these rights, write to [privacy contact email]. We answer within one month.
 
-If you think we handle your data wrongly, you can complain to the Danish Data Protection Agency, [Datatilsynet](https://www.datatilsynet.dk/), or to the data protection authority in your own country.
+If you think we handle your data wrongly, you can complain to the Swiss [Federal Data Protection and Information Commissioner (FDPIC)](https://www.edoeb.admin.ch/). If you live in the EU or EEA, you can also complain to the data protection authority in your own country.
 
 ## Changes to this policy
 
