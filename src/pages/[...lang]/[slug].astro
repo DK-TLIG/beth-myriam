@@ -7,7 +7,7 @@ import PageHero from "../../components/PageHero.astro";
 import StatsBand from "../../components/StatsBand.astro";
 import { dims } from "../../lib/images";
 import { entries, mainPage, type Localized } from "../../lib/content";
-import { DEFAULT_LANG, INTL, LOCALES, langFromPath, lp, useT } from "../../i18n";
+import { DEFAULT_LANG, INTL, LOCALES, data, langFromPath, lp, useT } from "../../i18n";
 
 export async function getStaticPaths() {
   const paths = [];
@@ -45,8 +45,10 @@ const shownLang = item.translated ? lang : DEFAULT_LANG;
 const heroTitle = kind === "location" ? d.cardTitle : d.title;
 const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day: "numeric", month: "long", year: "numeric" }) : "";
 // The newsletter welcome page (double opt-in landing) borrows the children
-// photos and the "Feeding the poor." band from About Us, so both stay in step.
+// photos and the "Feeding the poor." band from About Us, with the four
+// numbers from the home page, so everything stays in step with Sveltia.
 const welcome = d.slug === "newsletter-welcome" ? (await mainPage("about-us", lang)).data : null;
+const welcomeStats = welcome ? data<any>("home", lang).stats?.items ?? welcome.bannerStats ?? [] : [];
 const volunteerBtn = welcome?.buttons?.find((b: any) => b.url?.includes("become-a-volunteer"));
 const crumbs =
   kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
@@ -97,7 +99,7 @@ const crumbs =
 
   {welcome && (
     <>
-      <StatsBand image={welcome.bannerImage} icon={welcome.bannerIcon} title={welcome.bannerTitle} items={welcome.bannerStats ?? []} />
+      <StatsBand image={welcome.bannerImage} icon={welcome.bannerIcon} title={welcome.bannerTitle} items={welcomeStats} />
       {volunteerBtn && <div class="container cta"><a class="btn" href={lp(volunteerBtn.url, lang)}>{volunteerBtn.label}</a></div>}
     </>
   )}
