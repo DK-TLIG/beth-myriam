@@ -2,41 +2,9 @@
 title: Bienvenue dans notre newsletter
 slug: newsletter-welcome
 date: '2019-06-05'
-excerpt: Merci de vous être abonné à la newsletter de Beth Myriam.
+excerpt: "Merci d’avoir confirmé votre abonnement."
 headerImage: /uploads/2017/04/parallax-23.jpg
-description: Merci de vous être abonné à la newsletter de Beth Myriam.
+description: "Merci d’avoir confirmé votre abonnement."
 wpId: 1894
 ---
-![](/uploads/2019/06/Sangita-Tamang-Godawari-Slum-Kathmandu-Nepal.jpg)
-
-### SANGITA TAMANG
-
-![](/uploads/2019/06/Ganga-Sunuwar-and-Jamuna-Sunuwar-Godawari-Slum-Kathmandu-Nepal.jpg)
-
-### GANGA SUNUWAR et JAMUNA SUNUWAR
-
-![](/uploads/2019/06/BUDDHA-TAMANG-3.png)
-
-### BUDDHA TAMANG
-
-![](/uploads/2017/04/icon-charity-white-1.png)
-
-# **Nourrir les pauvres.**
-
-# 18
-
-PAYS
-
-# 24
-
-CENTRES
-
-# 68
-
-BÉNÉVOLES
-
-# 18
-
-ANS
-
-[DEVENIR BÉNÉVOLE](/become-a-volunteer/)
+Merci d’avoir confirmé votre abonnement. Vous recevrez désormais notre newsletter avec des nouvelles des maisons Beth Myriam dans le monde, où des bénévoles nourrissent chaque jour des enfants et des familles qui ont faim.

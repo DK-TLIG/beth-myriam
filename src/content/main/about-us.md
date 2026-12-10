@@ -16,9 +16,6 @@ children:
 bannerImage: "/uploads/2017/04/parallax-8-1.jpg"
 bannerIcon: "/uploads/2017/04/icon-charity-white-1.png"
 bannerTitle: "Feeding the poor."
-bannerStats:
-  - { value: 20, label: "COUNTRIES" }
-  - { value: 33, label: "CENTERS" }
 buttons:
   - { label: "TRUE LIFE IN GOD WEBSITE", url: "http://www.tlig.org" }
   - { label: "BECOME A VOLUNTEER", url: "/become-a-volunteer/" }
