@@ -10,7 +10,6 @@ featuredImage: "/uploads/2020/02/BM-Boca-Raton-1.jpg"
 cardImage: "/uploads/2020/02/BM-Boca-Raton-1-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "The Beth Myriam in Boca Raton originated in May 2019 by Isabel Santos, who began buying food and feeding the poor and needy in the streets."
-wpId: 8121
 ---
 **A New Beth Myrian in Boca Raton in Florida**
 

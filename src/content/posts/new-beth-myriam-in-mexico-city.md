@@ -5,7 +5,6 @@ date: "2020-06-20"
 excerpt: "Beth Myriam Mexico City in Mexico Julietta Mena and Hilda Farah are responsible for the Beth Myriam, which started as far back as in 2006. They are supported by a prayer group of 810 members and around 25 volunteers,…"
 headerImage: "/uploads/2020/06/Unknown.jpeg"
 description: "Beth Myriam Mexico City in Mexico Julietta Mena and Hilda Farah are responsible for the Beth Myriam, which started as far back as in 2006. They are…"
-wpId: 9273
 ---
 **Beth Myriam Mexico City in Mexico**
 

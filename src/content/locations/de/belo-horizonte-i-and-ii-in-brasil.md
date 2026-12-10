@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Belo-Horisonte-II.jpg
 cardImage: /uploads/2019/03/BM-Belo-Horisonte-II-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Die erste BM in Belo Horizonte wurde 2003 eröffnet, die zweite 2007. Ihre Hauptaufgabe ist es, von Montag bis Freitag täglich Mahlzeiten auszugeben. Es…
-wpId: 1806
 ---
 Die erste BM in Belo Horizonte wurde 2003 eröffnet, die zweite 2007. Ihre Hauptaufgabe ist es, von Montag bis Freitag täglich Mahlzeiten auszugeben. Es gibt eine nahrhafte, schmackhafte Suppe aus Hülsenfrüchten, Getreide, Brot und Fleisch. Jeden Tag bereiten Freiwillige, die meisten aus der Gemeinschaft selbst, mehr als 500 Mahlzeiten zu. Im Winter erhalten Bedürftige Decken. Zu Weihnachten bekommen die Kinder Geschenke. Die Freiwilligen stellen außerdem Seife her und verkaufen sie, um sich selbst und die BM zu finanzieren.
 

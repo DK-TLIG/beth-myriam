@@ -5,7 +5,6 @@ date: '2020-06-20'
 excerpt: Beth Myriam Mexiko-Stadt in Mexiko. Julietta Mena und Hilda Farah sind für die Beth Myriam verantwortlich, die bereits 2006 begann. Unterstützt werden sie von einer Gebetsgruppe mit 8 bis 10 Mitgliedern und rund 25 Freiwilligen…
 headerImage: /uploads/2020/06/Unknown.jpeg
 description: Beth Myriam Mexiko-Stadt in Mexiko. Julietta Mena und Hilda Farah sind für die Beth Myriam verantwortlich, die bereits 2006 begann. Unterstützt werden sie…
-wpId: 9273
 ---
 **Beth Myriam Mexiko-Stadt in Mexiko**
 

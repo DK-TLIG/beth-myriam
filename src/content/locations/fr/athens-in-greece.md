@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/Beth-Myriam-in-Athens-Greece.jpg
 cardImage: /uploads/2019/03/Beth-Myriam-in-Athens-Greece-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Elle a commencé avec six familles (10 enfants et 6 adultes), signalées par une institution publique comme ayant les besoins les plus urgents. Le nombre de…
-wpId: 1827
 ---
 La Beth Myriam d’Athènes, la capitale de la Grèce, a été créée en 2009. Avec l’aide de la Sainte Mère, des lecteurs des Messages de la Vraie Vie en Dieu et des membres des groupes de prière TLIG ont fondé à Athènes une Beth Myriam d’un genre différent.
 

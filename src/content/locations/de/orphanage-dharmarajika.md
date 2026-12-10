@@ -13,7 +13,6 @@ gallery:
 cardImage: /uploads/2021/02/Dharmarajika-270x203-1.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: 2003 wurde Vassula vom Ehrwürdigen Suddhananda Mahathero, dem Präsidenten des Bangladesh Bouddha Kristi Prachar Sangha, persönlich eingeladen, den „Atisha…
-wpId: 10592
 ---
 2003 wurde Vassula vom Ehrwürdigen Suddhananda Mahathero, dem Präsidenten des Bangladesh Bouddha Kristi Prachar Sangha, persönlich eingeladen, den „Atisha Dipankar & Visuddhananda Peace Gold Award“ entgegenzunehmen – anlässlich des 94. Geburtstags des verstorbenen Präsidenten und Gründers des buddhistischen Klosters. Bei dieser Gelegenheit wurde Vassula eingeladen, das Waisenhaus zu besuchen, das die buddhistischen Mönche seit 1972 betreiben. Das Waisenhaus versorgt Tausende Waisen und mittellose Kinder mit Essen und medizinischer Hilfe. Zwei Monate nach Vassulas Besuch, im April 2003, begann „Wahres Leben in Gott“, dieses Waisenhaus zu unterstützen – um diesen hilflosen Kindern zu helfen, in den kommenden Jahren zu selbstständigen Menschen heranzuwachsen.
 

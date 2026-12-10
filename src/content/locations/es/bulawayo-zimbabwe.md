@@ -9,7 +9,6 @@ excerpt: La Beth Myriam de Zimbabue abrió en octubre de 2023 y es uno de los fr
 featuredImage: /uploads/2023/12/BM_Zimbabwe_Augustin_570x428.jpg
 cardImage: /uploads/2023/12/BM_Zimbabwe_Augustin.jpg
 description: La Beth Myriam de Zimbabue abrió en octubre de 2023 y es uno de los frutos de la peregrinación de la Verdadera Vida en Dios a Egipto en septiembre. El…
-wpId: 62279
 ---
 La Beth Myriam de Zimbabue abrió en octubre de 2023 y es uno de los frutos de la peregrinación de la Verdadera Vida en Dios a Egipto en septiembre.
 

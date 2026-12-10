@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/03/BM-Manila2_1.jpg"
 cardImage: "/uploads/2019/03/BM-Manila2_1-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "One afternoon in May 2005, about 70 squatter children gathered at the basketball court in the center of Manila. TLIG volunteers prepared snacks for them…"
-wpId: 1651
 ---
 One afternoon in May 2005, about 70 squatter children gathered at the basketball court of a compound in Felix Huertas St., in the center of Manila. TLIG volunteers prepared snacks for them and were surprised to discover that they came because someone had told them that they were going to be taught to pray. Since that day up to the present, 30-130 of the children have been coming once a week to be fed, to pray, sing and play. In June 2006, the compound’s owners generously donated the use of a 3-storey unit to the TLIG volunteers to care for the squatter children. It was then that the first Beth Myriam in Manila came to be.
 

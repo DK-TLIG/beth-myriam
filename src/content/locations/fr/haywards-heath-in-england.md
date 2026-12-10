@@ -11,7 +11,6 @@ gallery:
 - /uploads/2024/02/BM-Haywards-Heath-2.jpg
 cardImage: /uploads/2024/02/BM-Haywards-Heath-1-270x202.jpg
 description: La BM de Haywards Heath en Angleterre fonctionne depuis février 2022. Elle accueille environ 26 personnes chaque lundi.
-wpId: 63401
 ---
 La BM de Haywards Heath en Angleterre fonctionne depuis février 2022. Geraldine et Michael Downes en sont responsables, et elle se trouve dans la salle d’une église anglicane. Le curé de la paroisse et les prêtres qui y servent soutiennent le projet et viennent régulièrement à la soupe populaire. La BM sert chaque lundi de la soupe et des fruits à environ 26 personnes. Les personnes qui viennent sont très seules et ont besoin d’une oreille attentive et de soins pleins d’amour. Les bénévoles viennent de l’église.
 

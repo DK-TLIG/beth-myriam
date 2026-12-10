@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/05/BM-Aloshikha-children.jpg
 cardImage: /uploads/2019/05/BM-Aloshikha-children-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Die Beth Myriam Aloshikha in Bangladesch besteht seit 2014 und versorgt 33 Waisenkinder (Straßenkinder) mit Unterkunft, Essen, Kleidung und bei Bedarf…
-wpId: 1770
 ---
 Die Waisenkinder leben auf dem Gelände von Aloshikha. Die Freiwilligen sorgen für alles, was sie zum Leben brauchen, zum Beispiel dreimal täglich für Essen. Es gibt Reis, Dal, Gemüse und manchmal Kartoffeln, Eier, Fisch und Fleisch. Die Kinder gehen regelmäßig zur Schule und bekommen Schuluniformen, Taschen, Bücher, Stifte und anderes Schulmaterial. Außerdem werden sie in unserem Krankenhaus Maria Mother General Hospital behandelt. Wir versorgen sie auch mit Kleidung.
 

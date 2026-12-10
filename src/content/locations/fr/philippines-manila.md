@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Manila2_1.jpg
 cardImage: /uploads/2019/03/BM-Manila2_1-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Un après-midi de mai 2005, environ 70 enfants des bidonvilles se sont rassemblés sur le terrain de basket au centre de Manille. Les bénévoles TLIG leur…
-wpId: 1651
 ---
 Un après-midi de mai 2005, environ 70 enfants des bidonvilles se sont rassemblés sur le terrain de basket d’une résidence de la rue Felix Huertas, au centre de Manille. Les bénévoles TLIG leur ont préparé un goûter et ont été surpris de découvrir qu’ils étaient venus parce que quelqu’un leur avait dit qu’on allait leur apprendre à prier. Depuis ce jour, entre 30 et 130 enfants viennent une fois par semaine pour manger, prier, chanter et jouer. En juin 2006, les propriétaires de la résidence ont généreusement mis à disposition des bénévoles TLIG un bâtiment de trois étages pour prendre soin de ces enfants. C’est ainsi qu’est née la première Beth Myriam de Manille.
 

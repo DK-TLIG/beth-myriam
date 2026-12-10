@@ -20,7 +20,6 @@ const base = {
   description: z.string().optional(), // meta description; falls back to excerpt
   featuredImage: z.string().optional(),
   headerImage: z.string().optional(),
-  wpId: z.number().optional(),
   draft: z.boolean().default(false),
 };
 

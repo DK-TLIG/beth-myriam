@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/03/BM-Propatria-Venezuela.jpg"
 cardImage: "/uploads/2019/03/BM-Propatria-Venezuela-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Benito Prieto runs the BM in Propatria together with only 4 volunteers. For the past 15 years the BM has offered food, medicine and clothes to 400 people…"
-wpId: 1805
 ---
 The Propatria BM is situated in the center of Caracas, the capital of Venezuela. This Beth Myriam has been active for many years now and is supported by the True Life in God Association of Venezuela and its TLIG Prayer Groups. Twenty TLIG volunteers are available, rotating their time to help. The Beth Myriam feeds, gives reading and writing lessons for adults and children, bathes its guests and gives them clean clothes. 350 meals are served daily from Monday to Friday. Medical assistance is given to about 40 persons daily, medical supplies are donated by the employees of the U.S. Embassy in Caracas.
 

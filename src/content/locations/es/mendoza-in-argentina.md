@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Argentina-Mendoza.jpg
 cardImage: /uploads/2019/03/BM-Argentina-Mendoza-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Se fundó en 2006 por iniciativa de Juanita, que la instaló en su propia casa. Junto con su marido Carlos y sus tres hijas adolescentes daba de comer a…
-wpId: 1798
 ---
 La Beth Myriam de Mendoza fue la primera de Argentina. Juanita, su marido Carlos y sus tres hijas adolescentes servían comida a personas mayores y a unos 40 niños de la zona; además los bañaban en su propio baño, porque muchos de los niños no tenían agua en las villas donde viven. Las necesidades de la zona son muchas, ya que el índice de pobreza en Argentina es muy alto.
 

@@ -6,7 +6,6 @@ excerpt: Gracias por pensar en apoyar la labor de Beth Myriam. Los necesitados p
 featuredImage: /uploads/2017/04/blog-2-2.jpg
 headerImage: /uploads/2017/04/parallax-7-1.jpg
 description: Gracias por pensar en apoyar la labor de Beth Myriam. Los necesitados pasan hambre y necesitan recibir comida cada día. Nuestros voluntarios dan lo mejor…
-wpId: 226
 ---
 Gracias por pensar en apoyar la labor de Beth Myriam. Los necesitados pasan hambre y necesitan recibir comida cada día. Nuestros voluntarios dan lo mejor de sí, con su tiempo y su entrega. Gracias por ayudarles.
 

@@ -10,7 +10,6 @@ featuredImage: /uploads/2025/05/BM-Calbayog.jpg
 cardImage: /uploads/2025/05/BM-Calbayog-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam de Calbayog abrió en 2011 y la dirige un grupo de mujeres laicas consagradas, la Sociedad de Servidoras de la BM, que trabajan juntas como…
-wpId: 1774
 ---
 La Beth Myriam de Calbayog abrió en 2011 y la dirige un grupo de mujeres laicas consagradas, la Sociedad de Servidoras de la BM, que trabajan juntas como apóstoles de la Verdadera Vida en Dios y llevan una vida consagrada. La Beth Myriam es su apostolado. La fundó el padre Julio O. Gaddi Jr, que es su director espiritual, y la hermana Fe es la responsable. Sirven a la gente de la zona de varias maneras.
 

@@ -10,7 +10,6 @@ featuredImage: /uploads/2020/02/BM-Boca-Raton-1.jpg
 cardImage: /uploads/2020/02/BM-Boca-Raton-1-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam de Boca Raton est née en mai 2019 grâce à Isabel Santos, qui a commencé à acheter de la nourriture et à nourrir les pauvres et les…
-wpId: 8121
 ---
 **Une nouvelle Beth Myriam à Boca Raton en Floride**
 

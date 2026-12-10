@@ -12,7 +12,6 @@ gallery:
 cardImage: "/uploads/2019/03/BM-Tokyo-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "the Beth Myriam feed 60-100 people every Tuesday for lunch in a community hall in Shibuya, where they are served a healthy meal of Hayashi rice (hashed…"
-wpId: 1792
 ---
 Beth Myriam Food Delivery Service for children, Tokyo Japan
 

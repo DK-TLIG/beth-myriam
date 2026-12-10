@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/05/BM-Aloshikha-children.jpg
 cardImage: /uploads/2019/05/BM-Aloshikha-children-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam d’Aloshikha au Bangladesh fonctionne depuis 2014 et accueille 33 orphelins (enfants des rues) en leur offrant un toit, de la nourriture,…
-wpId: 1770
 ---
 Les orphelins vivent dans l’enceinte d’Aloshikha. Les bénévoles répondent à tous leurs besoins essentiels, comme la nourriture, trois fois par jour. On leur sert du riz, du dal, des légumes et parfois des pommes de terre, des œufs, du poisson et de la viande. Ils vont régulièrement à l’école et reçoivent uniformes, cartables, livres, stylos et autres fournitures scolaires. Ils sont aussi soignés dans notre hôpital Maria Mother General Hospital. Nous leur fournissons également des vêtements.
 

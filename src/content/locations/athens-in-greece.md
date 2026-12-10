@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/03/Beth-Myriam-in-Athens-Greece.jpg"
 cardImage: "/uploads/2019/03/Beth-Myriam-in-Athens-Greece-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Started with six families (10 children and 6 adults) with information from a public institution for those with most urgent needs. The number of families…"
-wpId: 1827
 ---
 The Beth Myriam in Athens, the Capital of Greece was set up in 2009. With the help of the Blessed Mother readers of the TLIG Messages and members of the TLIG prayer groups have established a different kind of Beth Myriam in Athens.
 

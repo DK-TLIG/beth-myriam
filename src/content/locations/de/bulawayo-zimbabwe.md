@@ -9,7 +9,6 @@ excerpt: Die Beth Myriam in Simbabwe wurde im Oktober 2023 eröffnet und ist ein
 featuredImage: /uploads/2023/12/BM_Zimbabwe_Augustin_570x428.jpg
 cardImage: /uploads/2023/12/BM_Zimbabwe_Augustin.jpg
 description: Die Beth Myriam in Simbabwe wurde im Oktober 2023 eröffnet und ist eine der Früchte der Pilgerreise von „Wahres Leben in Gott“ nach Ägypten im…
-wpId: 62279
 ---
 Die Beth Myriam in Simbabwe wurde im Oktober 2023 eröffnet und ist eine der Früchte der Pilgerreise von „Wahres Leben in Gott“ nach Ägypten im September.
 

@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/Beth-Myriam-in-Homs-Syria.jpg
 cardImage: /uploads/2019/03/Beth-Myriam-in-Homs-Syria-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: De todas las Beth Myriams del mundo, la de Homs en Siria tiene una de las misiones más duras. Esta Beth Myriam empezó en el verano de 2011 ofreciendo…
-wpId: 1794
 ---
 De todas las Beth Myriams del mundo, la de Homs en Siria tiene una de las misiones más duras. Esta Beth Myriam empezó en el verano de 2011 ofreciendo alimentos y ayuda a familias pobres. Al principio, la Beth Myriam daba alimentos a las familias cada mes. También ofrecía material escolar para los niños, ropa de invierno y medicinas a quienes las necesitaban.
 

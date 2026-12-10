@@ -6,7 +6,6 @@ excerpt: Merci d’envisager de soutenir l’œuvre de Beth Myriam. Les nécessi
 featuredImage: /uploads/2017/04/blog-2-2.jpg
 headerImage: /uploads/2017/04/parallax-7-1.jpg
 description: Merci d’envisager de soutenir l’œuvre de Beth Myriam. Les nécessiteux ont faim et doivent recevoir de la nourriture chaque jour. Nos bénévoles font de…
-wpId: 226
 ---
 Merci d’envisager de soutenir l’œuvre de Beth Myriam. Les nécessiteux ont faim et doivent recevoir de la nourriture chaque jour. Nos bénévoles font de leur mieux en donnant leur temps et leur dévouement. Merci de les aider.
 

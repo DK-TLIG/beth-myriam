@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/05/BM-Aloshikha-children.jpg"
 cardImage: "/uploads/2019/05/BM-Aloshikha-children-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "The Beth Myriam Aloshikha in Bangladesh has been running since 2014 and serves 33 orphans (street children) with shelter, food, clothes and medical…"
-wpId: 1770
 ---
 The orphans live in the Aloshikha compound. They volunteers provide them with every basic need they have like food every day three times a day. They are served rice, dal, vegetables, and sometimes potatoes, eggs, fish and meat. They go to school regularly and are given uniforms, bags, books, pens and other school materials. Also they are getting treatment in our Maria Mother General Hospital. We also provide them with clothes.
 

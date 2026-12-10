@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/06/BM-Bugumbwa-in-Uganda.jpg
 cardImage: /uploads/2019/06/BM-Bugumbwa-in-Uganda-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Cinco días a la semana se sirve a los niños desayuno y almuerzo. Una vez por semana viene una enfermera a comprobar que todos los niños están bien. Todo…
-wpId: 1816
 ---
 Bundibugyo es un distrito del oeste de Uganda situado al pie de los montes Rwenzori, a unos 400 km de Kampala, la capital. Limita al oeste y al norte con la República Democrática del Congo (RDC). Bundibugyo lleva muchos años expuesto a la violencia y a la inestabilidad, y decenas de miles de civiles han sido desplazados. La guerra y la violencia de la RDC se han extendido a Bundibugyo y han devastado la región, dejando a muchas familias sin trabajo, sin ingresos básicos y sin ningún apoyo económico. Las comunidades de la frontera sufren todavía hoy incursiones y enfrentamientos ocasionales entre una facción rebelde y el ejército. La ciudad de Bundibugyo fue además el epicentro del brote de ébola de 2007.
 

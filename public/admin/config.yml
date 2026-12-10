@@ -77,7 +77,6 @@ _shared:
   featuredImage: &featuredImage { name: featuredImage, label: Featured image, widget: image, required: false, i18n: duplicate }
   headerImage: &headerImage { name: headerImage, label: Header image (photo behind the title), widget: image, required: false, i18n: duplicate }
   draft: &draft { name: draft, label: Draft (hidden from the site), widget: boolean, default: false, required: false, i18n: duplicate }
-  wpId: &wpId { name: wpId, label: WordPress ID, widget: hidden, i18n: duplicate }
   body: &body { name: body, label: Text, widget: markdown, i18n: true }
 
 collections:
@@ -94,7 +93,7 @@ collections:
     identifier_field: title
     summary: "{{title}} – {{date}} {{locales}}"
     sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
-    fields: [*title, *slug, *date, *excerpt, *featuredImage, *headerImage, *description, *draft, *wpId, *body]
+    fields: [*title, *slug, *date, *excerpt, *featuredImage, *headerImage, *description, *draft, *body]
 
   - name: locations
     label: Locations (Beth Myriams)
@@ -137,7 +136,6 @@ collections:
       - *date
       - *description
       - *draft
-      - *wpId
       - *body
 
   - name: pages
@@ -150,7 +148,7 @@ collections:
     create: true
     slug: "{{fields.slug}}"
     identifier_field: title
-    fields: [*title, *slug, *headerImage, *excerpt, *description, *date, *draft, *wpId, *body]
+    fields: [*title, *slug, *headerImage, *excerpt, *description, *date, *draft, *body]
 
   # ------------------------------------------------------------ main pages
   # Text fields are translated per language; images, numbers and links are

@@ -10,7 +10,6 @@ featuredImage: "/uploads/2020/06/Unknown-2.jpeg"
 cardImage: "/uploads/2020/06/Unknown-2-270x202.jpeg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Julietta Mena and Hilda Farah are responsible for the Beth Myriam, which started as far back as in 2006. They are supported by a prayer group of 8-10…"
-wpId: 9340
 ---
 **Beth Myriam Mexico City in Mexico**
 

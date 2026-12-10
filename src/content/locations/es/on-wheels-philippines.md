@@ -12,7 +12,6 @@ headerImage: /uploads/2017/04/parallax-30-1.jpg
 date: 2019-06-03
 description: Una vez por semana se llevan 250 comidas a los pobres de 8 aldeas y a la cárcel local. Los voluntarios tienen que desplazarse en coche para llegar hasta…
 draft: false
-wpId: 1793
 ---
 
 Voluntarios de TLIG de Tuao, en el norte de Filipinas, viajan a aldeas tribales remotas de las montañas, donde viven de verdad los más pobres de los pobres. Llevan a los aldeanos comida, ropa y atención médica gratuita, y forman grupos de oración de TLIG. Una vez por semana se llevan 250 comidas a los pobres de 8 aldeas y a la cárcel local. Los voluntarios tienen que desplazarse en coche para llegar hasta los pobres, y por eso llaman a su Beth Myriam la «Beth Myriam on Wheels» (Beth Myriam sobre ruedas). A veces, en la temporada de tifones, cuando se caen los puentes, los voluntarios tienen que cruzar ríos en barca para llegar a algunas aldeas.
