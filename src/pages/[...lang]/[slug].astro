@@ -4,8 +4,9 @@
 // A page without a translation shows the English text with a notice.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
+import StatsBand from "../../components/StatsBand.astro";
 import { dims } from "../../lib/images";
-import { entries, type Localized } from "../../lib/content";
+import { entries, mainPage, type Localized } from "../../lib/content";
 import { DEFAULT_LANG, INTL, LOCALES, langFromPath, lp, useT } from "../../i18n";
 
 export async function getStaticPaths() {
@@ -43,6 +44,10 @@ const d = item.data;
 const shownLang = item.translated ? lang : DEFAULT_LANG;
 const heroTitle = kind === "location" ? d.cardTitle : d.title;
 const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day: "numeric", month: "long", year: "numeric" }) : "";
+// The newsletter welcome page (double opt-in landing) borrows the children
+// photos and the "Feeding the poor." band from About Us, so both stay in step.
+const welcome = d.slug === "newsletter-welcome" ? (await mainPage("about-us", lang)).data : null;
+const volunteerBtn = welcome?.buttons?.find((b: any) => b.url?.includes("become-a-volunteer"));
 const crumbs =
   kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
 ---
@@ -74,13 +79,28 @@ const crumbs =
     ) : (
       <>
         {kind === "post" && d.featuredImage && <img class="lead post-img" src={d.featuredImage} alt="" {...dims(d.featuredImage)} />}
-        <div class="prose" set:html={item.html} />
+        <div class="prose" class:list={{ welcome: welcome }} set:html={item.html} />
       </>
+    )}
+
+    {welcome?.children?.length && (
+      <ul class="children">
+        {welcome.children.map((c: any) => (
+          <li><img src={c.image} alt="" {...dims(c.image)} loading="lazy" decoding="async" /><span>{c.name}</span></li>
+        ))}
+      </ul>
     )}
 
     {kind === "location" && <p class="back"><a class="btn btn-green" href={lp("/locations/", lang)} data-back>{t("back.locations")}</a></p>}
     {kind === "post" && <p class="back"><a class="btn btn-dark" href={lp("/blog/", lang)} data-back>{t("back.blog")}</a></p>}
   </div>
+
+  {welcome && (
+    <>
+      <StatsBand image={welcome.bannerImage} icon={welcome.bannerIcon} title={welcome.bannerTitle} items={welcome.bannerStats ?? []} />
+      {volunteerBtn && <div class="container cta"><a class="btn" href={lp(volunteerBtn.url, lang)}>{volunteerBtn.label}</a></div>}
+    </>
+  )}
 </BaseLayout>
 
 <script>
@@ -108,5 +128,11 @@ const crumbs =
   .lead { width: 100%; max-width: 560px; height: auto; }
   .post-img { margin-bottom: 30px; }
   .back { text-align: right; margin-top: 30px; }
+  .prose.welcome { font-size: 18px; line-height: 1.6; max-width: 760px; }
+  .children { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+  .children li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .children img { width: 100%; height: 100%; object-fit: cover; }
+  .children span { position: absolute; inset: auto 0 22px; text-align: center; color: #fff; font-size: 17px; font-weight: 500; padding: 0 12px; text-shadow: 0 0 8px rgba(0,0,0,.6); }
+  .cta { display: flex; justify-content: center; padding-top: 50px; padding-bottom: 60px; }
   @media (max-width: 800px) { .location { grid-template-columns: 1fr; } }
 </style>
