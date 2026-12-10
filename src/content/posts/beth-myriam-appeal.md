@@ -20,8 +20,8 @@ excerpt: |-
 
   Heidi Sophia Kyhl 
   International Beth Myriam Coordinator
-featuredImage: ''
-headerImage: ''
+featuredImage: /uploads/bm-map-2023.webp
+headerImage: /uploads/image001.webp
 description: ''
 draft: false
 ---
