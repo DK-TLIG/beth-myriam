@@ -31,8 +31,8 @@ If your donation page isn't at `/donate`, change `DONATE_PATH` and
    add `STRIPE_SECRET_KEY` as an *encrypted* secret (Production; use a
    `sk_test_` key for Preview). Redeploy.
 3. **Payment methods:** Stripe → Settings → Payment methods. Turn on
-   MobilePay, Apple Pay / Google Pay. Stripe only shows a method where it
-   supports the mode, so MobilePay may appear for one-off gifts only.
+   Apple Pay / Google Pay. Stripe only shows a method where it supports the
+   mode (one-off or monthly).
 4. **Receipts:** Stripe → Settings → Customer emails → turn on emails for
    successful payments (and for subscriptions/renewals).
 5. **Let donors cancel:** Stripe → Settings → Billing → Customer portal →

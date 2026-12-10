@@ -79,7 +79,7 @@
     "cancel.last4": "4 derniers chiffres de votre carte",
     "cancel.button": "Annuler mon don mensuel",
     "cancel.manage": "Vous souhaitez plutôt changer le montant ou la carte ? [Gérer votre don]({url}).",
-    "cancel.contact": "Vous avez payé avec MobilePay ou PayPal, ou vous ne vous souvenez plus des détails ? [Écrivez-nous](/contact/?form=contact-form&status=cancel#contact-form) et nous l’annulerons pour vous.",
+    "cancel.contact": "Vous avez payé avec PayPal, ou vous ne vous souvenez plus des détails ? [Écrivez-nous](/contact/?form=contact-form&status=cancel#contact-form) et nous l’annulerons pour vous.",
     "cancel.status.cancelled": "Votre don mensuel a été annulé. Vous ne serez plus débité. Merci pour votre soutien !",
     "cancel.status.notfound": "Nous n’avons trouvé aucun don mensuel actif avec cette adresse e-mail et cette carte. Vérifiez que vous avez utilisé l’adresse e-mail de votre don et la carte ou le compte qui le paie, ou écrivez-nous et nous l’annulerons pour vous.",
     "cancel.status.invalid": "Veuillez saisir votre adresse e-mail et les 4 derniers chiffres de votre carte.",

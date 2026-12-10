@@ -79,7 +79,7 @@
     "cancel.last4": "Letzte 4 Ziffern Ihrer Karte",
     "cancel.button": "Meine monatliche Spende kündigen",
     "cancel.manage": "Möchten Sie stattdessen den Betrag oder die Karte ändern? [Spende verwalten]({url}).",
-    "cancel.contact": "Mit MobilePay oder PayPal bezahlt, oder Sie erinnern sich nicht an die Angaben? [Schreiben Sie uns](/contact/?form=contact-form&status=cancel#contact-form), und wir kündigen die Spende für Sie.",
+    "cancel.contact": "Mit PayPal bezahlt, oder Sie erinnern sich nicht an die Angaben? [Schreiben Sie uns](/contact/?form=contact-form&status=cancel#contact-form), und wir kündigen die Spende für Sie.",
     "cancel.status.cancelled": "Ihre monatliche Spende wurde gekündigt. Es wird nichts mehr abgebucht. Danke für Ihre Unterstützung!",
     "cancel.status.notfound": "Wir haben keine aktive monatliche Spende mit dieser E-Mail-Adresse und Karte gefunden. Prüfen Sie, ob Sie die E-Mail-Adresse Ihrer Spende und die Karte bzw. das Konto, mit dem sie bezahlt wird, verwendet haben, oder schreiben Sie uns, und wir kündigen sie für Sie.",
     "cancel.status.invalid": "Bitte geben Sie Ihre E-Mail-Adresse und die letzten 4 Ziffern Ihrer Karte ein.",

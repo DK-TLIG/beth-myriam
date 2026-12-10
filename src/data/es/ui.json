@@ -79,7 +79,7 @@
     "cancel.last4": "4 últimos dígitos de tu tarjeta",
     "cancel.button": "Cancelar mi donativo mensual",
     "cancel.manage": "¿Prefieres cambiar la cantidad o la tarjeta? [Gestionar tu donativo]({url}).",
-    "cancel.contact": "¿Pagaste con MobilePay o PayPal, o no recuerdas los datos? [Escríbenos](/contact/?form=contact-form&status=cancel#contact-form) y lo cancelaremos por ti.",
+    "cancel.contact": "¿Pagaste con PayPal o no recuerdas los datos? [Escríbenos](/contact/?form=contact-form&status=cancel#contact-form) y lo cancelaremos por ti.",
     "cancel.status.cancelled": "Tu donativo mensual se ha cancelado. No se te volverá a cobrar. ¡Gracias por tu apoyo!",
     "cancel.status.notfound": "No hemos encontrado ningún donativo mensual activo con ese correo electrónico y esa tarjeta. Comprueba que has usado el correo electrónico con el que donaste y la tarjeta o cuenta que paga el donativo, o escríbenos y lo cancelaremos por ti.",
     "cancel.status.invalid": "Introduce tu correo electrónico y los 4 últimos dígitos de tu tarjeta.",
