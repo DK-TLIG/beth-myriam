@@ -1,9 +1,13 @@
 ---
-title: "Privacy policy"
-slug: "privacy-policy"
-date: "2026-12-10"
-description: "How Beth Myriam handles your personal data when you donate, write to us, volunteer or subscribe to our newsletter."
+title: Privacy policy
+slug: privacy-policy
+headerImage: ''
+excerpt: ''
+description: How Beth Myriam handles your personal data when you donate, write to us, volunteer or subscribe to our newsletter.
+date: 2026-12-10
+draft: false
 ---
+
 This policy explains what personal data we collect on bethmyriam.org, why we collect it, who helps us process it and what your rights are. We collect as little as we can, and we never sell your data.
 
 ## Who we are
@@ -11,11 +15,11 @@ This policy explains what personal data we collect on bethmyriam.org, why we col
 Beth Myriam is run by a Swiss foundation. The data controller is:
 
 **Foundation for True Life in God, Beth Myriam Fund**\
-[Street and number]\
-[Postcode] Geneva\
+90 Route de Vandoeuvres\
+CH-1253 Geneva\
 Switzerland\
-Company identification number (UID): [CHE-xxx.xxx.xxx]\
-Email: [privacy contact email]
+Company identification number (UID): CHE-114.122.934\
+Email: [foundation@tlig.org](foundation@tlig.org)
 
 We are not required to appoint a data protection officer. For anything about your personal data, write to [privacy contact email].
 
