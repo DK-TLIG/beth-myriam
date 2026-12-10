@@ -136,7 +136,9 @@ node scripts/check-urls.mjs         # with preview running: every old URL resolv
 
 The Turnstile **site key** is public; editors set it in Sveltia → Settings → Site
 (the repo ships Cloudflare's always-pass test key). Add both the `*.pages.dev`
-host and `www.bethmyriam.org` to the widget's hostnames.
+host and `bethmyriam.org` to the widget's hostnames. (`www.bethmyriam.org` is
+redirected to `bethmyriam.org` by a Cloudflare Redirect Rule; keep its proxied
+DNS record.)
 
 ## Donations (Stripe)
 
@@ -204,7 +206,7 @@ errors on the sign-in screen.
   settings; keep it in a password manager). The wizard creates the first admin
   and a GitHub App. Install the app on this repository only.
 - Add people under `/admin/` → Administration. Give editors the *editor* role.
-  Allowed domains: `www.bethmyriam.org`, the `*.pages.dev` host, and
+  Allowed domains: `bethmyriam.org`, the `*.pages.dev` host, and
   `localhost` for local testing.
 - Keep two-factor login on for the Cloudflare and GitHub accounts. Protect
   `main` with a ruleset that blocks force pushes and deletion, and don't put

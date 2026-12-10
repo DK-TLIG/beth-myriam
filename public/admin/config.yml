@@ -1,5 +1,5 @@
 # Sveltia CMS configuration — https://github.com/sveltia/sveltia-cms
-# Editors open https://www.bethmyriam.org/admin/ and sign in with the username
+# Editors open https://bethmyriam.org/admin/ and sign in with the username
 # and password an admin gave them (Sveltia CMS Additions, no GitHub account
 # needed). Every save is a commit; Cloudflare Pages rebuilds the site.
 
@@ -18,8 +18,8 @@ backend:
     uploadMedia: "Upload “{{path}}”"
     deleteMedia: "Delete “{{path}}”"
 
-site_url: https://www.bethmyriam.org
-display_url: https://www.bethmyriam.org
+site_url: https://bethmyriam.org
+display_url: https://bethmyriam.org
 logo:
   src: /uploads/2019/06/cropped-favicon-32x32-180x180.png
 
