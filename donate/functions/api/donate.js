@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
   p.set("success_url", `${origin}${THANKS_PATH}?session_id={CHECKOUT_SESSION_ID}`);
   p.set("cancel_url", `${origin}${DONATE_PATH}`);
   // No payment_method_types: Stripe shows whatever you enable in the
-  // dashboard (cards, MobilePay, Apple Pay, ...) when it supports the mode.
+  // dashboard (cards, Apple Pay, Google Pay, ...) when it supports the mode.
 
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",

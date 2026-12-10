@@ -83,7 +83,7 @@
     "cancel.last4": "Last 4 digits of your card",
     "cancel.button": "Cancel my monthly donation",
     "cancel.manage": "Want to change the amount or card instead? [Manage your donation]({url}).",
-    "cancel.contact": "Paid with MobilePay or PayPal, or can't remember the details? [Write to us](/contact/?form=contact-form&status=cancel#contact-form) and we'll cancel it for you.",
+    "cancel.contact": "Paid with PayPal, or can't remember the details? [Write to us](/contact/?form=contact-form&status=cancel#contact-form) and we'll cancel it for you.",
     "cancel.status.cancelled": "Your monthly donation has been cancelled. You will not be charged again. Thank you for your support!",
     "cancel.status.notfound": "We couldn't find an active monthly donation with that email address and card. Check that you used the email address you donated with, and the card or account that pays the donation, or write to us and we'll cancel it for you.",
     "cancel.status.invalid": "Please enter your email address and the last 4 digits of your card.",
