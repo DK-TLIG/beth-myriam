@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Propatria-Venezuela.jpg
 cardImage: /uploads/2019/03/BM-Propatria-Venezuela-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Benito Prieto dirige la BM de Propatria con solo 4 voluntarios. Desde hace 15 años la BM ofrece comida, medicinas y ropa a 400 personas todos los días…
-wpId: 1805
 ---
 La BM de Propatria está en el centro de Caracas, la capital de Venezuela. Esta Beth Myriam lleva muchos años en funcionamiento y cuenta con el apoyo de la Asociación de la Verdadera Vida en Dios de Venezuela y sus grupos de oración de TLIG. Veinte voluntarios de TLIG se turnan para ayudar. La Beth Myriam da de comer a sus huéspedes, ofrece clases de lectura y escritura a adultos y niños, les permite asearse y les da ropa limpia. De lunes a viernes se sirven 350 comidas diarias. Unas 40 personas reciben atención médica cada día; el material médico lo donan los empleados de la Embajada de Estados Unidos en Caracas.
 

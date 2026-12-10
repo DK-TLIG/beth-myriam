@@ -10,7 +10,6 @@ featuredImage: /uploads/2020/02/BM-Boca-Raton-1.jpg
 cardImage: /uploads/2020/02/BM-Boca-Raton-1-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Die Beth Myriam in Boca Raton entstand im Mai 2019 durch Isabel Santos, die begann, Lebensmittel zu kaufen und die Armen und Bedürftigen auf der Straße zu…
-wpId: 8121
 ---
 **Eine neue Beth Myriam in Boca Raton, Florida**
 

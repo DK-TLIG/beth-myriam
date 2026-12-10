@@ -14,7 +14,6 @@ gallery:
 cardImage: /uploads/2021/02/BM-Lipa270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Marilyn S. Jackson ist für die Beth Myriam verantwortlich, die im August 2018 begann. Unterstützt wird sie von einer Gebetsgruppe mit 300 Mitgliedern, die…
-wpId: 10559
 ---
 Marilyn S. Jackson ist für die Beth Myriam verantwortlich, die im August 2018 begann. Unterstützt wird sie von einer Gebetsgruppe mit 300 Mitgliedern, die sich dreimal im Monat trifft, und von sieben Freiwilligen, die unter anderem beim Kochen und Abwaschen helfen. Dreimal im Monat versorgen sie rund 300 Kinder im Alter von 5 bis 12 Jahren. Die Kinder bekommen Brei aus Klebreis, Tee, Eis, Süßigkeiten oder ein Fruchtgetränk.
 

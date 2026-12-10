@@ -6,7 +6,6 @@ excerpt: Danke, dass Sie überlegen, die Arbeit von Beth Myriam zu unterstützen
 featuredImage: /uploads/2017/04/blog-2-2.jpg
 headerImage: /uploads/2017/04/parallax-7-1.jpg
 description: Danke, dass Sie überlegen, die Arbeit von Beth Myriam zu unterstützen. Die Bedürftigen hungern und brauchen jeden Tag Essen. Unsere Freiwilligen geben mit…
-wpId: 226
 ---
 Danke, dass Sie überlegen, die Arbeit von Beth Myriam zu unterstützen. Die Bedürftigen hungern und brauchen jeden Tag Essen. Unsere Freiwilligen geben mit ihrer Zeit und Hingabe ihr Bestes. Danke, dass Sie ihnen helfen.
 

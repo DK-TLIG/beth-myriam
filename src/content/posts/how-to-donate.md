@@ -6,7 +6,6 @@ excerpt: "Thank you for considering to support the Beth Myriam effort. The needy
 featuredImage: "/uploads/2017/04/blog-2-2.jpg"
 headerImage: "/uploads/2017/04/parallax-7-1.jpg"
 description: "Thank you for considering to support the Beth Myriam effort. The needy are hungry and need to receive food daily. Our volunteers do their best giving…"
-wpId: 226
 ---
 Thank you for considering to support the Beth Myriam effort. The needy are hungry and need to receive food daily. Our volunteers do their best giving their time and devotion. Thank you for helping them.
 

@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/Beth-Myriam-in-Monterrey-Northern-Mexico.jpg
 cardImage: /uploads/2019/03/Beth-Myriam-in-Monterrey-Northern-Mexico-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: À Monterrey, dans le nord du Mexique, une Beth Myriam a ouvert en 2006. Elle a grandi et étendu ses activités au fil des années, si bien qu’elle aide…
-wpId: 1823
 ---
 Monterrey se trouve dans le nord-est du Mexique, à 200 km de la frontière des États-Unis. C’est la 3e ville du Mexique, avec environ 4 millions d’habitants. La Beth Myriam (Casa de María) de Monterrey, dans le Nuevo León, fonctionne depuis 2004 grâce à l’aide des membres des différents groupes de prière de la ville. Nous offrons de la nourriture et une aide spirituelle aux plus démunis des environs, ainsi qu’aux proches des malades de l’hôpital régional voisin. En octobre 2008, la Beth Myriam a pu déménager dans un lieu plus grand. Avec une grande joie, les bénévoles de la Beth Myriam sentent la présence de notre Sainte Mère et l’aide aimante de Notre Seigneur, qui leur donnent la force de poursuivre leur belle œuvre. Les pauvres sont reconnaissants de recevoir l’attention et l’amour de Dieu à travers la générosité des bénévoles de la BM.
 

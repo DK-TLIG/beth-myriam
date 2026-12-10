@@ -9,7 +9,6 @@ excerpt: "The Beth Myriam in Zimbabwe opened in October 2023, and is one of the 
 featuredImage: "/uploads/2023/12/BM_Zimbabwe_Augustin_570x428.jpg"
 cardImage: "/uploads/2023/12/BM_Zimbabwe_Augustin.jpg"
 description: "The Beth Myriam in Zimbabwe opened in October 2023, and is one of the fruits of the True Life in God Pilgrimage to Egypt in September. Archbishop Seraphim…"
-wpId: 62279
 ---
 The Beth Myriam in Zimbabwe opened in October 2023, and is one of the  fruits of the True Life in God Pilgrimage to Egypt in September.
 

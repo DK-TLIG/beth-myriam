@@ -12,7 +12,6 @@ gallery:
 cardImage: /uploads/2019/03/BM-Tokyo-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Die Beth Myriam gibt jeden Dienstag 60 bis 100 Menschen in einem Gemeindesaal in Shibuya ein Mittagessen, eine gesunde Mahlzeit aus Hayashi-Reis…
-wpId: 1792
 ---
 Beth-Myriam-Lebensmittellieferdienst für Kinder, Tokio, Japan
 

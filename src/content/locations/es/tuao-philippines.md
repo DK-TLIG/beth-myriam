@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/05/tuao.jpg
 cardImage: /uploads/2019/05/tuao-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Situada junto a la carretera nacional, en la consulta del Dr. German y Josie De Laza, la BM de Tuao ofrece atención médica totalmente gratuita a todos los…
-wpId: 1767
 ---
 Esta BM alimenta a personas pobres de todas las edades. Se comparten con ellas los Mensajes de la Verdadera Vida en Dios, y con el tiempo se unen al grupo de oración de Tuao. Este proyecto está muy vivo gracias a la dedicación y al entusiasmo del Dr. German De Laza y de su esposa, Josie. Tras la peregrinación de TLIG a Tierra Santa en el año 2000, dijeron sí a Jesús y abrieron una Beth Myriam, que fue bendecida e inaugurada por Su Excelencia el arzobispo Diosdado A. Talamayan en septiembre de 2000. La atención médica gratuita del Dr. De Laza a los más desfavorecidos, junto con la evangelización de TLIG, ha llegado a las provincias vecinas de Kalinga y Apayao. La BM de Tuao amplió su programa de comidas a estas provincias, con 5 centros de alimentación más, entre ellos la cárcel del distrito de Tuao, y sirve 300 comidas al mes, lo que le ha valido el título de «BM-on-Wheels» (BM sobre ruedas).
 

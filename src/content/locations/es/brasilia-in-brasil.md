@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Brasilia.jpg
 cardImage: /uploads/2019/03/BM-Brasilia-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La BM de Brasilia, situada en el muy pobre poblado de Itapoã, cerca de la capital, abrió en 2009. Tres días a la semana se sirve sopa a 600 personas; a…
-wpId: 1813
 ---
 La BM de Brasilia, situada en el muy pobre poblado de Itapoã, cerca de la capital, abrió hace tres años. Antes estaba en otra zona necesitada, Recanto das Emas. Tres días a la semana se sirve sopa a 600 personas, aunque a algunos beneficiarios de la BM se les lleva la comida a casa. Diez voluntarios preparan la sopa, mientras otros tres miembros del equipo se turnan para coordinar el trabajo los días en que se sirve.
 

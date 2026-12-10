@@ -10,7 +10,6 @@ featuredImage: /uploads/2025/05/BM-Calbayog.jpg
 cardImage: /uploads/2025/05/BM-Calbayog-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Die Beth Myriam Calbayog wurde 2011 eröffnet und wird von einer Gruppe gottgeweihter Laienfrauen geführt, der Gemeinschaft der Dienerinnen der BM, die…
-wpId: 1774
 ---
 Die Beth Myriam Calbayog wurde 2011 eröffnet und wird von einer Gruppe gottgeweihter Laienfrauen geführt, der Gemeinschaft der Dienerinnen der BM, die gemeinsam als Apostel von „Wahres Leben in Gott“ wirken und ein geweihtes Leben führen. Die Beth Myriam ist ihr Apostolat. Gegründet wurde sie von Pater Julio O. Gaddi Jr., der ihr geistlicher Leiter ist; Schwester Fe ist für die Beth Myriam verantwortlich. Sie dienen den Menschen der Gegend auf vielfältige Weise.
 

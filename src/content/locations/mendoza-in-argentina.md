@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/03/BM-Argentina-Mendoza.jpg"
 cardImage: "/uploads/2019/03/BM-Argentina-Mendoza-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "It was established in 2006 on the initiative of Juanita, who set it up in her own house. Her husband Carlos, and three teenage daughters feeded elderly…"
-wpId: 1798
 ---
 The Beth Myriam in Mendoza was the first in Argentina. Juanita and her husband Carlos, and three teenage daughters helped in serving and feeding elderly people and about 40 children from around the area; bathing them in their bathroom since many of the children did not have water in the slums where they live. The needs of the area are many since the poverty rate in Argentina is very high.
 

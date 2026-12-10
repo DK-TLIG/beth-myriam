@@ -13,7 +13,6 @@ gallery:
 cardImage: /uploads/2021/02/School-in-Kulun270x203.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: En julio de 2000 llegó una petición de amigos locales de TLIG de Kulun, un pequeño pueblo a hora y media en coche de Daca, la capital de Bangladés.
-wpId: 10587
 ---
 En julio de 2000 llegó una petición de amigos locales de TLIG de Kulun, un pequeño pueblo a hora y media en coche de Daca, la capital de Bangladés, para construir un edificio de 2 aulas para una escuela en el pueblo. Más tarde, estos amigos se convirtieron en fervientes lectores de los mensajes de la Verdadera Vida en Dios y siguen su espiritualidad. Con la bendición de Dios, a finales de ese año empezó la construcción de un edificio de 3 aulas. La escuela pudo acoger a entre 30 y 35 niños del pueblo y de los alrededores, ofreciéndoles educación básica y almuerzo al mediodía. En 2001 una donante especial financió la ampliación del edificio de 3 aulas hasta convertirlo en una escuela primaria completa de 6 aulas. Esta donante de México era una mujer sencilla con un gran corazón: ofreció para ello los ahorros de toda su vida. La vida la había puesto muy a prueba, pero eso no le impidió ser fuerte en la fe y misericordiosa con los demás.
 

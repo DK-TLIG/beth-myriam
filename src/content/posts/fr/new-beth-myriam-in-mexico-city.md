@@ -5,7 +5,6 @@ date: '2020-06-20'
 excerpt: La Beth Myriam de Mexico, au Mexique. Julietta Mena et Hilda Farah sont responsables de la Beth Myriam, qui a commencé dès 2006. Elles sont soutenues par un groupe de prière de 8 à 10 membres et par environ 25 bénévoles…
 headerImage: /uploads/2020/06/Unknown.jpeg
 description: La Beth Myriam de Mexico, au Mexique. Julietta Mena et Hilda Farah sont responsables de la Beth Myriam, qui a commencé dès 2006. Elles sont soutenues par…
-wpId: 9273
 ---
 **La Beth Myriam de Mexico, au Mexique**
 

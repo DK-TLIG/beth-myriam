@@ -12,7 +12,6 @@ gallery:
 cardImage: /uploads/2019/03/BM-Tokyo-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam da de comer a entre 60 y 100 personas cada martes al mediodía en un centro comunitario de Shibuya, donde se sirve una comida sana de arroz…
-wpId: 1792
 ---
 Servicio de reparto de comida Beth Myriam para niños, Tokio, Japón
 

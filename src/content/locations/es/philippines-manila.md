@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/03/BM-Manila2_1.jpg
 cardImage: /uploads/2019/03/BM-Manila2_1-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Una tarde de mayo de 2005, unos 70 niños de los asentamientos precarios se reunieron en la cancha de baloncesto del centro de Manila. Los voluntarios de…
-wpId: 1651
 ---
 Una tarde de mayo de 2005, unos 70 niños de los asentamientos precarios se reunieron en la cancha de baloncesto de un recinto de la calle Felix Huertas, en el centro de Manila. Los voluntarios de TLIG les prepararon una merienda y se sorprendieron al descubrir que habían venido porque alguien les había dicho que les iban a enseñar a rezar. Desde aquel día hasta hoy, entre 30 y 130 niños vienen una vez por semana para comer, rezar, cantar y jugar. En junio de 2006, los propietarios del recinto cedieron generosamente a los voluntarios de TLIG el uso de un edificio de tres plantas para atender a estos niños. Así nació la primera Beth Myriam de Manila.
 

@@ -9,7 +9,6 @@ excerpt: La Beth Myriam du Zimbabwe a ouvert en octobre 2023 ; elle est l’un d
 featuredImage: /uploads/2023/12/BM_Zimbabwe_Augustin_570x428.jpg
 cardImage: /uploads/2023/12/BM_Zimbabwe_Augustin.jpg
 description: La Beth Myriam du Zimbabwe a ouvert en octobre 2023 ; elle est l’un des fruits du pèlerinage de la Vraie Vie en Dieu en Égypte en septembre. L’archevêque…
-wpId: 62279
 ---
 La Beth Myriam du Zimbabwe a ouvert en octobre 2023 ; elle est l’un des fruits du pèlerinage de la Vraie Vie en Dieu en Égypte en septembre.
 

@@ -10,7 +10,6 @@ featuredImage: "/uploads/2019/06/BM-Bugumbwa-in-Uganda.jpg"
 cardImage: "/uploads/2019/06/BM-Bugumbwa-in-Uganda-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Five days a week the children are served breakfast and lunch. Once a week a nurse comes to check that the children are all okay. All this work is done by…"
-wpId: 1816
 ---
 Bundibugyo is a district in western Uganda situated in the foothills of the Rwenzori Mountains, some 400 km from Uganda’s capital, Kampala. It has borders with the Democratic Republic of Congo (DRC) in the west and north. Bundibugyo has been exposed to much violence and upheavals for many years and tens of thousands of civilians have been displaced. The war and violence in DRC have spilled over into Bundibugyo and devastated the region, leaving many families with no employment, no basic income, and no financial support from anywhere. The communities along the border are, to this day, subject to occasional raids and skirmishes between a rebel faction and the army. Bundibugyo Town was also the epicenter of the Ebola Outbreak in 2007.
 

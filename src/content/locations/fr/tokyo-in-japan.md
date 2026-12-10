@@ -12,7 +12,6 @@ gallery:
 cardImage: /uploads/2019/03/BM-Tokyo-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam nourrit 60 à 100 personnes chaque mardi midi dans une salle communautaire de Shibuya, où on leur sert un repas sain de riz Hayashi (porc…
-wpId: 1792
 ---
 Service de livraison de repas Beth Myriam pour les enfants, Tokyo, Japon
 

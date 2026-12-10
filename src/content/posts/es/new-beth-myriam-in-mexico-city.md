@@ -5,7 +5,6 @@ date: '2020-06-20'
 excerpt: Beth Myriam Ciudad de México, en México. Julietta Mena e Hilda Farah son las responsables de la Beth Myriam, que empezó ya en 2006. Cuentan con el apoyo de un grupo de oración de 8 a 10 miembros y de unos 25 voluntarios…
 headerImage: /uploads/2020/06/Unknown.jpeg
 description: Beth Myriam Ciudad de México, en México. Julietta Mena e Hilda Farah son las responsables de la Beth Myriam, que empezó ya en 2006. Cuentan con el apoyo…
-wpId: 9273
 ---
 **Beth Myriam Ciudad de México, en México**
 

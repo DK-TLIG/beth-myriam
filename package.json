@@ -4,11 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/import-wp.mjs --images",
+    "prebuild": "node scripts/image-sizes.mjs",
     "build": "astro build",
     "postbuild": "node scripts/optimize-dist-images.mjs dist && node scripts/responsive-images.mjs dist",
     "preview": "npm run build && wrangler pages dev dist",
-    "import:wp": "node scripts/import-wp.mjs",
     "check:urls": "node scripts/check-urls.mjs"
   },
   "dependencies": {
@@ -17,9 +16,7 @@
     "astro": "7.4.1"
   },
   "devDependencies": {
-    "node-html-parser": "9.0.7",
     "sharp": "0.35.5",
-    "turndown": "7.2.5",
     "wrangler": "4.169.0"
   },
   "engines": {

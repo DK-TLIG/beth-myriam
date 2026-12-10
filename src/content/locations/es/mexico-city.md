@@ -10,7 +10,6 @@ featuredImage: /uploads/2020/06/Unknown-2.jpeg
 cardImage: /uploads/2020/06/Unknown-2-270x202.jpeg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: Julietta Mena e Hilda Farah son las responsables de la Beth Myriam, que empezó ya en 2006. Cuentan con el apoyo de un grupo de oración de 8 a 10 miembros…
-wpId: 9340
 ---
 **Beth Myriam Ciudad de México, en México**
 

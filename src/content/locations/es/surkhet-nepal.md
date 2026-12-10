@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/06/Surcket.jpg
 cardImage: /uploads/2019/06/Surcket-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam de Surkhet es un programa de ayuda que apoyan cada mes los voluntarios de las Beth Myriams de Nepal, aportando apoyo económico a un centro…
-wpId: 1784
 ---
 La Beth Myriam de Surkhet es un programa de ayuda que apoyan cada mes los voluntarios de las Beth Myriams de Nepal, aportando apoyo económico a un centro de Katmandú. Su objetivo es educar a personas con discapacidad intelectual para ayudarlas a lograr cierta autonomía personal y algo de felicidad. También se reparte arroz, dal y aceite a familias pobres y a personas ciegas y con discapacidad.
 

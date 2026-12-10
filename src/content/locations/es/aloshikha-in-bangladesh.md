@@ -10,7 +10,6 @@ featuredImage: /uploads/2019/05/BM-Aloshikha-children.jpg
 cardImage: /uploads/2019/05/BM-Aloshikha-children-270x202.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: La Beth Myriam de Aloshikha en Bangladés funciona desde 2014 y atiende a 33 huérfanos (niños de la calle) con alojamiento, comida, ropa y atención médica…
-wpId: 1770
 ---
 Los huérfanos viven en el recinto de Aloshikha. Los voluntarios les proporcionan todo lo básico que necesitan, como comida tres veces al día. Se les sirve arroz, dal, verduras y a veces patatas, huevos, pescado y carne. Van a la escuela con regularidad y reciben uniformes, mochilas, libros, bolígrafos y otro material escolar. También reciben atención médica en nuestro hospital Maria Mother General Hospital. Además, les proporcionamos ropa.
 

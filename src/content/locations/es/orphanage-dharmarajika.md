@@ -13,7 +13,6 @@ gallery:
 cardImage: /uploads/2021/02/Dharmarajika-270x203-1.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: En 2003 Vassula fue invitada personalmente por el Venerable Suddhananda Mahathero, presidente del Bangladesh Bouddha Kristi Prachar Sangha, a recibir el…
-wpId: 10592
 ---
 En 2003 Vassula fue invitada personalmente por el Venerable Suddhananda Mahathero, presidente del Bangladesh Bouddha Kristi Prachar Sangha, a recibir el «Atisha Dipankar & Visuddhananda Peace Gold Award», con motivo del 94.º cumpleaños del difunto presidente y fundador del monasterio budista. En esa ocasión Vassula fue invitada a visitar el orfanato que los monjes budistas mantienen desde 1972. El orfanato ha dado comida y atención médica a miles de huérfanos y niños desamparados. Dos meses después de la visita de Vassula, en abril de 2003, la Verdadera Vida en Dios empezó a apoyar este orfanato, para ayudar a estos niños indefensos a convertirse con los años en personas capaces de valerse por sí mismas.
 

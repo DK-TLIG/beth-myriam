@@ -13,7 +13,6 @@ gallery:
 cardImage: /uploads/2021/02/Dharmarajika-270x203-1.jpg
 headerImage: /uploads/2017/04/parallax-30-1.jpg
 description: En 2003, Vassula a été personnellement invitée par le Vénérable Suddhananda Mahathero, président du Bangladesh Bouddha Kristi Prachar Sangha, à recevoir…
-wpId: 10592
 ---
 En 2003, Vassula a été personnellement invitée par le Vénérable Suddhananda Mahathero, président du Bangladesh Bouddha Kristi Prachar Sangha, à recevoir le « Atisha Dipankar & Visuddhananda Peace Gold Award », à l’occasion du 94e anniversaire du défunt président et fondateur du monastère bouddhiste. Vassula a alors été invitée à visiter l’orphelinat que les moines bouddhistes tiennent depuis 1972. L’orphelinat offre nourriture et soins médicaux à des milliers d’orphelins et d’enfants démunis. Deux mois après la visite de Vassula, en avril 2003, la Vraie Vie en Dieu a commencé à soutenir cet orphelinat, pour aider ces enfants sans défense à devenir, dans les années à venir, des adultes capables de se prendre en charge.
 

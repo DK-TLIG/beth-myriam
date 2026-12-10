@@ -10,7 +10,6 @@ featuredImage: "/uploads/2025/05/BM-Calbayog.jpg"
 cardImage: "/uploads/2025/05/BM-Calbayog-270x202.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Beth Myriam Calbayog opened in 2011 and is run by a group of lay religious women called Society of Servants of BM, who work together as the Apostles of…"
-wpId: 1774
 ---
 Beth Myriam Calbayog opened in 2011 and is run by a group of lay religious women called Society of Servants of BM, who work together as the Apostles of TLIG and live a consecrated life. The Beth Myriam is their apostolate. It was founded by Rev. Father Julio O. Gaddi Jr and he is the spiritual director and Sister Fe is responsible for the Beth Myriam. They serve the people in the area in several ways.
 

@@ -13,7 +13,6 @@ gallery:
 cardImage: "/uploads/2021/02/Dharmarajika-270x203-1.jpg"
 headerImage: "/uploads/2017/04/parallax-30-1.jpg"
 description: "Vassula was personally invited by the Venerable Suddhananda Mahathero, President of the Bangladesh Bouddha Kristi Prachar Sangha, to receive the “Atisha…"
-wpId: 10592
 ---
 Vassula was personally invited by the Venerable Suddhananda Mahathero, President of the Bangladesh Bouddha Kristi Prachar Sangha, to receive the “Atisha Dipankar & Visuddhananda Peace Gold Award” in 2003, on the occasion of the 94th birthday of the late president and founder of the Buddhist Monastery. At this time, Vassula was invited to visit the orphanage the Buddhist monks have had since 1972. The orphanage has been providing food and medical attention to thousands of orphans and destitute children. Two months after Vassula’s visit, in April 2003, TLIG began to support this orphanage – to help these helpless children so that they will be able to grow into able-bodied persons in the years to come.
 
