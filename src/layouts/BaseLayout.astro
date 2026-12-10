@@ -6,6 +6,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { DEFAULT_LANG, INTL, LANG_NAMES, LOCALES, data, langFromPath, lp, stripLang, useT } from "../i18n";
+import { clip } from "../lib/text";
 
 interface Props {
   title: string;
@@ -28,7 +29,7 @@ const path = stripLang(Astro.url.pathname);
 const url = (l: (typeof LOCALES)[number]) => new URL(lp(path, l), site.url).href;
 
 const pageTitle = fullTitle ?? `${title} – ${site.titleSuffix}`;
-const desc = (description || site.description).slice(0, 300);
+const desc = clip(description || site.description, 300);
 // An untranslated page points search engines at the English original.
 const canonical = translated ? url(lang) : url(DEFAULT_LANG);
 const ogImage = new URL(image || site.defaultShareImage, site.url).href;

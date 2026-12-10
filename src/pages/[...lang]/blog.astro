@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import { dims } from "../../lib/images";
+import { clip } from "../../lib/text";
 import { entries, mainPage } from "../../lib/content";
 import { INTL, langFromPath, langPaths, lp } from "../../i18n";
 
@@ -27,7 +28,7 @@ const fmt = (date: Date) => date.toLocaleDateString(INTL[lang], { day: "numeric"
           <div class="body">
             <h2><a href={lp(`/${p.data.slug}/`, lang)}>{p.data.title}</a></h2>
             <p class="date"><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p>
-            <p>{p.data.excerpt}</p>
+            <p>{clip(p.data.excerpt)}</p>
             <a class="more" href={lp(`/${p.data.slug}/`, lang)} aria-label={`${d.readMore}: ${p.data.title}`}>{d.readMore}</a>
           </div>
         </li>
