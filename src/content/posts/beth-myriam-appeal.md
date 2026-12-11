@@ -3,7 +3,7 @@ title: Beth Myriam Appeal
 slug: beth-myriam-appeal
 date: 2026-12-10
 excerpt: A Call For Help For Our Beth Myriams. The Beth Myriams, established in 1998 by Vassula Ryden, now numbering 33 around the world. In the last few years, the demands for food have increased. Consequently, we ask your support with any donation you can spare so the Beth Myriams can continue their work.
-featuredImage: /uploads/bm-map-2023.webp
+featuredImage: /uploads/image001.webp
 headerImage: /uploads/image001.webp
 description: ''
 draft: false
