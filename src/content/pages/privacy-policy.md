@@ -21,7 +21,7 @@ Switzerland\
 Company identification number (UID): CHE-114.122.934\
 Email: [foundation@tlig.org](foundation@tlig.org)
 
-We are not required to appoint a data protection officer. For anything about your personal data, write to [privacy contact email].
+We are not required to appoint a data protection officer. For anything about your personal data, write to [privacy@tlig.org](privacy@tlig.org).
 
 **Which law applies.** As a foundation in Switzerland, we follow the Swiss Federal Act on Data Protection (FADP). Because we also receive donations from people in the European Union and the European Economic Area, we follow the EU General Data Protection Regulation (GDPR) for them. The legal bases below refer to the GDPR.
 
@@ -99,7 +99,7 @@ Cloudflare's spam check runs only when you use a form, and Vimeo's player only w
 
 ## Children
 
-This site is not aimed at children. We don't knowingly collect personal data from children under 13, or under 16 in the European Union. If we learn that a child has sent us personal data, we delete it. Parents can write to us at [privacy contact email].
+This site is not aimed at children. We don't knowingly collect personal data from children under 13, or under 16 in the European Union. If we learn that a child has sent us personal data, we delete it. Parents can write to us at [privacy@tlig.org](privacy@tlig.org)
 
 ## Your rights
 
