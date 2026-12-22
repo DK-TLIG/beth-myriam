@@ -1,0 +1,18 @@
+// Mail heartbeat Worker. Deploys to the Cloudflare account with zone jsaops.net,
+// not the bethmyriam Pages account. See README.md.
+{
+  "name": "mail-heartbeat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "triggers": { "crons": ["0 6,18 * * *"] },
+  "observability": { "enabled": true },
+  // Keep values set in the dashboard (some were added as Text, not Secret).
+  "keep_vars": true
+  // Secrets (wrangler secret put …), per site:
+  //   HEARTBEAT_TOKEN_BETHMYRIAM  same value as the site's HEARTBEAT_TOKEN
+  //   GT_HEARTBEAT_BETHMYRIAM     https://glitchtip.jsaops.net/api/0/organizations/tlig/heartbeat_check/<endpoint_id>/
+  //   GT_DSN_BETHMYRIAM           GlitchTip DSN of project beth-myriam
+  // Email Routing rule on jsaops.net: heartbeat@jsaops.net → Worker mail-heartbeat
+  // (subaddressing on; heartbeat+<site>@ picks the site).
+}

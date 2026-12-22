@@ -140,7 +140,8 @@ with the right `X-Heartbeat-Token` header sends a test mail to `HEARTBEAT_TO`
 through the same Brevo path as a real message and answers JSON `{"ok":true}`
 (502 if Brevo refuses, 403 for a wrong token). An outside monitor runs this
 twice a day and alerts when the mail stops arriving. If either variable is
-missing, the heartbeat is off and the header is ignored.
+missing, the heartbeat is off and the header is ignored. The monitor itself (a
+Cloudflare Worker in another account) is in `ops/mail-heartbeat/`.
 
 The Turnstile **site key** is public; editors set it in Sveltia → Settings → Site
 (the repo ships Cloudflare's always-pass test key). Add both the `*.pages.dev`
