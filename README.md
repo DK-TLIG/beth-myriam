@@ -132,6 +132,15 @@ node scripts/check-urls.mjs         # with preview running: every old URL resolv
 | `CONTACT_TO` | where contact-form emails go (comma-separated) |
 | `VOLUNTEER_TO` | where volunteer-form emails go (defaults to `CONTACT_TO`) |
 | `TURNSTILE_SECRET_KEY` | Turnstile widget secret |
+| `HEARTBEAT_TOKEN` | optional, secret: token the mail-heartbeat monitor sends in `X-Heartbeat-Token` |
+| `HEARTBEAT_TO` | optional: where heartbeat test mails go (the monitor's address) |
+
+**Mail heartbeat.** With both `HEARTBEAT_*` variables set, a `POST /api/contact`
+with the right `X-Heartbeat-Token` header sends a test mail to `HEARTBEAT_TO`
+through the same Brevo path as a real message and answers JSON `{"ok":true}`
+(502 if Brevo refuses, 403 for a wrong token). An outside monitor runs this
+twice a day and alerts when the mail stops arriving. If either variable is
+missing, the heartbeat is off and the header is ignored.
 
 The Turnstile **site key** is public; editors set it in Sveltia → Settings → Site
 (the repo ships Cloudflare's always-pass test key). Add both the `*.pages.dev`
