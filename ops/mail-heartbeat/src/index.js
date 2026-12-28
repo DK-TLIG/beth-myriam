@@ -9,18 +9,32 @@
 //   monitor. GlitchTip alerts when no ping arrives within its interval.
 //   Mail is never forwarded anywhere.
 //
+// The Worker also checks the bank details on the live site every 15 minutes: see
+// bank.js.
+//
 // Secrets: HEARTBEAT_TOKEN_<SITE>, GT_HEARTBEAT_<SITE> (heartbeat URL),
 // GT_DSN_<SITE> (GlitchTip project DSN). A site with a missing secret is skipped.
 
+import { checkBank } from "./bank.js";
+
+const MAIL_CRON = "0 6,18 * * *"; // the other cron checks the bank details
+
 const SITES = {
-  bethmyriam: { domain: "bethmyriam.org", endpoint: "https://bethmyriam.org/api/contact" },
+  bethmyriam: { domain: "bethmyriam.org", endpoint: "https://bethmyriam.org/api/contact", bank: "https://bethmyriam.org" },
 };
 
 const secret = (env, prefix, site) => env[`${prefix}_${site.toUpperCase()}`];
 
 export default {
   async scheduled(controller, env, ctx) {
-    await Promise.all(Object.keys(SITES).map((site) => trigger(site, env)));
+    const sites = Object.keys(SITES);
+    if (controller.cron === MAIL_CRON) {
+      await Promise.all(sites.map((site) => trigger(site, env)));
+    } else {
+      await Promise.all(
+        sites.filter((site) => SITES[site].bank).map((site) => checkBank(site, SITES[site].bank, env, { secret, report }))
+      );
+    }
   },
 
   async email(message, env, ctx) {
@@ -132,7 +146,7 @@ function checkAuth(ar, domain) {
 }
 
 /** Send one event to the site's GlitchTip project (Sentry store API). */
-async function report(env, site, level, message, extra) {
+async function report(env, site, level, message, extra, check = "mail-heartbeat") {
   const dsn = secret(env, "GT_DSN", site);
   if (!dsn) return;
   const u = new URL(dsn);
@@ -148,9 +162,9 @@ async function report(env, site, level, message, extra) {
       timestamp: new Date().toISOString(),
       platform: "javascript",
       level,
-      logger: "mail-heartbeat",
+      logger: check,
       message: { formatted: message },
-      tags: { site, check: "mail-heartbeat" },
+      tags: { site, check },
       extra,
     }),
   });

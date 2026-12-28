@@ -5,7 +5,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
-  "triggers": { "crons": ["0 6,18 * * *"] },
+  // The first cron is the mail check (MAIL_CRON in src/index.js), the second the bank details.
+  "triggers": { "crons": ["0 6,18 * * *", "7,22,37,52 * * * *"] },
   "observability": { "enabled": true },
   // Keep values set in the dashboard (some were added as Text, not Secret).
   "keep_vars": true
@@ -13,6 +14,8 @@
   //   HEARTBEAT_TOKEN_BETHMYRIAM  same value as the site's HEARTBEAT_TOKEN
   //   GT_HEARTBEAT_BETHMYRIAM     https://glitchtip.jsaops.net/api/0/organizations/tlig/heartbeat_check/<endpoint_id>/
   //   GT_DSN_BETHMYRIAM           GlitchTip DSN of project beth-myriam
+  //   GT_HEARTBEAT_BANK_BETHMYRIAM  heartbeat URL of the "bethmyriam bank details" monitor
+  //   BANK_SHA256_BETHMYRIAM        approved signature of the bank details (type Text is fine)
   // Email Routing rule on jsaops.net: heartbeat@jsaops.net → Worker mail-heartbeat
   // (subaddressing on; heartbeat+<site>@ picks the site).
 }

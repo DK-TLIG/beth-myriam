@@ -6,9 +6,10 @@
     "dev": "astro dev",
     "prebuild": "node scripts/image-sizes.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/optimize-dist-images.mjs dist && node scripts/responsive-images.mjs dist",
+    "postbuild": "node scripts/check-bank.mjs dist && node scripts/optimize-dist-images.mjs dist && node scripts/responsive-images.mjs dist",
     "preview": "npm run build && wrangler pages dev dist",
-    "check:urls": "node scripts/check-urls.mjs"
+    "check:urls": "node scripts/check-urls.mjs",
+    "test:bank": "node --test ops/mail-heartbeat/bank.test.js"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "0.4.4",

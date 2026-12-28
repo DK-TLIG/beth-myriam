@@ -9,6 +9,7 @@ links:
   - label: Für weitere Informationen hier klicken
     url: /contact/
 bankHeading: per BANKÜBERWEISUNG
+bankIntro: "Für eine Banküberweisung nutzen Sie bitte das Online-Banking Ihrer Bank. Hier finden Sie die nötigen Angaben für die Überweisung:"
 quote: „Vor allem haltet fest an der Liebe zueinander“ ― 1 Petrus 4,8
 quotes:
   - „Es kommt nicht darauf an, wie viel wir geben, sondern wie viel Liebe wir in das Geben legen.“ ― Mutter Teresa
@@ -60,37 +61,6 @@ values:
   - icon: /uploads/2017/04/syringe-1.png
     label: GESUNDHEIT
 ---
-
-Für eine Banküberweisung nutzen Sie bitte das Online-Banking Ihrer Bank. Hier finden Sie die nötigen Angaben für die Überweisung:
-
-Name der Bank: **Banque Cantonale de Genève (BCGE)**<br>
-Adresse der Bank: **Case postale : 2251 CH-1211 Genève 2**<br>
-Kontoinhaber: **Fondation pour la Vraie Vie en Dieu** (Beth-Myriam-Fonds)<br>
-Adresse des Kontoinhabers: **CH-1253 Vandoeuvres GE**
-
-### In Euro (EUR):
-
-Kontonummer: **0504 7217 8**<br>
-IBAN: **CH58 0078 8000 0504 7217 8**<br>
-BIC oder SWIFT: **BCGECHGGXXX**
-
-### In Schweizer Franken (CHF):
-
-Kontonummer: **0504 7217 7**<br>
-IBAN: **CH85 0078 8000 0504 7217 7**<br>
-BIC oder SWIFT: **BCGECHGGXXX**
-
-### In US-Dollar (USD):
-
-Kontonummer: **0504 7217 9**<br>
-IBAN: **CH31 0078 8000 0504 7217 9**<br>
-BIC oder SWIFT: **BCGECHGGXXX**
-
-### In britischen Pfund (GBP):
-
-Kontonummer: **0504 7218 0**<br>
-IBAN: **CH04 0078 8000 0504 7218 0**<br>
-BIC oder SWIFT: **BCGECHGGXXX**
 
 Hinweis: Wir nehmen Spenden nur online oder per Banküberweisung entgegen. Schecks können wir leider nicht annehmen.
 

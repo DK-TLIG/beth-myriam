@@ -21,7 +21,7 @@ src/
                   — each file has its own fields
     */fr/ es/ de/ translations of the files above, same file names
   data/           home.json, navigation.json, footer.json, site.json,
-                  donate.json, newsletter.json, ui.json  (Sveltia: Settings)
+                  donate.json, bank.json, newsletter.json, ui.json  (Sveltia: Settings)
                   fr/ es/ de/  translations of those files
                   image-sizes.json (generated before every build, don't edit)
                   wp-map.json (old WordPress ids → new pages, for redirects)
@@ -43,6 +43,7 @@ public/
   _redirects      old WordPress paths → new paths
   _routes.json    Functions only run on /, /index.php, /api/*, /wp-content/*
 scripts/
+  check-bank.mjs  stops the build on a wrong or unknown IBAN (see Bank accounts)
   image-sizes.mjs records image sizes before every build
   check-urls.mjs  checks every old URL and every page (all languages) on a running site
   optimize-dist-images.mjs, responsive-images.mjs  image steps after every build (see Sveltia)
@@ -198,6 +199,28 @@ Cancelling must be as easy as signing up, with no login (Danish requirement):
 
 Test: card `4242 4242 4242 4242`, any future date, any CVC, once as one-off and
 once as monthly; check both in the Stripe dashboard (test mode).
+
+## Bank accounts
+
+The accounts on `/donate-now/` are in `src/data/bank.json` (Sveltia → Settings →
+Bank accounts), shared by all languages. Two checks guard against forgery:
+
+- **Build:** `scripts/check-bank.mjs` stops the build if an IBAN in `bank.json`
+  is mistyped, or if any page (a blog post, say) shows an IBAN that isn't in it.
+  The published site then stays as it was; the reason is in the build log.
+- **Live site:** a Worker outside this Cloudflare account checks the published
+  bank details every 15 minutes against an approved signature and raises an
+  alarm on any change. See `ops/mail-heartbeat/README.md`.
+
+To change an account, or any text in the bank section:
+
+1. Confirm a new account by phone with the foundation, on a number you already
+   know. Never rely on an email alone.
+2. Change it in Sveltia.
+3. The webmaster reads the published page and approves the new signature in the
+   Worker. Until then the alarm stays on.
+
+Test: `npm run test:bank`.
 
 ## Editors (Sveltia CMS)
 

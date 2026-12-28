@@ -9,6 +9,7 @@ links:
   - label: To ask for more information click here
     url: /contact/
 bankHeading: by BANK TRANSFER
+bankIntro: "In order to make a bank transfer you will need to use your bank’s e-banking system. Here below the necessary information for the e-banking operation:"
 quote: “Above all, love each other deeply” ― 1 Peter 4:8
 quotes:
   - “It is not how much you give, but how much love you put into giving.” ― Mother Teresa
@@ -60,31 +61,6 @@ values:
   - icon: /uploads/2017/04/syringe-1.png
     label: HEALTHCARE
 ---
-
-In order to make a bank transfer you will need to use your bank's e-banking system. Here below the necessary information for the e-banking operation:
-
-Bank name: **Banque Cantonale de Genève (BCGE)**<br>
-Bank adress: **Case postale : 2251 CH-1211 Genève 2**<br>
-Account name: **Fondation pour la Vraie Vie en Dieu** (Beth Myriam Fund)<br>
-Account address: **CH-1253 Vandoeuvres GE**
-
-### For Euros (EUR):
-
-Account number: **0504 7217 8**<br>
-IBAN: **CH58 0078 8000 0504 7217 8**<br>
-BIC or SWIFT: **BCGECHGGXXX**
-
-### For Swiss Francs (CHF):
-
-Account number: **0504 7217 7**<br>
-IBAN: **CH85 0078 8000 0504 7217 7**<br>
-BIC or SWIFT: **BCGECHGGXXX**
-
-### For US $ (USD):
-
-Account number: **0504 7217 9**<br>
-IBAN: **CH31 0078 8000 0504 7217 9**<br>
-BIC or SWIFT: **BCGECHGGXXX**
 
 ### N.B. Please note that we only receive donations online or via bank transfer. We can not accept checks.
 

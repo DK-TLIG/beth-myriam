@@ -1,0 +1,28 @@
+---
+// The foundation's bank accounts, the same in every language. The details come
+// from src/data/bank.json (Sveltia → Settings → Bank accounts), the labels from
+// src/data/ui.json. An outside monitor checks this text: see ops/mail-heartbeat.
+import bank from "../data/bank.json";
+import { data, useT, type Lang } from "../i18n";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const strings = data<any>("ui", lang).strings;
+// "For Euros (EUR):"; a currency without its own text shows its code only.
+const heading = (code: string) => strings[`bank.for.${code}`] ?? `${code}:`;
+---
+
+<p>
+  {t("bank.name")} <strong>{bank.bankName}</strong><br />
+  {t("bank.address")} <strong>{bank.bankAddress}</strong><br />
+  {t("bank.accountName")} <strong>{bank.accountName}</strong> ({t("bank.fund")})<br />
+  {t("bank.accountAddress")} <strong>{bank.accountAddress}</strong>
+</p>
+{bank.accounts.map((a) => (
+  <h3>{heading(a.currency)}</h3>
+  <p>
+    {t("bank.number")} <strong>{a.number}</strong><br />
+    {t("bank.iban")} <strong>{a.iban}</strong><br />
+    {t("bank.bic")} <strong>{a.bic}</strong>
+  </p>
+))}

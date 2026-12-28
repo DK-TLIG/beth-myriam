@@ -9,6 +9,7 @@ links:
   - label: Para más información, haz clic aquí
     url: /contact/
 bankHeading: por TRANSFERENCIA BANCARIA
+bankIntro: "Para hacer una transferencia bancaria tendrás que usar la banca en línea de tu banco. A continuación encontrarás los datos necesarios para la operación:"
 quote: «Ante todo, tened entre vosotros un amor ferviente» ― 1 Pedro 4:8
 quotes:
   - «No importa cuánto damos, sino cuánto amor ponemos al dar.» ― Madre Teresa
@@ -60,37 +61,6 @@ values:
   - icon: /uploads/2017/04/syringe-1.png
     label: SALUD
 ---
-
-Para hacer una transferencia bancaria tendrás que usar la banca en línea de tu banco. A continuación encontrarás los datos necesarios para la operación:
-
-Nombre del banco: **Banque Cantonale de Genève (BCGE)**<br>
-Dirección del banco: **Case postale : 2251 CH-1211 Genève 2**<br>
-Titular de la cuenta: **Fondation pour la Vraie Vie en Dieu** (Fondo Beth Myriam)<br>
-Dirección del titular: **CH-1253 Vandoeuvres GE**
-
-### En euros (EUR):
-
-Número de cuenta: **0504 7217 8**<br>
-IBAN: **CH58 0078 8000 0504 7217 8**<br>
-BIC o SWIFT: **BCGECHGGXXX**
-
-### En francos suizos (CHF):
-
-Número de cuenta: **0504 7217 7**<br>
-IBAN: **CH85 0078 8000 0504 7217 7**<br>
-BIC o SWIFT: **BCGECHGGXXX**
-
-### En dólares estadounidenses (USD):
-
-Número de cuenta: **0504 7217 9**<br>
-IBAN: **CH31 0078 8000 0504 7217 9**<br>
-BIC o SWIFT: **BCGECHGGXXX**
-
-### En libras esterlinas (GBP):
-
-Número de cuenta: **0504 7218 0**<br>
-IBAN: **CH04 0078 8000 0504 7218 0**<br>
-BIC o SWIFT: **BCGECHGGXXX**
 
 Nota: solo recibimos donativos en línea o por transferencia bancaria. No podemos aceptar cheques.
 
