@@ -9,6 +9,7 @@ links:
   - label: Pour plus d’informations, cliquez ici
     url: /contact/
 bankHeading: par VIREMENT BANCAIRE
+bankIntro: "Pour effectuer un virement bancaire, vous devez utiliser le service de banque en ligne de votre banque. Voici les informations nécessaires pour le virement :"
 quote: « Avant tout, ayez les uns pour les autres une ardente charité » ― 1 Pierre 4:8
 quotes:
   - « Ce n’est pas combien nous donnons, mais combien d’amour nous mettons à donner. » ― Mère Teresa
@@ -60,37 +61,6 @@ values:
   - icon: /uploads/2017/04/syringe-1.png
     label: SANTÉ
 ---
-
-Pour effectuer un virement bancaire, vous devez utiliser le service de banque en ligne de votre banque. Voici les informations nécessaires pour le virement :
-
-Nom de la banque : **Banque Cantonale de Genève (BCGE)**<br>
-Adresse de la banque : **Case postale : 2251 CH-1211 Genève 2**<br>
-Titulaire du compte : **Fondation pour la Vraie Vie en Dieu** (Fonds Beth Myriam)<br>
-Adresse du titulaire : **CH-1253 Vandoeuvres GE**
-
-### En euros (EUR) :
-
-Numéro de compte : **0504 7217 8**<br>
-IBAN : **CH58 0078 8000 0504 7217 8**<br>
-BIC ou SWIFT : **BCGECHGGXXX**
-
-### En francs suisses (CHF) :
-
-Numéro de compte : **0504 7217 7**<br>
-IBAN : **CH85 0078 8000 0504 7217 7**<br>
-BIC ou SWIFT : **BCGECHGGXXX**
-
-### En dollars américains (USD) :
-
-Numéro de compte : **0504 7217 9**<br>
-IBAN : **CH31 0078 8000 0504 7217 9**<br>
-BIC ou SWIFT : **BCGECHGGXXX**
-
-### En livres sterling (GBP) :
-
-Numéro de compte : **0504 7218 0**<br>
-IBAN : **CH04 0078 8000 0504 7218 0**<br>
-BIC ou SWIFT : **BCGECHGGXXX**
 
 N.B. Nous recevons les dons uniquement en ligne ou par virement bancaire. Nous ne pouvons pas accepter les chèques.
 

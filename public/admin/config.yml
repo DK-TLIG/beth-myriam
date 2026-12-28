@@ -312,7 +312,8 @@ collections:
               - { name: label, label: Text, widget: string, i18n: true }
               - { name: url, label: Link, widget: string }
           - { name: bankHeading, label: Bank transfer – heading, widget: string, i18n: true }
-          - { name: body, label: Bank transfer – details, widget: markdown, i18n: true }
+          - { name: bankIntro, label: Bank transfer – text above the accounts, widget: text, i18n: true }
+          - { name: body, label: Bank transfer – text below the accounts, widget: markdown, i18n: true, hint: "The accounts themselves are under Settings → Bank accounts." }
           - { name: quote, label: Big quote, widget: string, i18n: true }
           - name: quotes
             label: Quotes
@@ -542,6 +543,31 @@ collections:
             key_label: Where it is used
             value_label: Text
             hint: "Translate the texts, not the names on the left. Keep {placeholders} such as {amount} unchanged. **bold** and [link text](/path/) work in longer texts. A text missing in a language is shown in English."
+
+      - name: bank
+        label: Bank accounts
+        file: src/data/bank.json
+        i18n: false
+        description: >-
+          The accounts shown on the donation page, in every language. Confirm a
+          change by phone with the foundation first. Every change sets off an
+          alarm at the webmaster, who has to approve it. A mistyped IBAN stops
+          the website from updating until it is corrected.
+        fields:
+          - { name: bankName, label: Bank name, widget: string }
+          - { name: bankAddress, label: Bank address, widget: string }
+          - { name: accountName, label: Account name (holder), widget: string }
+          - { name: accountAddress, label: Account address, widget: string }
+          - name: accounts
+            label: Accounts
+            label_singular: Account
+            widget: list
+            summary: "{{currency}} – {{iban}}"
+            fields:
+              - { name: currency, label: Currency, widget: string, hint: "Three letters, such as EUR.", pattern: ['^[A-Z]{3}$', "Three capital letters, such as EUR"] }
+              - { name: number, label: Account number, widget: string }
+              - { name: iban, label: IBAN, widget: string, pattern: ['^[A-Z]{2}[0-9]{2}[A-Z0-9 ]{11,40}$', "An IBAN, such as CH58 0078 8000 0504 7217 8"] }
+              - { name: bic, label: BIC or SWIFT, widget: string, pattern: ['^[A-Z0-9]{8}([A-Z0-9]{3})?$', "8 or 11 letters and digits"] }
 
       - name: languages
         label: Published languages

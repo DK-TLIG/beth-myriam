@@ -1,0 +1,26 @@
+{
+  "bankName": "Banque Cantonale de Genève (BCGE)",
+  "bankAddress": "Case postale : 2251 CH-1211 Genève 2",
+  "accountName": "Fondation pour la Vraie Vie en Dieu",
+  "accountAddress": "CH-1253 Vandoeuvres GE",
+  "accounts": [
+    {
+      "currency": "EUR",
+      "number": "0504 7217 8",
+      "iban": "CH58 0078 8000 0504 7217 8",
+      "bic": "BCGECHGGXXX"
+    },
+    {
+      "currency": "CHF",
+      "number": "0504 7217 7",
+      "iban": "CH85 0078 8000 0504 7217 7",
+      "bic": "BCGECHGGXXX"
+    },
+    {
+      "currency": "USD",
+      "number": "0504 7217 9",
+      "iban": "CH31 0078 8000 0504 7217 9",
+      "bic": "BCGECHGGXXX"
+    }
+  ]
+}

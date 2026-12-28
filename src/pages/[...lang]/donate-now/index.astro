@@ -4,6 +4,7 @@
 // you help, then bank transfer details.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import DonateForm from "../../../components/DonateForm.astro";
+import BankDetails from "../../../components/BankDetails.astro";
 import ValuesRow from "../../../components/ValuesRow.astro";
 import { dims } from "../../../lib/images";
 import { mainPage } from "../../../lib/content";
@@ -60,7 +61,11 @@ const { data: d, html, translated } = await mainPage("donate-now", lang);
 
   <section class="container bank" id="bank-transfer">
     <h2>{d.bankHeading}</h2>
-    <div class="prose" set:html={html} />
+    <div class="prose">
+      <p>{d.bankIntro}</p>
+      <BankDetails lang={lang} />
+      <Fragment set:html={html} />
+    </div>
   </section>
 
   {d.quotes?.length > 2 && (
