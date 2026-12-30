@@ -5,7 +5,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import StatsBand from "../../components/StatsBand.astro";
-import { dims } from "../../lib/images";
+import { dims, isPortrait } from "../../lib/images";
 import { entries, mainPage, type Localized } from "../../lib/content";
 import { DEFAULT_LANG, INTL, LOCALES, data, langFromPath, lp, useT } from "../../i18n";
 
@@ -50,6 +50,8 @@ const date = d.date ? new Date(d.date).toLocaleDateString(INTL[shownLang], { day
 const welcome = d.slug === "newsletter-welcome" ? (await mainPage("about-us", lang)).data : null;
 const welcomeStats = welcome ? data<any>("home", lang).stats?.items ?? [] : [];
 const volunteerBtn = welcome?.buttons?.find((b: any) => b.url?.includes("become-a-volunteer"));
+// A portrait main photo sits beside the text; at full width it would push the text off the screen.
+const portrait = kind === "post" && isPortrait(d.featuredImage);
 const crumbs =
   kind === "location" ? [{ label: t("crumb.locations"), href: "/locations/" }] : kind === "post" ? [{ label: t("crumb.blog"), href: "/blog/" }] : [];
 ---
@@ -79,10 +81,10 @@ const crumbs =
         <div class="prose" set:html={item.html} />
       </div>
     ) : (
-      <>
-        {kind === "post" && d.featuredImage && <img class="lead post-img" src={d.featuredImage} alt="" {...dims(d.featuredImage)} />}
+      <div class:list={{ portrait }}>
+        {kind === "post" && d.featuredImage && <img class="lead post-img" src={d.featuredImage} alt="" {...dims(d.featuredImage)} sizes={portrait ? "360px" : undefined} />}
         <div class="prose" class:list={{ welcome: welcome }} set:html={item.html} />
-      </>
+      </div>
     )}
 
     {welcome?.children?.length && (
@@ -129,6 +131,8 @@ const crumbs =
   .photos img { width: 100%; height: auto; }
   .lead { width: 100%; max-width: 560px; height: auto; }
   .post-img { margin-bottom: 30px; }
+  .portrait { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 30px 50px; align-items: start; }
+  .portrait .post-img { margin-bottom: 0; }
   .back { text-align: right; margin-top: 30px; }
   .prose.welcome { font-size: 18px; line-height: 1.6; max-width: 760px; }
   .children { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
@@ -136,5 +140,8 @@ const crumbs =
   .children img { width: 100%; height: 100%; object-fit: cover; }
   .children span { position: absolute; inset: auto 0 22px; text-align: center; color: #fff; font-size: 17px; font-weight: 500; padding: 0 12px; text-shadow: 0 0 8px rgba(0,0,0,.6); }
   .cta { display: flex; justify-content: center; padding-top: 50px; padding-bottom: 60px; }
-  @media (max-width: 800px) { .location { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) {
+    .location, .portrait { grid-template-columns: minmax(0, 1fr); }
+    .portrait .post-img { width: auto; max-width: 100%; max-height: 70vh; }
+  }
 </style>
